@@ -100,6 +100,29 @@ const CHOREO = {
             nico: { pose: 'straddleSit', x: 1.2, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
           },
         },
+        {
+          title: 'Julian & Laurenz: Vorschwung rein',
+          note: 'Jetzt machen Julian und Laurenz es nach. Leon und Nico bleiben im Grätschsitz.',
+          p: {
+            julian:  { pose: 'supportFront', x: 2.8, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
+            laurenz: { pose: 'supportFront', x: 2.8, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz: Rückschwung',
+          p: {
+            julian:  { pose: 'supportBack', text: 'Hinten raus schwingen, Arme gestreckt.' },
+            laurenz: { pose: 'supportBack', text: 'Hinten raus schwingen, Arme gestreckt.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz: Grätschsitz weiter vorne',
+          note: 'Jetzt sitzen alle vier im Grätschsitz, je zwei auf einem Barren, und schauen sich an.',
+          p: {
+            julian:  { pose: 'straddleSit', x: 2.3, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
+            laurenz: { pose: 'straddleSit', x: 2.3, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
+          },
+        },
       ],
     },
   ],
