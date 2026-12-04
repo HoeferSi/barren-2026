@@ -50,6 +50,19 @@
   document.title = C.title;
   for (const svg of ['#stage', '#focus-stage']) $(svg + ' .scene').innerHTML = sceneSVG(C.apparatus);
 
+  // Bühnenbreite aus allen Geräten und allen Figuren aller Bilder (plus Platz für Beschriftungen)
+  {
+    const xs = [];
+    for (const a of Object.values(C.apparatus)) xs.push(a.x - 1, a.x + (a.len ?? 0) + 1);
+    for (const b of BILDER) for (const e of Object.values(b.entries)) {
+      for (const pt of Object.values(e.sk)) xs.push(pt[0]);
+      xs.push(e.sk.hip[0] - 0.6, e.sk.hip[0] + 0.6);
+    }
+    const x0 = Math.min(...xs) - 0.2, w = Math.max(...xs) + 0.2 - x0;
+    $('#stage').setAttribute('viewBox', `${x0.toFixed(2)} -4.05 ${w.toFixed(2)} 4.35`);
+    $('#stage').style.aspectRatio = `${w.toFixed(2)} / 4.35`;
+  }
+
   const focusBtns = $('#focus-buttons');
   focusBtns.innerHTML = `<button data-f="">Alle</button>` + C.persons.map(p =>
     `<button data-f="${p.id}" style="--pc:${p.color}"><span class="dot"></span>${esc(p.name)}</button>`).join('');

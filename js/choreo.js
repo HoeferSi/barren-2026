@@ -29,7 +29,7 @@
  * später Personen oder Positionen getauscht werden.
  * QUEUE: Abstand des ersten Platzes zur Hüfte des Sitzenden und zwischen den Plätzen (Meter).
  */
-const QUEUE = { first: 0.75, gap: 0.65 };
+const QUEUE = { first: 0.8, gap: 0.95 };
 
 const CHOREO = {
   title: 'Barren & Ringe – Choreo 2026',
