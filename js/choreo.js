@@ -179,11 +179,18 @@ const CHOREO = {
           },
         },
         {
-          title: 'Julian & Laurenz: Abgang',
-          note: 'Normaler Abgang im Vorschwung zur Seite – aber statt auf den Füßen zu landen, kippen sie waagerecht auf die Matte.',
+          title: 'Julian & Laurenz: Vorschwung zum Abgang',
           p: {
-            julian:  { pose: 'dismountFall', at: 'boden', x: 3.25, dir: -1, y: 1.0, text: 'Vorschwung, Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
-            laurenz: { pose: 'dismountFall', at: 'boden', x: 10.35, dir: -1, y: 1.0, text: 'Vorschwung, Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+            julian:  { pose: 'supportFront', text: 'Vorschwung mit Schwung für den Abgang nach vorne.' },
+            laurenz: { pose: 'supportFront', text: 'Vorschwung mit Schwung für den Abgang nach vorne.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz: Abgang seitlich fallen',
+          note: 'Normaler Abgang aus dem Vorschwung nach vorne zur Seite – aber statt auf den Füßen zu landen, kippen sie waagerecht auf die Matte.',
+          p: {
+            julian:  { pose: 'dismountFall', at: 'boden', x: 2.9, dir: -1, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+            laurenz: { pose: 'dismountFall', at: 'boden', x: 10.0, dir: -1, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
           },
         },
         {
