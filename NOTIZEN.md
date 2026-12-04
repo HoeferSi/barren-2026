@@ -20,6 +20,9 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C6 | Reihenfolge der Schlange hinter dem Sitzer: zuerst Geweckter (Laurenz), dann Nico, dann Simon, **Julian ist Fixpunkt als Letzter**. Bei Widersprüchen: Julian zuletzt, Rest logisch auffüllen | `slot` |
 | C7 | Gestackte Rollen: Der Sitzer rollt zuerst. Während der Rolle des Vorderen grätscht der Nächste an seinem Platz auf und rollt danach selbst; jeder landet direkt hinter dem Vorderen. Der Letzte (Julian) grätscht nur auf | Bildreihenfolge, feste x-Werte |
 | C8 | Gestackte Rollen: Am Ende sitzen alle fünf gestapelt auf Barren 1 (Sitzer vorne am Ende), Beine dürfen schematisch überlappen, aber nicht über das Barrenende hinaus | feste x-Werte (Abstand 0,55 m, Rolle 0,75 m) |
+| C9 | Abgang der Mitte: nur die drei Mittleren (nicht der vorderste Sitzer Leon, nicht der letzte Julian). Von vorne nach hinten abwechselnd: Bein rechts→links, links→rechts, rechts→links. Leon & Julian machen nichts | Bildreihenfolge, `front.at` L/R |
+| C10 | Nach dem Bein-Rüber: auf den Bauch, waagerecht quer über beide Holme, Beine gestreckt zur Seite, auf der sie waren; Hände am Holm beim Kopf; Abrollen vorwärts über diesen Holm → jeder geht auf der Seite GEGENÜBER seinen Beinen ab | `front` (Stirnansicht) |
+| C11 | Landung nach dem Abrollen: auf dem Hintern (zu niedrig für Hocke), Brust zeigt nach außen | `qLandSit` |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8. Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
@@ -38,6 +41,10 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
   was verwendet wird.
 
 ## Annahmen, die Simon noch bestätigen sollte
+
+- Phasenname „Abgang der Mitte“ ist ein Platzhalter.
+- Stirnansicht = Blick von hinten in Blickrichtung der Turner; links/rechts aus Sicht der Turner.
+  In der Seitenansicht sind die Querbewegungen nur angedeutet (z. B. Sitzen nach der Landung).
 
 - Bei „Beine abgewinkelt“ an den Ringen (Rolle Vorbereitung) sind Hüfte und Knie gebeugt.
 - Schlaf-Abgänge: Die Person liegt neben dem Barren, Kopf nach außen. Wie weit sie in die

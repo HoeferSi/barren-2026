@@ -174,7 +174,7 @@
       if (!e) continue;
       const dim = focus && p.id !== focus;
       out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}</g>`;
-      if (withLabels && !dim && labelOf(e)) labels.push({ text: labelOf(e), sk: e.labelSk ?? e.sk, color: p.color });
+      if (withLabels && !dim && labelOf(e)) labels.push({ text: labelOf(e), sk: e.labelSk ?? e.sk, color: p.color, byName: !!e.labelSk });
     }
     // gleiche Beschriftungen dicht nebeneinander nur einmal, mittig über der Gruppe
     labels.sort((a, b) => a.sk.hip[0] - b.sk.hip[0]);
@@ -182,7 +182,7 @@
     for (const l of labels) {
       const prevX = g => g.items[g.items.length - 1].sk.hip[0];
       const same = groups.find(g => g.text === l.text && l.sk.hip[0] - prevX(g) < 0.9);
-      const stacked = groups.find(g => Math.abs(l.sk.hip[0] - prevX(g)) < 0.1);
+      const stacked = l.byName && groups.find(g => g.items[0].byName && Math.abs(l.sk.hip[0] - prevX(g)) < 0.1);
       if (same) same.items.push(l);
       else if (stacked) { stacked.items.push(l); stacked.names = true; }
       else groups.push({ text: l.text, items: [l] });
@@ -204,7 +204,7 @@
   const frontBild = b => ({
     entries: Object.fromEntries(Object.entries(b.entries)
       .filter(([, e]) => e.frontSk).map(([id, e]) => [id, { pose: e.front.pose, sk: e.frontSk, label: person(id).name,
-        labelSk: { ...e.frontSk, hip: [e.frontSk.hip[0] + Math.sign(e.frontSk.hip[0] || 1) * 0.55, 0] } }])),
+        labelSk: { ...e.frontSk, hip: [Math.sign(e.frontSk.hip[0] || 1) * Math.max(Math.abs(e.frontSk.hip[0]), 0.6), 0] } }])),
   });
 
   function renderFront(b, prev) {

@@ -434,6 +434,33 @@ const CHOREO = {
                        text: 'Rechtes Bein rüber zum linken: seitlich auf dem linken Holm sitzen.' },
           },
         },
+        {
+          title: 'Auf den Bauch drehen',
+          note: 'Jeder dreht sich auf den Bauch und liegt waagerecht quer über beiden Holmen – Beine gestreckt zur Seite, auf der sie vorher waren. Die Hände greifen den Holm beim Kopf.',
+          p: {
+            laurenz: { pose: 'railProne', front: { pose: 'qProneFlat', at: 'L', dir: 1 }, text: 'Auf den Bauch drehen: waagerecht quer über beide Holme, Beine gestreckt nach links raus, mit den Händen den rechten Holm beim Kopf greifen.' },
+            nico:    { pose: 'railProne', front: { pose: 'qProneFlat', at: 'R', dir: -1 }, text: 'Auf den Bauch drehen: waagerecht quer über beide Holme, Beine gestreckt nach rechts raus, mit den Händen den linken Holm beim Kopf greifen.' },
+            simon:   { pose: 'railProne', front: { pose: 'qProneFlat', at: 'L', dir: 1 }, text: 'Auf den Bauch drehen: waagerecht quer über beide Holme, Beine gestreckt nach links raus, mit den Händen den rechten Holm beim Kopf greifen.' },
+          },
+        },
+        {
+          title: 'Abrollen vorwärts',
+          note: 'Alle drei rollen gleichzeitig vorwärts über den Holm beim Kopf ab – Laurenz und Simon nach rechts, Nico nach links.',
+          p: {
+            laurenz: { pose: 'rollTop', front: { pose: 'qRollOver', at: 'R', dir: 1 }, text: 'Vorwärts über den rechten Holm abrollen (Kopf voraus nach außen).' },
+            nico:    { pose: 'rollTop', front: { pose: 'qRollOver', at: 'L', dir: -1 }, text: 'Vorwärts über den linken Holm abrollen (Kopf voraus nach außen).' },
+            simon:   { pose: 'rollTop', front: { pose: 'qRollOver', at: 'R', dir: 1 }, text: 'Vorwärts über den rechten Holm abrollen (Kopf voraus nach außen).' },
+          },
+        },
+        {
+          title: 'Landen im Sitzen',
+          note: 'Gelandet wird auf dem Hintern neben dem Barren, Brust nach außen. Leon und Julian sitzen weiter im Grätschsitz.',
+          p: {
+            laurenz: { pose: 'floorSit', at: 'boden', x: 2.65, dir: 1, front: { pose: 'qLandSit', at: 'boden', x: 0.75, dir: 1 }, text: 'Außen rechts auf dem Hintern landen, Brust zeigt nach außen.' },
+            nico:    { pose: 'floorSit', at: 'boden', x: 2.1, dir: 1, front: { pose: 'qLandSit', at: 'boden', x: -0.75, dir: -1 }, text: 'Außen links auf dem Hintern landen, Brust zeigt nach außen.' },
+            simon:   { pose: 'floorSit', at: 'boden', x: 1.55, dir: 1, front: { pose: 'qLandSit', at: 'boden', x: 0.75, dir: 1 }, text: 'Außen rechts auf dem Hintern landen, Brust zeigt nach außen.' },
+          },
+        },
       ],
     },
   ],

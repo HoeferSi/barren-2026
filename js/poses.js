@@ -52,10 +52,15 @@ const POSES = {
   rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },
 
   // Seitenansicht-Näherungen für Querbewegungen (Details in der Stirnansicht)
+  railProne: { name: 'Bauchlage quer', app: 'barren', anchor: 'lie', torso: 75, head: 100, uArm: 150, fArm: 170, thigh: 185, shin: 180 },
+  floorSit:  { name: 'Sitzen (gelandet)', app: 'boden', anchor: 'lie', torso: -10, head: -5, uArm: 330, fArm: 340, thigh: 88, shin: 92 },
   railSit:   { name: 'Seitsitz', app: 'barren', anchor: 'lie', torso: 0, uArm: 172, fArm: 178, uArm2: 188, fArm2: 182, thigh: 170, shin: 180, thigh2: 186, shin2: 182 },
 
   // ---------- Stirnansicht (Blick längs zum Barren), definiert mit Blick nach rechts ----------
   qSideSit:  { name: 'Seitsitz', app: 'quer', anchor: 'lie', torso: 0, uArm: 195, fArm: 175, thigh: 90, shin: 180 },
+  qProneFlat: { name: 'Bauchlage quer', app: 'quer', anchor: 'lie', torso: 100, head: 105, uArm: 20, fArm: 200, thigh: 270, shin: 270 },
+  qRollOver: { name: 'Abrollen vorwärts', app: 'quer', anchor: 'lie', torso: 165, head: 175, uArm: 345, fArm: 345, thigh: 330, shin: 320 },
+  qLandSit:  { name: 'Landen im Sitzen', app: 'quer', anchor: 'lie', torso: -10, head: -5, uArm: 330, fArm: 340, thigh: 88, shin: 92 },
 
   // ---------- Ringe (Hände am Ring) ----------
   hang:         { name: 'Streckhang', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 180 },
