@@ -56,8 +56,8 @@ const CHOREO = {
           title: 'Leon & Nico strecken sich',
           note: 'Leon und Nico wachen gleichzeitig auf: aufsetzen und die Arme nach oben recken, gähnen.',
           p: {
-            leon: { pose: 'sitStretch', text: 'Aufwachen: aufsetzen, Arme nach oben recken, gähnen. Gleichzeitig mit Nico.' },
-            nico: { pose: 'sitStretch', text: 'Aufwachen: aufsetzen, Arme nach oben recken, gähnen. Gleichzeitig mit Leon.' },
+            leon: { pose: 'sitStretch', x: 0.4, text: 'Aufwachen: aufsetzen (weiter nach außen rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Nico.' },
+            nico: { pose: 'sitStretch', x: 0.4, text: 'Aufwachen: aufsetzen (weiter nach außen rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Leon.' },
           },
         },
         {
@@ -66,8 +66,8 @@ const CHOREO = {
           p: {
             leon:    { pose: 'straddleSit', text: 'Arme runter, ruhig im Grätschsitz sitzen.' },
             nico:    { pose: 'straddleSit', text: 'Arme runter, ruhig im Grätschsitz sitzen.' },
-            julian:  { pose: 'sitStretch', text: 'Aufwachen: aufsetzen, Arme nach oben recken, gähnen. Gleichzeitig mit Laurenz.' },
-            laurenz: { pose: 'sitStretch', text: 'Aufwachen: aufsetzen, Arme nach oben recken, gähnen. Gleichzeitig mit Julian.' },
+            julian:  { pose: 'sitStretch', x: 3.1, text: 'Aufwachen: aufsetzen (weiter nach außen rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Laurenz.' },
+            laurenz: { pose: 'sitStretch', x: 3.1, text: 'Aufwachen: aufsetzen (weiter nach außen rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Julian.' },
           },
         },
         {
@@ -75,6 +75,29 @@ const CHOREO = {
           p: {
             julian:  { pose: 'straddleSit', text: 'Arme runter, ruhig im Grätschsitz sitzen.' },
             laurenz: { pose: 'straddleSit', text: 'Arme runter, ruhig im Grätschsitz sitzen.' },
+          },
+        },
+        {
+          title: 'Leon & Nico: Vorschwung rein',
+          note: 'Leon und Nico stützen sich vor den Oberschenkeln auf und schwingen die Beine vorne zwischen die Holme. Julian und Laurenz bleiben sitzen.',
+          p: {
+            leon: { pose: 'supportFront', x: 0.7, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
+            nico: { pose: 'supportFront', x: 0.7, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
+          },
+        },
+        {
+          title: 'Leon & Nico: Rückschwung',
+          p: {
+            leon: { pose: 'supportBack', text: 'Hinten raus schwingen, Arme gestreckt.' },
+            nico: { pose: 'supportBack', text: 'Hinten raus schwingen, Arme gestreckt.' },
+          },
+        },
+        {
+          title: 'Leon & Nico: Grätschsitz weiter vorne',
+          note: 'Im Vorschwung grätschen und vor den Händen im Grätschsitz landen – dadurch rücken Leon und Nico weiter in die Mitte.',
+          p: {
+            leon: { pose: 'straddleSit', x: 1.2, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
+            nico: { pose: 'straddleSit', x: 1.2, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
           },
         },
       ],
