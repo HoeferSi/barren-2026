@@ -47,8 +47,8 @@ const POSES = {
   handstand:     { name: 'Handstand', app: 'barren', anchor: 'hands', torso: 180, head: 180, uArm: 180, thigh: 360 },
   shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 170, uArm: 95, fArm: 125, thigh: 360 },
   crow:          { name: 'Krähe', app: 'barren', anchor: 'hands', torso: 110, head: 100, uArm: 200, fArm: 180, thigh: 140, shin: 280 },
-  rollPrep:      { name: 'Rolle: Vorbereitung', app: 'barren', anchor: 'hands', torso: 160, head: 150, uArm: 205, fArm: 190, thigh: 195, shin: 200 },
-  rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 188, head: 165, uArm: 260, fArm: 165, thigh: 12, shin: 12 },
+  rollPrep:      { name: 'Rolle: Vorbereitung', app: 'barren', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 225, shin: 232 },
+  rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },
 
   // ---------- Ringe (Hände am Ring) ----------
   hang:         { name: 'Streckhang', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 180 },
@@ -61,7 +61,7 @@ const POSES = {
   invertedPike: { name: 'Gebückter Sturzhang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -155 },
   pikeInverted:  { name: 'Kipphang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -90 },
   pikeRise:      { name: 'Hochziehen gebückt', app: 'ringe', anchor: 'hands', torso: -95, head: -95, uArm: 15, thigh: -5 },
-  ringRollPrep:  { name: 'Rolle: Hüfte über die Ringe', app: 'ringe', anchor: 'hands', torso: 151, head: 140, uArm: 210, fArm: 200, thigh: 185 },
+  ringRollPrep:  { name: 'Rolle: Hüfte über die Ringe', app: 'ringe', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 215, shin: 180 },
 };
 
 /* Gangarten mit variabler Strecke: Schritte werden aus seg.dist erzeugt. */
