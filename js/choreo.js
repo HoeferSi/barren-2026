@@ -419,5 +419,22 @@ const CHOREO = {
         },
       ],
     },
+    {
+      name: 'Abgang der Mitte',
+      bilder: [
+        {
+          title: 'Beine rüber',
+          note: 'Die drei in der Mitte bringen gleichzeitig ein Bein zum anderen und sitzen danach seitlich auf einem Holm – abwechselnd links, rechts, links. Leon und Julian bleiben im Grätschsitz.',
+          p: {
+            laurenz: { pose: 'railSit', front: { pose: 'qSideSit', at: 'L', dir: -1 },
+                       text: 'Rechtes Bein rüber zum linken: seitlich auf dem linken Holm sitzen.' },
+            nico:    { pose: 'railSit', front: { pose: 'qSideSit', at: 'R', dir: 1 },
+                       text: 'Linkes Bein rüber zum rechten: seitlich auf dem rechten Holm sitzen.' },
+            simon:   { pose: 'railSit', front: { pose: 'qSideSit', at: 'L', dir: -1 },
+                       text: 'Rechtes Bein rüber zum linken: seitlich auf dem linken Holm sitzen.' },
+          },
+        },
+      ],
+    },
   ],
 };

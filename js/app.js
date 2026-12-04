@@ -21,6 +21,9 @@
         if (own && (own.at !== undefined || own.x !== undefined) && own.queue === undefined) e.queue = e.slot = undefined;
         e.text = own?.text;
         e.label = own?.label;
+        // Stirnansicht: bleibt bestehen, bis sie mit front: null beendet wird
+        e.front = own?.front !== undefined ? own.front : prev[p.id]?.front;
+        if (e.front) e.frontSk = placeEntry(e.front, FRONT_APPS);
         if (e.pose) entries[p.id] = e;
       }
       // Schlange hinter dem Barren (Bildtiefe), hinter dem Sitzer in seiner Blickrichtung.
@@ -50,6 +53,7 @@
   $('#title').textContent = C.title;
   document.title = C.title;
   for (const svg of ['#stage', '#focus-stage']) $(svg + ' .scene').innerHTML = sceneSVG(C.apparatus);
+  $('#front-stage .scene').innerHTML = sceneFrontSVG(FRONT_APPS);
 
   // Bühnenbreite aus allen Geräten und allen Figuren aller Bilder (plus Platz für Beschriftungen)
   {
@@ -170,17 +174,22 @@
       if (!e) continue;
       const dim = focus && p.id !== focus;
       out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}</g>`;
-      if (withLabels && !dim && labelOf(e)) labels.push({ text: labelOf(e), sk: e.sk, color: p.color });
+      if (withLabels && !dim && labelOf(e)) labels.push({ text: labelOf(e), sk: e.labelSk ?? e.sk, color: p.color });
     }
     // gleiche Beschriftungen dicht nebeneinander nur einmal, mittig über der Gruppe
     labels.sort((a, b) => a.sk.hip[0] - b.sk.hip[0]);
     const groups = [];
     for (const l of labels) {
-      const g = groups.find(g => g.text === l.text && l.sk.hip[0] - g.items[g.items.length - 1].sk.hip[0] < 0.9);
-      if (g) g.items.push(l); else groups.push({ text: l.text, items: [l] });
+      const prevX = g => g.items[g.items.length - 1].sk.hip[0];
+      const same = groups.find(g => g.text === l.text && l.sk.hip[0] - prevX(g) < 0.9);
+      const stacked = groups.find(g => Math.abs(l.sk.hip[0] - prevX(g)) < 0.1);
+      if (same) same.items.push(l);
+      else if (stacked) { stacked.items.push(l); stacked.names = true; }
+      else groups.push({ text: l.text, items: [l] });
     }
     for (const g of groups) {
       if (g.items.length === 1) { out += labelSVG(g.items[0].sk, g.text, g.items[0].color); continue; }
+      if (g.names) { out += labelSVG(g.items[0].sk, g.items.map(l => l.text).join(' + '), 'var(--ink)'); continue; }
       const xs = g.items.map(l => l.sk.hip[0]);
       const sk = { ...g.items[0].sk, hip: [(Math.min(...xs) + Math.max(...xs)) / 2, 0] };
       for (const k of ['head', 'el1', 'el2', 'ha1', 'ha2', 'kn1', 'kn2', 'ft1', 'ft2']) {
@@ -189,6 +198,22 @@
       out += labelSVG(sk, `${g.text} (${g.items.length}×)`, 'var(--ink)');
     }
     return out;
+  }
+
+  // Stirnansicht nur, wenn im Bild jemand eine Querbewegung macht
+  const frontBild = b => ({
+    entries: Object.fromEntries(Object.entries(b.entries)
+      .filter(([, e]) => e.frontSk).map(([id, e]) => [id, { pose: e.front.pose, sk: e.frontSk, label: person(id).name,
+        labelSk: { ...e.frontSk, hip: [e.frontSk.hip[0] + Math.sign(e.frontSk.hip[0] || 1) * 0.55, 0] } }])),
+  });
+
+  function renderFront(b, prev) {
+    const fb = frontBild(b);
+    const show = Object.keys(fb.entries).length > 0;
+    $('#front').hidden = !show;
+    if (!show) return;
+    $('#front-stage .figs').innerHTML = figures(fb, state.focus, state.labels);
+    $('#front-stage .ghost').innerHTML = prev ? figures(frontBild(prev), state.focus, false) : '';
   }
 
   function render() {
@@ -205,6 +230,7 @@
 
     $('#stage .figs').innerHTML = figures(b, state.focus, state.labels);
     $('#stage .ghost').innerHTML = prev ? figures(prev, state.focus, false) : '';
+    renderFront(b, prev);
 
     if (state.focus) renderFocus(b, prev);
     else renderOverview(b);
@@ -248,18 +274,24 @@
     ringe: { type: 'ringe', x: 0, h: 2.5 },
     boden: { type: 'boden' },
   };
-  const CAT_GROUPS = { boden: 'Boden', barren: 'Barren', ringe: 'Ringe' };
+  const CAT_GROUPS = { boden: 'Boden', barren: 'Barren', ringe: 'Ringe', quer: 'Stirnansicht (Querbewegungen am Barren)' };
 
   function buildCatalog() {
     const used = {};
-    for (const b of BILDER) for (const e of Object.values(b.entries)) if (e.changed) used[e.pose] = (used[e.pose] ?? 0) + 1;
+    for (const b of BILDER) for (const e of Object.values(b.entries)) if (e.changed) {
+      used[e.pose] = (used[e.pose] ?? 0) + 1;
+      if (e.front) used[e.front.pose] = (used[e.front.pose] ?? 0) + 1;
+    }
     let html = '';
     for (const [app, title] of Object.entries(CAT_GROUPS)) {
       html += `<h2>${title}</h2>`;
       for (const [id, pose] of Object.entries(POSES)) {
         if (pose.app !== app) continue;
-        const sk = placeEntry({ pose: id, at: 'a', x: app === 'barren' ? 1.6 : 0, dir: 1 }, { a: CAT_APPS[app] });
-        html += `<figure class="${used[id] ? 'used' : 'unused'}"><svg viewBox="-1.8 -3.7 3.6 3.95"><g class="scene">${sceneSVG({ a: CAT_APPS[app] })}</g>${figureSVG(sk, 'var(--accent)')}</svg>
+        const sk = app === 'quer'
+          ? placeEntry({ pose: id, at: 'L', dir: 1 }, FRONT_APPS)
+          : placeEntry({ pose: id, at: 'a', x: app === 'barren' ? 1.6 : 0, dir: 1 }, { a: CAT_APPS[app] });
+        const scene = app === 'quer' ? sceneFrontSVG(FRONT_APPS) : sceneSVG({ a: CAT_APPS[app] });
+        html += `<figure class="${used[id] ? 'used' : 'unused'}"><svg viewBox="-1.8 -3.7 3.6 3.95"><g class="scene">${scene}</g>${figureSVG(sk, 'var(--accent)')}</svg>
           <figcaption><b>${esc(pose.name)}</b> <code>${id}</code><br><small>${used[id] ? `verwendet in ${used[id]} Bild${used[id] > 1 ? 'ern' : ''}` : 'nicht verwendet'}</small></figcaption></figure>`;
       }
     }

@@ -169,3 +169,21 @@ function sceneSVG(apps) {
   }
   return out;
 }
+
+/* Stirnansicht eines Barrens: Blick in Längsrichtung (von hinten, in Blickrichtung der Turner).
+ * Die beiden Holme sind Punkte; links/rechts aus Sicht der Turner. */
+const FRONT_APPS = {
+  L: { type: 'rail', x: -0.23, h: 1.7 },
+  R: { type: 'rail', x: 0.23, h: 1.7 },
+};
+
+function sceneFrontSVG(apps) {
+  let out = '<line class="floor" x1="-50" y1="0" x2="50" y2="0"/>';
+  out += '<rect class="mat" x="-1.5" y="-0.08" width="3" height="0.08"/>';
+  for (const [id, a] of Object.entries(apps)) {
+    out += `<line class="post" x1="${a.x * 1.6}" y1="0" x2="${a.x}" y2="${-a.h}"/>`;
+    out += `<circle class="rail-dot" cx="${a.x}" cy="${-a.h - 0.03}" r="0.035"/>`;
+    out += `<text class="app-label" x="${a.x}" y="0.22">${id === 'L' ? 'links' : 'rechts'}</text>`;
+  }
+  return out;
+}

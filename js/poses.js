@@ -51,6 +51,12 @@ const POSES = {
   rollPrep:      { name: 'Rolle: Vorbereitung', app: 'barren', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 225, shin: 232 },
   rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },
 
+  // Seitenansicht-Näherungen für Querbewegungen (Details in der Stirnansicht)
+  railSit:   { name: 'Seitsitz', app: 'barren', anchor: 'lie', torso: 0, uArm: 172, fArm: 178, uArm2: 188, fArm2: 182, thigh: 170, shin: 180, thigh2: 186, shin2: 182 },
+
+  // ---------- Stirnansicht (Blick längs zum Barren), definiert mit Blick nach rechts ----------
+  qSideSit:  { name: 'Seitsitz', app: 'quer', anchor: 'lie', torso: 0, uArm: 195, fArm: 175, thigh: 90, shin: 180 },
+
   // ---------- Ringe (Hände am Ring) ----------
   hang:         { name: 'Streckhang', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 180 },
   hangFront:    { name: 'Schaukeln vorne', app: 'ringe', anchor: 'hands', torso: -35, head: -30, uArm: -32, thigh: 145 },
