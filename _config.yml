@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): interne Dateien nicht ausliefern
+exclude:
+  - NOTIZEN.md
+  - README.md
