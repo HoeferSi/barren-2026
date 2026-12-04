@@ -183,7 +183,7 @@ function sceneFrontSVG(apps) {
   for (const [id, a] of Object.entries(apps)) {
     out += `<line class="post" x1="${a.x * 1.6}" y1="0" x2="${a.x}" y2="${-a.h}"/>`;
     out += `<circle class="rail-dot" cx="${a.x}" cy="${-a.h - 0.03}" r="0.035"/>`;
-    out += `<text class="app-label" x="${a.x}" y="0.22">${id === 'L' ? 'links' : 'rechts'}</text>`;
+    out += `<text class="app-label" x="${a.x * 4}" y="0.22">${id === 'L' ? 'links' : 'rechts'}</text>`;
   }
   return out;
 }
