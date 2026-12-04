@@ -29,7 +29,7 @@
  * später Personen oder Positionen getauscht werden.
  * QUEUE: Abstand des ersten Platzes zur Hüfte des Sitzenden und zwischen den Plätzen (Meter).
  */
-const QUEUE = { first: 0.75, gap: 0.7 };
+const QUEUE = { first: 0.75, gap: 0.65 };
 
 const CHOREO = {
   title: 'Barren & Ringe – Choreo 2026',
@@ -330,13 +330,20 @@ const CHOREO = {
           },
         },
         {
-          title: 'Aufstellen hinter Leon',
-          note: 'Laurenz, Julian und Simon stellen sich hinter Leon an Barren 1 auf – alle schauen in dieselbe Richtung wie Leon. Nico schläft.',
+          title: 'Nico wacht von selbst auf · Aufstellen',
+          note: 'Laurenz, Simon und Julian stellen sich hinter Leon auf und lassen hinter Laurenz einen Platz frei. Nico wacht von selbst auf.',
           p: {
-            laurenz: { pose: 'stand', behind: 'leon', slot: 1, text: 'Direkt hinter Leon anstellen, Blick in Leons Richtung.' },
-            julian:  { pose: 'stand', behind: 'leon', slot: 2, text: 'Hinter Laurenz anstellen, Blick in Leons Richtung.' },
-            simon:   { pose: 'stand', behind: 'leon', slot: 3, text: 'Hinten anstellen, Blick in Leons Richtung.' },
-            nico:    { pose: 'sleepFloor', text: 'Auf der Matte schlafen.' },
+            laurenz: { pose: 'stand', behind: 'leon', slot: 1, text: 'Direkt hinter Leon anstellen (zuerst geweckt), Blick in Leons Richtung.' },
+            simon:   { pose: 'stand', behind: 'leon', slot: 3, text: 'Hinter Nicos Platz anstellen, Blick in Leons Richtung.' },
+            julian:  { pose: 'stand', behind: 'leon', slot: 4, text: 'Ganz hinten anstellen, Blick in Leons Richtung.' },
+            nico:    { pose: 'sitStretch', text: 'Von selbst aufwachen: aufsetzen und strecken.' },
+          },
+        },
+        {
+          title: 'Aufgestellt hinter Leon',
+          note: 'Alle stehen hinter Leon an Barren 1 und schauen in dieselbe Richtung wie Leon. Reihenfolge: Laurenz, Nico, Simon, Julian (Julian immer ganz hinten).',
+          p: {
+            nico: { pose: 'stand', behind: 'leon', slot: 2, text: 'Rüberkommen und hinter Laurenz einreihen, Blick in Leons Richtung.' },
           },
         },
       ],

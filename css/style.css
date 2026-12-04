@@ -60,7 +60,7 @@ code { color: var(--muted); }
 .stage, .focus-stage, .catalog svg {
   display: block; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
 }
-.stage { aspect-ratio: 12.8 / 4.35; }
+.stage { aspect-ratio: 13.4 / 4.35; }
 .focus-stage { aspect-ratio: 4.6 / 4.35; max-height: 60vh; }
 .floor { stroke: var(--line); stroke-width: 0.03; }
 .mat { fill: var(--mat); }
