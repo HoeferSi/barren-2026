@@ -43,7 +43,7 @@ const POSES = {
   supportBack:   { name: 'Rückschwung', app: 'barren', anchor: 'hands', torso: 55, head: 60, uArm: 188, thigh: 245 },
   supportFrontStraddle: { name: 'Vorschwung gegrätscht', app: 'barren', anchor: 'hands', torso: -65, head: -50, uArm: 172, thigh: 104, shin: 100, thigh2: 122, shin2: 126 },
   dismountFall:  { name: 'Abgang (seitlich fallen)', app: 'barren', anchor: 'hip', torso: 268, head: 262, uArm: 200, fArm: 210, uArm2: 160, fArm2: 150, thigh: 92, shin: 94, thigh2: 98, shin2: 104 },
-  lsit:          { name: 'Winkelstütz', app: 'barren', anchor: 'hands', torso: -8, uArm: 182, thigh: 92 },
+  lsit:          { name: 'Winkelstütz (L-Sit)', app: 'barren', anchor: 'hands', torso: -8, uArm: 182, thigh: 92 },
   handstand:     { name: 'Handstand', app: 'barren', anchor: 'hands', torso: 180, head: 180, uArm: 180, thigh: 360 },
   shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 170, uArm: 95, fArm: 125, thigh: 360 },
 
@@ -56,6 +56,7 @@ const POSES = {
   invertedTuck: { name: 'Gehockter Sturzhang', app: 'ringe', anchor: 'hands', torso: -165, head: -165, uArm: -5, thigh: -80, shin: -5 },
   inverted:     { name: 'Sturzhang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: 0 },
   invertedPike: { name: 'Gebückter Sturzhang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -155 },
+  pikeInverted:  { name: 'Kipphang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -90 },
 };
 
 /* Gangarten mit variabler Strecke: Schritte werden aus seg.dist erzeugt. */

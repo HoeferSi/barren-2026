@@ -203,5 +203,44 @@ const CHOREO = {
         },
       ],
     },
+    {
+      name: 'Trio-Part 1',
+      bilder: [
+        {
+          title: 'Simon springt an die Ringe',
+          note: 'Jetzt legt Simon los. Julian und Laurenz schlafen weiter, Leon und Nico sitzen im Grätschsitz.',
+          p: {
+            simon: { pose: 'hang', text: 'Hochspringen und die Ringe greifen, Streckhang.' },
+          },
+        },
+        {
+          title: 'Simon: Sturzhang',
+          p: {
+            simon: { pose: 'inverted', text: 'Kopfüber in den gestreckten Sturzhang.' },
+          },
+        },
+        {
+          title: 'Simon: Kipphang',
+          p: {
+            simon: { pose: 'pikeInverted', text: 'Kopf bleibt unten, Hüfte abknicken, bis die Beine waagerecht sind – wie ein L.' },
+          },
+        },
+        {
+          title: 'Simon: Kippe in den Stütz',
+          p: {
+            simon: { pose: 'support', text: 'Aus dem Kipphang Kippe hoch in den Stütz an den Ringen.' },
+          },
+        },
+        {
+          title: 'Trio: Winkelstütz',
+          note: 'Sobald Simon oben im Stütz ist, steigen Leon und Nico ein: alle drei im Winkelstütz (L-Sit).',
+          p: {
+            simon: { pose: 'lsit', text: 'Im Stütz an den Ringen die Beine gestreckt nach vorne heben: Winkelstütz.' },
+            leon:  { pose: 'lsit', x: 0.75, text: 'Hände neben die Hüfte, hochstützen, Beine gestreckt nach vorne: Winkelstütz.' },
+            nico:  { pose: 'lsit', x: 0.75, text: 'Hände neben die Hüfte, hochstützen, Beine gestreckt nach vorne: Winkelstütz.' },
+          },
+        },
+      ],
+    },
   ],
 };
