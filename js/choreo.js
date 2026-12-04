@@ -13,8 +13,8 @@
  *             dir    1 = schaut nach rechts, -1 = nach links
  *             text   optional: Erklärung für die Person
  *             label  optional: Text über der Figur (sonst der Posen-Name)
- *             behind, slot  statt at/x: hinter Person `behind` anstellen (Platz `slot`, 1 = direkt
- *                    dahinter), am Boden, mit derselben Blickrichtung wie diese Person.
+ *             queue, slot  statt at/x: in der Schlange von Person `queue` anstellen (Platz `slot`,
+ *                    1 = ganz vorne / geht zuerst), siehe KONZEPT-REGEL unten.
  *
  * Fehlt eine Person in einem Bild, bleibt sie wie im Bild davor.
  * Fehlen einzelne Angaben (z.B. nur pose), werden at/x/dir vom Bild davor übernommen.
@@ -22,14 +22,17 @@
  * Sekundenangaben sind noch grob.
  */
 /*
- * KONZEPT-REGEL "Aufstellen hinter dem Barren-Sitzer":
- * Wenn sich die Gruppe am Barren aufstellt, stellen sich alle HINTER die Person, die noch
- * auf dem Barren sitzt, und alle (auch der Sitzende) schauen in dieselbe Richtung.
- * Umgesetzt mit `behind: '<id>', slot: n` – so bleibt die Regel erhalten, auch wenn
- * später Personen oder Positionen getauscht werden.
- * QUEUE: Abstand des ersten Platzes zur Hüfte des Sitzenden und zwischen den Plätzen (Meter).
+ * KONZEPT-REGEL "Aufstellen am Barren des Sitzers":
+ * Am Ende von Trio-Part 1 sitzt eine Person hinten auf dem Barren (aktuell Leon). Die anderen
+ * stellen sich hinter dem Barren (in der Bildtiefe) auf, vor dem Sitzer in seiner
+ * Blickrichtung, und alle (auch der Sitzende) schauen in dieselbe Richtung.
+ * Platz 1 steht ganz vorne und springt zuerst auf, der letzte Platz steht direkt beim Sitzer.
+ * Jeder springt an seinem Platz auf den Barren (Gestackte Rollenphase).
+ * Umgesetzt mit `queue: '<id>', slot: n` – die Plätze werden relativ zum Sitzer berechnet,
+ * so bleibt die Regel erhalten, wenn Personen oder Positionen getauscht werden.
+ * QUEUE: Abstand des nächsten Platzes zur Hüfte des Sitzenden und zwischen den Plätzen (Meter).
  */
-const QUEUE = { first: 0.8, gap: 0.95 };
+const QUEUE = { first: 0.5, gap: 0.5 };
 
 const CHOREO = {
   title: 'Barren & Ringe – Choreo 2026',
@@ -331,19 +334,80 @@ const CHOREO = {
         },
         {
           title: 'Nico wacht von selbst auf · Aufstellen',
-          note: 'Laurenz, Simon und Julian stellen sich hinter Leon auf und lassen hinter Laurenz einen Platz frei. Nico wacht von selbst auf.',
+          note: 'Leon rutscht ganz nach hinten auf dem Barren. Laurenz, Simon und Julian stellen sich hinter dem Barren auf, vor Leon, und lassen einen Platz für Nico frei. Nico wacht von selbst auf.',
           p: {
-            laurenz: { pose: 'stand', behind: 'leon', slot: 1, text: 'Direkt hinter Leon anstellen (zuerst geweckt), Blick in Leons Richtung.' },
-            simon:   { pose: 'stand', behind: 'leon', slot: 3, text: 'Hinter Nicos Platz anstellen, Blick in Leons Richtung.' },
-            julian:  { pose: 'stand', behind: 'leon', slot: 4, text: 'Ganz hinten anstellen, Blick in Leons Richtung.' },
+            leon:    { pose: 'straddleSit', x: 0.1, text: 'Im Grätschsitz ganz nach hinten rutschen.' },
+            laurenz: { pose: 'stand', queue: 'leon', slot: 1, text: 'Hinter dem Barren ganz vorne anstellen (springt zuerst), Blick in Leons Richtung.' },
+            simon:   { pose: 'stand', queue: 'leon', slot: 3, text: 'Hinter dem Barren anstellen, Platz 3, Blick in Leons Richtung.' },
+            julian:  { pose: 'stand', queue: 'leon', slot: 4, text: 'Hinter dem Barren direkt bei Leon anstellen (springt als Letzter), Blick in Leons Richtung.' },
             nico:    { pose: 'sitStretch', text: 'Von selbst aufwachen: aufsetzen und strecken.' },
           },
         },
         {
-          title: 'Aufgestellt hinter Leon',
-          note: 'Alle stehen hinter Leon an Barren 1 und schauen in dieselbe Richtung wie Leon. Reihenfolge: Laurenz, Nico, Simon, Julian (Julian immer ganz hinten).',
+          title: 'Aufgestellt am Barren 1',
+          note: 'Alle stehen hinter Barren 1 und schauen in dieselbe Richtung wie Leon. Reihenfolge von vorne: Laurenz, Nico, Simon, Julian (Julian immer zuletzt).',
           p: {
-            nico: { pose: 'stand', behind: 'leon', slot: 2, text: 'Rüberkommen und hinter Laurenz einreihen, Blick in Leons Richtung.' },
+            nico: { pose: 'stand', queue: 'leon', slot: 2, text: 'Rüberkommen und hinter Laurenz einreihen, Blick in Leons Richtung.' },
+          },
+        },
+      ],
+    },
+    {
+      name: 'Gestackte Rollenphase',
+      bilder: [
+        {
+          title: 'Laurenz grätscht auf',
+          note: 'Wiederholungsmuster: Einer grätscht auf und rollt vorwärts. Während seiner Rolle grätscht der Nächste auf.',
+          p: {
+            laurenz: { pose: 'straddleSit', at: 'B1', x: 2.1, text: 'Hochspringen und voll in den Grätschsitz aufgrätschen.' },
+          },
+        },
+        {
+          title: 'Laurenz: Rolle Vorbereitung',
+          p: {
+            laurenz: { pose: 'rollPrep', x: 2.25, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
+          },
+        },
+        {
+          title: 'Laurenz rollt · Nico grätscht auf',
+          p: {
+            laurenz: { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
+            nico:    { pose: 'straddleSit', at: 'B1', x: 1.6, text: 'Während Laurenz rollt: hochspringen und aufgrätschen.' },
+          },
+        },
+        {
+          title: 'Laurenz landet · Nico: Vorbereitung',
+          p: {
+            laurenz: { pose: 'straddleSit', x: 2.6, text: 'Vorne im Grätschsitz landen.' },
+            nico:    { pose: 'rollPrep', x: 1.75, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
+          },
+        },
+        {
+          title: 'Nico rollt · Simon grätscht auf',
+          p: {
+            nico:  { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
+            simon: { pose: 'straddleSit', at: 'B1', x: 1.1, text: 'Während Nico rollt: hochspringen und aufgrätschen.' },
+          },
+        },
+        {
+          title: 'Nico landet · Simon: Vorbereitung',
+          p: {
+            nico:  { pose: 'straddleSit', x: 2.1, text: 'Im Grätschsitz hinter Laurenz landen.' },
+            simon: { pose: 'rollPrep', x: 1.25, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
+          },
+        },
+        {
+          title: 'Simon rollt · Julian grätscht auf',
+          p: {
+            simon:  { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
+            julian: { pose: 'straddleSit', at: 'B1', x: 0.6, text: 'Während Simon rollt: hochspringen und aufgrätschen. Keine Rolle!' },
+          },
+        },
+        {
+          title: 'Simon landet · alle auf Barren 1',
+          note: 'Alle fünf sitzen im Grätschsitz auf Barren 1.',
+          p: {
+            simon: { pose: 'straddleSit', x: 1.6, text: 'Im Grätschsitz hinter Nico landen.' },
           },
         },
       ],

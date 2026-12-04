@@ -7,7 +7,7 @@
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
   // ---------- Bilder auflösen: fehlende Angaben vom Bild davor übernehmen ----------
-  const PLACE_KEYS = ['pose', 'at', 'x', 'dir', 'anchor', 'y', 'behind', 'slot'];
+  const PLACE_KEYS = ['pose', 'at', 'x', 'dir', 'anchor', 'y', 'queue', 'slot'];
   const BILDER = [];
   {
     const prev = {};
@@ -18,19 +18,21 @@
         const e = {};
         for (const k of PLACE_KEYS) e[k] = own?.[k] !== undefined ? own[k] : prev[p.id]?.[k];
         if (own?.at && own.at !== prev[p.id]?.at && own.x === undefined) e.x = undefined;
-        if (own && (own.at !== undefined || own.x !== undefined) && own.behind === undefined) e.behind = e.slot = undefined;
+        if (own && (own.at !== undefined || own.x !== undefined) && own.queue === undefined) e.queue = e.slot = undefined;
         e.text = own?.text;
         e.label = own?.label;
         if (e.pose) entries[p.id] = e;
       }
-      // "Hinter X anstellen": am Boden hinter der Hüfte von X, gleiche Blickrichtung
-      for (const e of Object.values(entries)) {
-        const lead = e.behind && entries[e.behind];
-        if (!lead) continue;
+      // Schlange hinter dem Barren (Bildtiefe), vor dem Sitzer in seiner Blickrichtung.
+      // Platz 1 = ganz vorne (geht zuerst), der höchste Platz steht direkt beim Sitzer.
+      const queued = Object.values(entries).filter(e => e.queue && entries[e.queue]);
+      for (const e of queued) {
+        const lead = entries[e.queue];
+        const last = Math.max(...queued.filter(q => q.queue === e.queue).map(q => q.slot ?? 1));
         lead.sk ??= placeEntry(lead, C.apparatus);
         e.dir = lead.dir ?? 1;
         e.at = 'boden';
-        e.x = lead.sk.hip[0] - e.dir * (QUEUE.first + QUEUE.gap * ((e.slot ?? 1) - 1));
+        e.x = lead.sk.hip[0] + e.dir * (QUEUE.first + QUEUE.gap * (last - (e.slot ?? 1)));
       }
       for (const p of C.persons) {
         const e = entries[p.id];
@@ -157,7 +159,7 @@
   }
 
   // ---------- Zeichnen ----------
-  const labelOf = e => e.label ?? poseName(e);
+  const labelOf = e => e.label ?? (e.queue ? '' : poseName(e));
 
   function figures(bild, focus, withLabels) {
     // fokussierte Person zuletzt, damit sie oben liegt
@@ -168,7 +170,7 @@
       if (!e) continue;
       const dim = focus && p.id !== focus;
       out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}` +
-        (withLabels && !dim ? labelSVG(e.sk, labelOf(e), p.color) : '') + '</g>';
+        (withLabels && !dim && labelOf(e) ? labelSVG(e.sk, labelOf(e), p.color) : '') + '</g>';
     }
     return out;
   }
