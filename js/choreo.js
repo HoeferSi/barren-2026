@@ -214,6 +214,12 @@ const CHOREO = {
           },
         },
         {
+          title: 'Simon: Hochziehen gebückt',
+          p: {
+            simon: { pose: 'pikeRise', text: 'Hüfte abwinkeln und die Beine nach oben ziehen, Oberkörper kippt nach hinten (kein Frontlever).' },
+          },
+        },
+        {
           title: 'Simon: Sturzhang',
           p: {
             simon: { pose: 'inverted', text: 'Kopfüber in den gestreckten Sturzhang.' },
@@ -238,6 +244,31 @@ const CHOREO = {
             simon: { pose: 'lsit', text: 'Im Stütz an den Ringen die Beine gestreckt nach vorne heben: Winkelstütz.' },
             leon:  { pose: 'lsit', x: 0.75, text: 'Hände neben die Hüfte, hochstützen, Beine gestreckt nach vorne: Winkelstütz.' },
             nico:  { pose: 'lsit', x: 0.75, text: 'Hände neben die Hüfte, hochstützen, Beine gestreckt nach vorne: Winkelstütz.' },
+          },
+        },
+        {
+          title: 'Rolle vorwärts: Vorbereitung',
+          note: 'Rolle vorwärts auf allen Geräten gleichzeitig.',
+          p: {
+            leon:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Oberkörper nach vorne, Hüfte langsam nach oben bringen.' },
+            nico:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Oberkörper nach vorne, Hüfte langsam nach oben bringen.' },
+            simon: { pose: 'ringRollPrep', text: 'Nach vorne lehnen, Hüfte beugen und über die Ringe bringen.' },
+          },
+        },
+        {
+          title: 'Rolle vorwärts: Hüfte oben / unter den Ringen',
+          p: {
+            leon:  { pose: 'rollTop', text: 'Hüfte ganz oben, Beine gestreckt in der Luft, Ellbogen nach außen.' },
+            nico:  { pose: 'rollTop', text: 'Hüfte ganz oben, Beine gestreckt in der Luft, Ellbogen nach außen.' },
+            simon: { pose: 'pikeInverted', text: 'Nach vorne durchgerollt: Hüfte unter den Ringen, Beine zum Gesicht (Kipphang).' },
+          },
+        },
+        {
+          title: 'Rolle vorwärts: Landen',
+          p: {
+            leon:  { pose: 'straddleSit', x: 1.6, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
+            nico:  { pose: 'straddleSit', x: 1.6, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
+            simon: { pose: 'support', text: 'Kleine Kippe zurück in den Stütz.' },
           },
         },
       ],

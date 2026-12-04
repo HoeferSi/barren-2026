@@ -46,12 +46,23 @@
     if (b) setFocus(b.dataset.f || null);
   });
 
-  // Storyboard: Phasen mit nummerierten Bildern
-  $('#board').innerHTML = C.phases.map((ph, pi) =>
-    `<div class="board-phase"><div class="board-name">${esc(ph.name)}${ph.start != null ? ` <small>${fmt(ph.start)}–${fmt(ph.end)}</small>` : ''}</div><div class="board-bilder">${
-      BILDER.map((b, i) => b.pi === pi
-        ? `<button data-i="${i}" title="${esc(b.title ?? '')}">${b.bi + 1}<span>${esc(b.title ?? '')}</span></button>` : '').join('')
-    }</div></div>`).join('');
+  // Storyboard: aktuelle Phase aufgeklappt mit nummerierten Bildern, die anderen zugeklappt
+  function renderBoard() {
+    const curPi = BILDER[state.cur].pi;
+    $('#board').innerHTML = C.phases.map((ph, pi) => {
+      const time = ph.start != null ? ` <small>${fmt(ph.start)}–${fmt(ph.end)}</small>` : '';
+      const first = BILDER.findIndex(b => b.pi === pi);
+      if (pi !== curPi) {
+        return `<button class="board-phase closed" data-i="${first}" title="Zu ${esc(ph.name)} springen">${esc(ph.name)}${time}<small>${ph.bilder.length} Bilder</small></button>`;
+      }
+      return `<div class="board-phase open"><div class="board-name">${esc(ph.name)}${time}</div><div class="board-bilder">${
+        BILDER.map((b, i) => b.pi === pi
+          ? `<button data-i="${i}" class="${i === state.cur ? 'active' : ''}" title="${esc(b.title ?? '')}">${b.bi + 1}</button>` : '').join('')
+      }</div></div>`;
+    }).join('');
+    const active = $('#board .board-bilder .active');
+    if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
   $('#board').addEventListener('click', e => {
     const b = e.target.closest('button[data-i]');
     if (b) go(+b.dataset.i);
@@ -145,7 +156,7 @@
     $('#bild-title').textContent = b.title ?? '';
     $('#prev').disabled = state.cur === 0;
     $('#next').disabled = state.cur === BILDER.length - 1;
-    document.querySelectorAll('#board button').forEach(btn => btn.classList.toggle('active', +btn.dataset.i === state.cur));
+    renderBoard();
     $('#bild-note').hidden = !b.note;
     $('#bild-note').textContent = b.note ?? '';
 
