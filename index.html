@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barren-Choreo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">Choreo</h1>
+    <nav class="tabs">
+      <button data-tab="choreo" class="active">Choreo</button>
+      <button data-tab="katalog">Bewegungen</button>
+    </nav>
+  </header>
+
+  <main id="tab-choreo">
+    <div class="toolbar">
+      <div class="seg" id="focus-buttons"></div>
+      <label class="toggle"><input type="checkbox" id="labels" checked> Text an den Figuren</label>
+    </div>
+
+    <svg id="stage" class="stage" viewBox="-0.3 -3.75 12.1 4.05" preserveAspectRatio="xMidYMid meet">
+      <g class="scene"></g><g class="figs"></g>
+    </svg>
+
+    <div class="transport">
+      <button id="play" class="play" title="Abspielen / Pause (Leertaste)">▶</button>
+      <span id="clock" class="clock">0:00</span>
+      <span id="phase-name" class="phase-name"></span>
+      <label>Tempo
+        <select id="speed">
+          <option value="0.25">0,25×</option>
+          <option value="0.5">0,5×</option>
+          <option value="1" selected>1×</option>
+        </select>
+      </label>
+      <label class="toggle"><input type="checkbox" id="loop"> Phase wiederholen</label>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="tl-names" id="tl-names"></div>
+      <div class="tl-tracks" id="tl-tracks"><div class="playhead" id="playhead"></div></div>
+    </div>
+
+    <section id="overview" class="cards"></section>
+
+    <section id="focus" class="focus" hidden>
+      <svg id="focus-stage" class="focus-stage" preserveAspectRatio="xMidYMid meet">
+        <g class="scene"></g><g class="figs"></g>
+      </svg>
+      <div class="focus-info">
+        <div id="focus-now" class="now"></div>
+        <div id="focus-next" class="next"></div>
+        <div id="focus-others" class="others"></div>
+      </div>
+      <h3>Mein Ablauf</h3>
+      <ol id="focus-list" class="ablauf"></ol>
+    </section>
+
+    <p class="hint">Tastatur: Leertaste = Play/Pause, ←/→ = 1 s springen, 0–4 = Ansicht, T = Text.</p>
+  </main>
+
+  <main id="tab-katalog" hidden>
+    <p class="hint">Alle Bewegungen, die es gerade gibt. Der Name in <code>grau</code> ist der Code-Name für <code>js/choreo.js</code>.</p>
+    <div id="catalog" class="catalog"></div>
+  </main>
+
+  <script src="js/poses.js"></script>
+  <script src="js/choreo.js"></script>
+  <script src="js/figure.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/*
+ * Kinematik und Zeichnen der Strichmännchen. Weltkoordinaten in Metern,
+ * y nach oben, Boden bei y = 0. Im SVG wird y negiert.
+ */
+const BODY = { torso: 0.52, neck: 0.08, head: 0.11, uArm: 0.29, fArm: 0.31, thigh: 0.45, shin: 0.47 };
+const POSE_KEYS = ['torso', 'head', 'uArm', 'fArm', 'uArm2', 'fArm2', 'thigh', 'shin', 'thigh2', 'shin2'];
+
+function step(p, deg, len) {
+  const r = (deg * Math.PI) / 180;
+  return [p[0] + Math.sin(r) * len, p[1] + Math.cos(r) * len];
+}
+const lerp = (a, b, u) => a + (b - a) * u;
+const lerpPt = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+const ease = u => u * u * (3 - 2 * u);
+
+function normalizePose(p) {
+  const n = {};
+  n.torso = p.torso ?? 0;
+  n.head = p.head ?? n.torso;
+  n.uArm = p.uArm ?? 180;
+  n.fArm = p.fArm ?? n.uArm;
+  n.uArm2 = p.uArm2 ?? n.uArm;
+  n.fArm2 = p.fArm2 ?? (p.uArm2 != null ? n.uArm2 : n.fArm);
+  n.thigh = p.thigh ?? 180;
+  n.shin = p.shin ?? n.thigh;
+  n.thigh2 = p.thigh2 ?? n.thigh;
+  n.shin2 = p.shin2 ?? (p.thigh2 != null ? n.thigh2 : n.shin);
+  return n;
+}
+
+function mirrorPose(p, dir) {
+  if (dir === 1) return p;
+  const m = {};
+  for (const k of POSE_KEYS) m[k] = -p[k];
+  return m;
+}
+
+function lerpPose(a, b, u) {
+  const r = {};
+  for (const k of POSE_KEYS) r[k] = lerp(a[k], b[k], u);
+  return r;
+}
+
+function skeleton(pose, hip, dir) {
+  const sh = step(hip, pose.torso, BODY.torso);
+  const neck = step(sh, pose.head, BODY.neck);
+  const head = step(neck, pose.head, BODY.head);
+  const el1 = step(sh, pose.uArm, BODY.uArm), ha1 = step(el1, pose.fArm, BODY.fArm);
+  const el2 = step(sh, pose.uArm2, BODY.uArm), ha2 = step(el2, pose.fArm2, BODY.fArm);
+  const kn1 = step(hip, pose.thigh, BODY.thigh), ft1 = step(kn1, pose.shin, BODY.shin);
+  const kn2 = step(hip, pose.thigh2, BODY.thigh), ft2 = step(kn2, pose.shin2, BODY.shin);
+  const eye = step(step(head, pose.head, 0.02), pose.head + 90 * dir, 0.06);
+  return { hip, sh, neck, head, el1, ha1, el2, ha2, kn1, ft1, kn2, ft2, eye };
+}
+
+/* Hüftposition so bestimmen, dass der Ankerpunkt (Hände / Füße) auf target liegt. */
+function placeHip(pose, anchor, target, dir) {
+  if (anchor === 'hip') return target;
+  const s = skeleton(pose, [0, 0], dir);
+  const ref = anchor === 'hands'
+    ? [(s.ha1[0] + s.ha2[0]) / 2, (s.ha1[1] + s.ha2[1]) / 2]
+    : [(s.ft1[0] + s.ft2[0]) / 2, Math.min(s.ft1[1], s.ft2[1])];
+  return [target[0] - ref[0], target[1] - ref[1]];
+}
+
+function baseOf(seg, apps) {
+  const app = apps[seg.at];
+  if (!app || app.type === 'boden') return { x: seg.x ?? 0, handY: 0 };
+  return { x: app.x + (seg.x ?? 0), handY: app.h };
+}
+
+function movesFrames(seg) {
+  const m = MOVES[seg.move];
+  if (!m) throw new Error(`Unbekannte Bewegung: ${seg.move}`);
+  const frames = typeof m.frames === 'function' ? m.frames(seg) : m.frames;
+  return frames.map(f => ({ ...f, anchor: f.anchor ?? m.anchor ?? 'feet' }));
+}
+
+function resolveFrame(f, base, dir) {
+  const pose = mirrorPose(normalizePose(POSES[f.pose]), dir);
+  const x = base.x + (f.dx ?? 0) * dir;
+  const y = f.anchor === 'hands' ? base.handY + (f.dy ?? 0) : (f.dy ?? 0);
+  return { pose, anchor: f.anchor, target: [x, y] };
+}
+
+/* Skelett einer Bewegung bei Fortschritt p (0..1). */
+function sampleSegment(seg, p, apps) {
+  const dir = seg.dir ?? 1;
+  const base = baseOf(seg, apps);
+  const frames = movesFrames(seg);
+  const reps = seg.repeat ?? 1;
+  const q = p >= 1 ? 1 : (p * reps) % 1;
+
+  let i = 0;
+  while (i < frames.length - 2 && q > frames[i + 1].at) i++;
+  const fa = frames[i], fb = frames[Math.min(i + 1, frames.length - 1)];
+  const span = fb.at - fa.at;
+  const u = span > 0 ? ease(Math.min(1, Math.max(0, (q - fa.at) / span))) : 1;
+
+  const A = resolveFrame(fa, base, dir), B = resolveFrame(fb, base, dir);
+  const pose = lerpPose(A.pose, B.pose, u);
+  let hip;
+  if (A.anchor === B.anchor && A.anchor !== 'hip') {
+    hip = placeHip(pose, A.anchor, lerpPt(A.target, B.target, u), dir);
+  } else {
+    hip = lerpPt(placeHip(A.pose, A.anchor, A.target, dir), placeHip(B.pose, B.anchor, B.target, dir), u);
+  }
+  return skeleton(pose, hip, dir);
+}
+
+// ---------- SVG ----------
+const P = p => `${p[0].toFixed(3)},${(-p[1]).toFixed(3)}`;
+
+function figureSVG(s, color) {
+  const limb = (a, b, c) => `M${P(a)}L${P(b)}L${P(c)}`;
+  return `<g class="fig" stroke="${color}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="far" d="${limb(s.sh, s.el2, s.ha2)} ${limb(s.hip, s.kn2, s.ft2)}"/>
+    <path class="near" d="M${P(s.hip)}L${P(s.sh)}L${P(s.neck)} ${limb(s.hip, s.kn1, s.ft1)} ${limb(s.sh, s.el1, s.ha1)}"/>
+    <circle cx="${s.head[0].toFixed(3)}" cy="${(-s.head[1]).toFixed(3)}" r="${BODY.head}" fill="${color}" stroke="none"/>
+    <circle cx="${s.eye[0].toFixed(3)}" cy="${(-s.eye[1]).toFixed(3)}" r="0.022" fill="#fff" stroke="none"/>
+  </g>`;
+}
+
+function topOf(s) {
+  return Math.max(s.head[1], s.ha1[1], s.ha2[1], s.ft1[1], s.ft2[1]) + 0.15;
+}
+
+function labelSVG(s, text, color) {
+  const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<text class="label" x="${s.hip[0].toFixed(3)}" y="${(-topOf(s)).toFixed(3)}" fill="${color}">${esc}</text>`;
+}
+
+function sceneSVG(apps) {
+  let out = '<line class="floor" x1="-50" y1="0" x2="50" y2="0"/>';
+  for (const a of Object.values(apps)) {
+    if (a.type === 'barren') {
+      const x0 = a.x, x1 = a.x + a.len;
+      out += `<rect class="mat" x="${x0 - 0.6}" y="-0.08" width="${a.len + 1.2}" height="0.08"/>`;
+      for (const ux of [x0 + 0.45, x1 - 0.45]) {
+        out += `<line class="post" x1="${ux}" y1="0" x2="${ux}" y2="${-a.h}"/>`;
+        out += `<line class="foot" x1="${ux - 0.35}" y1="-0.02" x2="${ux + 0.35}" y2="-0.02"/>`;
+      }
+      out += `<line class="rail far" x1="${x0}" y1="${-a.h - 0.05}" x2="${x1}" y2="${-a.h - 0.05}"/>`;
+      out += `<line class="rail" x1="${x0}" y1="${-a.h}" x2="${x1}" y2="${-a.h}"/>`;
+    } else if (a.type === 'ringe') {
+      out += `<rect class="mat" x="${a.x - 1}" y="-0.08" width="2" height="0.08"/>`;
+      out += `<line class="strap" x1="${a.x - 0.04}" y1="-6" x2="${a.x - 0.04}" y2="${-a.h - 0.18}"/>`;
+      out += `<line class="strap" x1="${a.x + 0.04}" y1="-6" x2="${a.x + 0.04}" y2="${-a.h - 0.18}"/>`;
+      out += `<circle class="ring" cx="${a.x}" cy="${-a.h - 0.09}" r="0.09"/>`;
+    }
+    if (a.label) {
+      const lx = a.type === 'barren' ? a.x + a.len / 2 : a.x;
+      out += `<text class="app-label" x="${lx}" y="0.22">${a.label}</text>`;
+    }
+  }
+  return out;
+}

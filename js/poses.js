@@ -1,0 +1,202 @@
+/*
+ * Posen- und Bewegungsbibliothek.
+ *
+ * Winkel in Grad, absolut (nicht relativ zum Elternglied), Blickrichtung nach rechts:
+ *     0 = nach oben,  90 = nach vorne,  180 = nach unten,  270 = nach hinten
+ * Zwischen zwei Posen wird linear interpoliert – OHNE Umbruch bei 360°.
+ * Damit lässt sich die Drehrichtung steuern: Beine von 180 nach 360 gehen
+ * "hinten hoch" (z.B. in den Handstand), von 180 nach 0 "vorne hoch".
+ *
+ * Glieder: torso (Hüfte→Schulter), head, uArm/fArm (Ober-/Unterarm),
+ * thigh/shin (Ober-/Unterschenkel). uArm2/fArm2/thigh2/shin2 = Glieder auf der
+ * abgewandten Seite (fehlen sie, gleich wie die nahe Seite).
+ */
+const POSES = {
+  // ---------- Boden ----------
+  stand:    { torso: 0, uArm: 172, uArm2: 190, thigh: 176, thigh2: 186 },
+  armsUp:   { torso: 0, uArm: 0, thigh: 180 },
+  reach:    { torso: 0, uArm: 25, thigh: 180 },
+  jumpPrep: { torso: 25, head: 15, uArm: 225, fArm: 215, thigh: 140, shin: 210 },
+  crouch:   { torso: 35, head: 20, uArm: 110, fArm: 95, thigh: 95, shin: 205 },
+  stepA:    { torso: 0, uArm: 205, fArm: 195, uArm2: 155, fArm2: 140, thigh: 160, shin: 170, thigh2: 205, shin2: 215 },
+  stepB:    { torso: 0, uArm: 155, fArm: 140, uArm2: 205, fArm2: 195, thigh: 205, shin: 215, thigh2: 160, shin2: 170 },
+
+  // ---------- Barren (Hände am Holm) ----------
+  support:       { torso: 0, uArm: 180, thigh: 180 },
+  supportWalkA:  { torso: -4, uArm: 192, uArm2: 170, thigh: 172, thigh2: 186 },
+  supportWalkB:  { torso: -4, uArm: 170, uArm2: 192, thigh: 186, thigh2: 172 },
+  supportFront:  { torso: -65, head: -50, uArm: 172, thigh: 112 },
+  supportBack:   { torso: 55, head: 60, uArm: 188, thigh: 245 },
+  lsit:          { torso: -8, uArm: 182, thigh: 92 },
+  handstand:     { torso: 180, head: 180, uArm: 180, thigh: 360 },
+  shoulderStand: { torso: 180, head: 170, uArm: 95, fArm: 125, thigh: 360 },
+  flight:        { torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
+
+  // ---------- Ringe (Hände am Ring) ----------
+  hang:         { torso: 0, uArm: 0, thigh: 180 },
+  hangFront:    { torso: -35, head: -30, uArm: -32, thigh: 145 },
+  hangBack:     { torso: 35, head: 45, uArm: 32, thigh: 215 },
+  hangPike:     { torso: 0, uArm: 0, thigh: 90 },
+  tuckHang:     { torso: -15, uArm: -5, thigh: 50, shin: 175 },
+  invertedTuck: { torso: -165, head: -165, uArm: -5, thigh: -80, shin: -5 },
+  inverted:     { torso: -180, head: -180, uArm: 0, thigh: 0 },
+  invertedPike: { torso: -180, head: -180, uArm: 0, thigh: -155 },
+};
+
+/* Gangarten mit variabler Strecke: Schritte werden aus seg.dist erzeugt. */
+function stepFrames(dist, stepLen, still, a, b) {
+  const n = Math.max(2, Math.round(Math.abs(dist) / stepLen));
+  const frames = [];
+  for (let i = 0; i <= n; i++) {
+    const pose = i === 0 || i === n ? still : (i % 2 ? a : b);
+    frames.push({ at: i / n, pose, dx: (dist * i) / n });
+  }
+  return frames;
+}
+
+/*
+ * Bewegungen = Folge von Keyframes. at: 0..1 innerhalb der Bewegung.
+ * anchor: 'hands' (Hände am Gerät), 'feet' (Füße am Boden), 'hip' (Flugphase,
+ * dy = absolute Hüfthöhe). dx = Versatz in Blickrichtung (Meter).
+ */
+const MOVES = {
+  // ---------- Boden ----------
+  stehen: {
+    name: 'Stehen', app: 'boden', anchor: 'feet',
+    desc: 'Ruhig in Grundstellung stehen, Körper gespannt, Blick nach vorne.',
+    frames: [{ at: 0, pose: 'stand' }, { at: 1, pose: 'stand' }],
+  },
+  gruss: {
+    name: 'Grüßen', app: 'boden', anchor: 'feet',
+    desc: 'Beide Arme gestreckt nach oben, kurz halten, wieder runter.',
+    frames: [{ at: 0, pose: 'stand' }, { at: 0.3, pose: 'armsUp' }, { at: 0.7, pose: 'armsUp' }, { at: 1, pose: 'stand' }],
+  },
+  gehen: {
+    name: 'Gehen', app: 'boden', anchor: 'feet',
+    desc: 'Locker in Blickrichtung zur nächsten Position gehen.',
+    frames: seg => stepFrames(seg.dist ?? 1.5, 0.35, 'stand', 'stepA', 'stepB'),
+  },
+
+  // ---------- Barren ----------
+  aufsprung: {
+    name: 'Aufsprung in den Stütz', app: 'barren',
+    desc: 'Zwischen den Holmen stehen, Hände auf die Holme, abspringen und in den Stütz drücken. Arme gestreckt, Schultern tief.',
+    frames: [
+      { at: 0, pose: 'stand', anchor: 'feet', dx: -0.1 },
+      { at: 0.2, pose: 'reach', anchor: 'feet', dx: -0.1 },
+      { at: 0.4, pose: 'jumpPrep', anchor: 'feet', dx: -0.1 },
+      { at: 0.75, pose: 'support', anchor: 'hands' },
+      { at: 1, pose: 'support', anchor: 'hands' },
+    ],
+  },
+  stuetz: {
+    name: 'Stütz halten', app: 'barren', anchor: 'hands',
+    desc: 'Gestreckter Stütz: Arme durchgedrückt, Körper gespannt, Beine geschlossen.',
+    frames: [{ at: 0, pose: 'support' }, { at: 1, pose: 'support' }],
+  },
+  schwingen: {
+    name: 'Schwingen im Stütz', app: 'barren', anchor: 'hands',
+    desc: 'Aus den Schultern pendeln: Vorschwung, Rückschwung. Körper bleibt gestreckt, Arme gerade.',
+    frames: [
+      { at: 0, pose: 'support' }, { at: 0.25, pose: 'supportFront' }, { at: 0.5, pose: 'support' },
+      { at: 0.75, pose: 'supportBack' }, { at: 1, pose: 'support' },
+    ],
+  },
+  winkelstuetz: {
+    name: 'Winkelstütz', app: 'barren', anchor: 'hands',
+    desc: 'Gestreckte Beine waagerecht nach vorne heben und halten (L-Sitz).',
+    frames: [{ at: 0, pose: 'support' }, { at: 0.3, pose: 'lsit' }, { at: 0.75, pose: 'lsit' }, { at: 1, pose: 'support' }],
+  },
+  stuetzgehen: {
+    name: 'Stützgehen', app: 'barren', anchor: 'hands',
+    desc: 'Im Stütz abwechselnd die Hände nach vorne setzen und so den Holm entlang wandern.',
+    frames: seg => stepFrames(seg.dist ?? 1, 0.25, 'support', 'supportWalkA', 'supportWalkB'),
+  },
+  schulterstand: {
+    name: 'Schulterstand', app: 'barren', anchor: 'hands',
+    desc: 'Aus dem Rückschwung Arme beugen, Oberarme auf die Holme, Beine gestreckt nach oben. Halten, dann zurück in den Stütz.',
+    frames: [
+      { at: 0, pose: 'support' }, { at: 0.2, pose: 'supportBack' }, { at: 0.45, pose: 'shoulderStand' },
+      { at: 0.75, pose: 'shoulderStand' }, { at: 0.9, pose: 'supportBack' }, { at: 1, pose: 'support' },
+    ],
+  },
+  handstand: {
+    name: 'Handstand', app: 'barren', anchor: 'hands',
+    desc: 'Aus dem Rückschwung in den Handstand schwingen, Arme gestreckt, Körper gerade. Halten und zurückschwingen.',
+    frames: [
+      { at: 0, pose: 'support' }, { at: 0.2, pose: 'supportBack' }, { at: 0.45, pose: 'handstand' },
+      { at: 0.75, pose: 'handstand' }, { at: 0.9, pose: 'supportBack' }, { at: 1, pose: 'support' },
+    ],
+  },
+  wende: {
+    name: 'Abgang (Wende)', app: 'barren',
+    desc: 'Rückschwung, im Vorschwung über einen Holm abgehen, Hand umgreifen und sicher landen.',
+    frames: [
+      { at: 0, pose: 'support', anchor: 'hands' },
+      { at: 0.15, pose: 'supportBack', anchor: 'hands' },
+      { at: 0.4, pose: 'supportFront', anchor: 'hands' },
+      { at: 0.6, pose: 'flight', anchor: 'hip', dx: 0.55, dy: 1.75 },
+      { at: 0.82, pose: 'crouch', anchor: 'feet', dx: 0.85 },
+      { at: 1, pose: 'stand', anchor: 'feet', dx: 0.85 },
+    ],
+  },
+
+  // ---------- Ringe ----------
+  anspringen: {
+    name: 'Anspringen in den Hang', app: 'ringe',
+    desc: 'Unter den Ringen stehen, Arme hoch, abspringen und die Ringe greifen.',
+    frames: [
+      { at: 0, pose: 'stand', anchor: 'feet' },
+      { at: 0.25, pose: 'armsUp', anchor: 'feet' },
+      { at: 0.55, pose: 'hang', anchor: 'hands' },
+      { at: 1, pose: 'hang', anchor: 'hands' },
+    ],
+  },
+  haengen: {
+    name: 'Hängen', app: 'ringe', anchor: 'hands',
+    desc: 'Ruhiger Streckhang, Körper gespannt.',
+    frames: [{ at: 0, pose: 'hang' }, { at: 1, pose: 'hang' }],
+  },
+  ringschwingen: {
+    name: 'Schaukeln', app: 'ringe', anchor: 'hands',
+    desc: 'Im Streckhang vor und zurück schaukeln, Körper gestreckt.',
+    frames: [
+      { at: 0, pose: 'hang' }, { at: 0.25, pose: 'hangFront' }, { at: 0.5, pose: 'hang' },
+      { at: 0.75, pose: 'hangBack' }, { at: 1, pose: 'hang' },
+    ],
+  },
+  hangwinkel: {
+    name: 'Hangwinkel', app: 'ringe', anchor: 'hands',
+    desc: 'Im Hang die gestreckten Beine waagerecht nach vorne heben und halten.',
+    frames: [{ at: 0, pose: 'hang' }, { at: 0.3, pose: 'hangPike' }, { at: 0.75, pose: 'hangPike' }, { at: 1, pose: 'hang' }],
+  },
+  sturzhang: {
+    name: 'Sturzhang', app: 'ringe', anchor: 'hands',
+    desc: 'Beine anhocken, rückwärts kippen bis Kopf nach unten, Beine gestreckt nach oben. Halten, langsam zurück.',
+    frames: [
+      { at: 0, pose: 'hang' }, { at: 0.15, pose: 'tuckHang' }, { at: 0.3, pose: 'invertedTuck' },
+      { at: 0.42, pose: 'inverted' }, { at: 0.7, pose: 'inverted' }, { at: 0.82, pose: 'invertedTuck' },
+      { at: 0.92, pose: 'tuckHang' }, { at: 1, pose: 'hang' },
+    ],
+  },
+  sturzhangGebueckt: {
+    name: 'Gebückter Sturzhang', app: 'ringe', anchor: 'hands',
+    desc: 'Aus dem gestreckten Sturzhang die Beine gestreckt Richtung Gesicht klappen, halten, wieder strecken und zurück.',
+    frames: [
+      { at: 0, pose: 'hang' }, { at: 0.12, pose: 'tuckHang' }, { at: 0.24, pose: 'invertedTuck' },
+      { at: 0.34, pose: 'inverted' }, { at: 0.5, pose: 'invertedPike' }, { at: 0.62, pose: 'invertedPike' },
+      { at: 0.72, pose: 'inverted' }, { at: 0.82, pose: 'invertedTuck' }, { at: 0.92, pose: 'tuckHang' },
+      { at: 1, pose: 'hang' },
+    ],
+  },
+  absteigen: {
+    name: 'Abspringen', app: 'ringe',
+    desc: 'Ringe loslassen, weich in den Knien landen und aufrichten.',
+    frames: [
+      { at: 0, pose: 'hang', anchor: 'hands' },
+      { at: 0.15, pose: 'hang', anchor: 'hands' },
+      { at: 0.6, pose: 'crouch', anchor: 'feet' },
+      { at: 1, pose: 'stand', anchor: 'feet' },
+    ],
+  },
+};
