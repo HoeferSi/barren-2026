@@ -4,6 +4,8 @@
  */
 const BODY = { torso: 0.52, neck: 0.08, head: 0.11, uArm: 0.29, fArm: 0.31, thigh: 0.45, shin: 0.47 };
 const POSE_KEYS = ['torso', 'head', 'uArm', 'fArm', 'uArm2', 'fArm2', 'thigh', 'shin', 'thigh2', 'shin2'];
+// Verkürzung (0..1) für Glieder, die in die Bildtiefe zeigen: 1 = volle Länge
+const SCALE_KEYS = ['fsTorso', 'fsArm', 'fsThigh', 'fsShin'];
 
 function step(p, deg, len) {
   const r = (deg * Math.PI) / 180;
@@ -25,6 +27,7 @@ function normalizePose(p) {
   n.shin = p.shin ?? n.thigh;
   n.thigh2 = p.thigh2 ?? n.thigh;
   n.shin2 = p.shin2 ?? (p.thigh2 != null ? n.thigh2 : n.shin);
+  for (const k of SCALE_KEYS) n[k] = p[k] ?? 1;
   return n;
 }
 
@@ -32,23 +35,26 @@ function mirrorPose(p, dir) {
   if (dir === 1) return p;
   const m = {};
   for (const k of POSE_KEYS) m[k] = -p[k];
+  for (const k of SCALE_KEYS) m[k] = p[k];
   return m;
 }
 
 function lerpPose(a, b, u) {
   const r = {};
-  for (const k of POSE_KEYS) r[k] = lerp(a[k], b[k], u);
+  for (const k of [...POSE_KEYS, ...SCALE_KEYS]) r[k] = lerp(a[k], b[k], u);
   return r;
 }
 
 function skeleton(pose, hip, dir) {
-  const sh = step(hip, pose.torso, BODY.torso);
+  const T = BODY.torso * pose.fsTorso, UA = BODY.uArm * pose.fsArm, FA = BODY.fArm * pose.fsArm;
+  const TH = BODY.thigh * pose.fsThigh, SH = BODY.shin * pose.fsShin;
+  const sh = step(hip, pose.torso, T);
   const neck = step(sh, pose.head, BODY.neck);
   const head = step(neck, pose.head, BODY.head);
-  const el1 = step(sh, pose.uArm, BODY.uArm), ha1 = step(el1, pose.fArm, BODY.fArm);
-  const el2 = step(sh, pose.uArm2, BODY.uArm), ha2 = step(el2, pose.fArm2, BODY.fArm);
-  const kn1 = step(hip, pose.thigh, BODY.thigh), ft1 = step(kn1, pose.shin, BODY.shin);
-  const kn2 = step(hip, pose.thigh2, BODY.thigh), ft2 = step(kn2, pose.shin2, BODY.shin);
+  const el1 = step(sh, pose.uArm, UA), ha1 = step(el1, pose.fArm, FA);
+  const el2 = step(sh, pose.uArm2, UA), ha2 = step(el2, pose.fArm2, FA);
+  const kn1 = step(hip, pose.thigh, TH), ft1 = step(kn1, pose.shin, SH);
+  const kn2 = step(hip, pose.thigh2, TH), ft2 = step(kn2, pose.shin2, SH);
   const eye = step(step(head, pose.head, 0.02), pose.head + 90 * dir, 0.06);
   return { hip, sh, neck, head, el1, ha1, el2, ha2, kn1, ft1, kn2, ft2, eye };
 }

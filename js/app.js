@@ -200,11 +200,14 @@
     return out;
   }
 
+  // Beschriftung in der Stirnansicht auf die Seite der Figur (mittig sitzend: Seite der Beine)
+  const frontSide = sk => Math.abs(sk.hip[0]) > 0.05 ? Math.sign(sk.hip[0]) : Math.sign(sk.ft1[0] - sk.hip[0]) || 1;
+
   // Stirnansicht nur, wenn im Bild jemand eine Querbewegung macht
   const frontBild = b => ({
     entries: Object.fromEntries(Object.entries(b.entries)
       .filter(([, e]) => e.frontSk).map(([id, e]) => [id, { pose: e.front.pose, sk: e.frontSk, label: person(id).name,
-        labelSk: { ...e.frontSk, hip: [Math.sign(e.frontSk.hip[0] || 1) * Math.max(Math.abs(e.frontSk.hip[0]), 0.6), 0] } }])),
+        labelSk: { ...e.frontSk, hip: [frontSide(e.frontSk) * Math.max(Math.abs(e.frontSk.hip[0]), 0.6), 0] } }])),
   });
 
   function renderFront(b, prev) {

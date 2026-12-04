@@ -12,6 +12,8 @@
  * Glieder: torso (Hüfte→Schulter), head, uArm/fArm (Ober-/Unterarm),
  * thigh/shin (Ober-/Unterschenkel). uArm2/fArm2/thigh2/shin2 = Glieder auf der
  * abgewandten Seite (fehlen sie, gleich wie die nahe Seite).
+ * fsTorso/fsArm/fsThigh/fsShin: Verkürzung 0..1 für Glieder, die in die Bildtiefe zeigen
+ * (z. B. Querbewegungen am Barren in der Seitenansicht).
  */
 /*
  * name   = Anzeige-Name, app = Gruppe im Katalog
@@ -52,9 +54,10 @@ const POSES = {
   rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },
 
   // Seitenansicht-Näherungen für Querbewegungen (Details in der Stirnansicht)
-  railProne: { name: 'Bauchlage quer', app: 'barren', anchor: 'lie', torso: 75, head: 100, uArm: 150, fArm: 170, thigh: 185, shin: 180 },
-  floorSit:  { name: 'Sitzen (gelandet)', app: 'boden', anchor: 'lie', torso: -10, head: -5, uArm: 330, fArm: 340, thigh: 88, shin: 92 },
-  railSit:   { name: 'Seitsitz', app: 'barren', anchor: 'lie', torso: 0, uArm: 172, fArm: 178, uArm2: 188, fArm2: 182, thigh: 170, shin: 180, thigh2: 186, shin2: 182 },
+  railProne: { name: 'Bauchlage quer', app: 'barren', anchor: 'lie', torso: 90, head: 120, fsTorso: 0.2, uArm: 170, fArm: 180, fsArm: 0.35, thigh: 270, shin: 270, fsThigh: 0.2, fsShin: 0.2 },
+  railRollOver: { name: 'Abrollen über den Holm', app: 'barren', anchor: 'lie', torso: 180, head: 185, uArm: 5, fArm: 0, thigh: 0, shin: 355, fsThigh: 0.9, fsShin: 0.85 },
+  floorSit:  { name: 'Sitzen (gelandet)', app: 'boden', anchor: 'lie', torso: -5, uArm: 0, fArm: 5, uArm2: 10, fArm2: 15, thigh: 160, shin: 180, fsThigh: 0.2, fsShin: 0.2 },
+  railSit:   { name: 'Seitsitz', app: 'barren', anchor: 'lie', torso: 0, uArm: 172, fArm: 178, uArm2: 188, fArm2: 182, thigh: 175, fsThigh: 0.2, shin: 180, thigh2: 185, shin2: 182 },
 
   // ---------- Stirnansicht (Blick längs zum Barren), definiert mit Blick nach rechts ----------
   qSideSit:  { name: 'Seitsitz', app: 'quer', anchor: 'lie', torso: 0, uArm: 195, fArm: 175, thigh: 90, shin: 180 },

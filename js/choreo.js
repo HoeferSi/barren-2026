@@ -424,14 +424,14 @@ const CHOREO = {
       bilder: [
         {
           title: 'Beine rüber',
-          note: 'Die drei in der Mitte bringen gleichzeitig ein Bein zum anderen und sitzen danach seitlich auf einem Holm – abwechselnd links, rechts, links. Leon und Julian bleiben im Grätschsitz.',
+          note: 'Die drei in der Mitte bringen gleichzeitig ein Bein zum anderen und sitzen danach quer über beiden Holmen, beide Beine auf einer Seite raus – abwechselnd links, rechts, links. Leon und Julian bleiben im Grätschsitz.',
           p: {
-            laurenz: { pose: 'railSit', front: { pose: 'qSideSit', at: 'L', dir: -1 },
-                       text: 'Rechtes Bein rüber zum linken: seitlich auf dem linken Holm sitzen.' },
-            nico:    { pose: 'railSit', front: { pose: 'qSideSit', at: 'R', dir: 1 },
-                       text: 'Linkes Bein rüber zum rechten: seitlich auf dem rechten Holm sitzen.' },
-            simon:   { pose: 'railSit', front: { pose: 'qSideSit', at: 'L', dir: -1 },
-                       text: 'Rechtes Bein rüber zum linken: seitlich auf dem linken Holm sitzen.' },
+            laurenz: { pose: 'railSit', front: { pose: 'qSideSit', at: 'L', x: 0.23, dir: -1 },
+                       text: 'Rechtes Bein rüber zum linken: quer über beide Holme sitzen, beide Beine links raus.' },
+            nico:    { pose: 'railSit', front: { pose: 'qSideSit', at: 'R', x: -0.23, dir: 1 },
+                       text: 'Linkes Bein rüber zum rechten: quer über beide Holme sitzen, beide Beine rechts raus.' },
+            simon:   { pose: 'railSit', front: { pose: 'qSideSit', at: 'L', x: 0.23, dir: -1 },
+                       text: 'Rechtes Bein rüber zum linken: quer über beide Holme sitzen, beide Beine links raus.' },
           },
         },
         {
@@ -447,9 +447,9 @@ const CHOREO = {
           title: 'Abrollen vorwärts',
           note: 'Alle drei rollen gleichzeitig vorwärts über den Holm beim Kopf ab – Laurenz und Simon nach rechts, Nico nach links.',
           p: {
-            laurenz: { pose: 'rollTop', front: { pose: 'qRollOver', at: 'R', dir: 1 }, text: 'Vorwärts über den rechten Holm abrollen (Kopf voraus nach außen).' },
-            nico:    { pose: 'rollTop', front: { pose: 'qRollOver', at: 'L', dir: -1 }, text: 'Vorwärts über den linken Holm abrollen (Kopf voraus nach außen).' },
-            simon:   { pose: 'rollTop', front: { pose: 'qRollOver', at: 'R', dir: 1 }, text: 'Vorwärts über den rechten Holm abrollen (Kopf voraus nach außen).' },
+            laurenz: { pose: 'railRollOver', front: { pose: 'qRollOver', at: 'R', dir: 1 }, text: 'Vorwärts über den rechten Holm abrollen (Kopf voraus nach außen).' },
+            nico:    { pose: 'railRollOver', front: { pose: 'qRollOver', at: 'L', dir: -1 }, text: 'Vorwärts über den linken Holm abrollen (Kopf voraus nach außen).' },
+            simon:   { pose: 'railRollOver', front: { pose: 'qRollOver', at: 'R', dir: 1 }, text: 'Vorwärts über den rechten Holm abrollen (Kopf voraus nach außen).' },
           },
         },
         {
