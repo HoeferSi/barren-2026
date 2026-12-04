@@ -60,7 +60,7 @@ code { color: var(--muted); }
 .stage, .focus-stage, .catalog svg {
   display: block; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
 }
-.stage { aspect-ratio: 12.4 / 4.05; }
+.stage { aspect-ratio: 12.8 / 4.05; }
 .focus-stage { aspect-ratio: 4.6 / 4.05; max-height: 60vh; }
 .floor { stroke: var(--line); stroke-width: 0.03; }
 .mat { fill: var(--mat); }
@@ -152,6 +152,8 @@ small { font-weight: 400; color: var(--muted); }
 .catalog figcaption { padding: 6px 2px; }
 .catalog figcaption b { display: block; }
 .catalog figcaption small { color: var(--muted); }
+.catalog figure.unused svg { opacity: 0.45; }
+.catalog figure.used figcaption small { color: var(--accent); }
 
 .hint { color: var(--muted); font-size: 13px; }
 

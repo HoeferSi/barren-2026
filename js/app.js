@@ -4,6 +4,7 @@
   const person = id => C.persons.find(p => p.id === id);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const poseName = e => POSES[e.pose]?.name ?? e.pose;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
   // ---------- Bilder auflösen: fehlende Angaben vom Bild davor übernehmen ----------
   const PLACE_KEYS = ['pose', 'at', 'x', 'dir', 'anchor', 'y'];
@@ -47,7 +48,7 @@
 
   // Storyboard: Phasen mit nummerierten Bildern
   $('#board').innerHTML = C.phases.map((ph, pi) =>
-    `<div class="board-phase"><div class="board-name">${esc(ph.name)}</div><div class="board-bilder">${
+    `<div class="board-phase"><div class="board-name">${esc(ph.name)}${ph.start != null ? ` <small>${fmt(ph.start)}–${fmt(ph.end)}</small>` : ''}</div><div class="board-bilder">${
       BILDER.map((b, i) => b.pi === pi
         ? `<button data-i="${i}" title="${esc(b.title ?? '')}">${b.bi + 1}<span>${esc(b.title ?? '')}</span></button>` : '').join('')
     }</div></div>`).join('');
@@ -140,7 +141,7 @@
     const b = BILDER[state.cur];
     const prev = state.ghost ? BILDER[state.cur - 1] : null;
 
-    $('#bild-where').textContent = `${b.phase.name} · Bild ${b.bi + 1} von ${b.phase.bilder.length}` + (b.count ? ` · Zählzeit ${b.count}` : '');
+    $('#bild-where').textContent = `${b.phase.name} · Bild ${b.bi + 1} von ${b.phase.bilder.length}` + (b.time != null ? ` · ${fmt(b.time)}` : '') + (b.count ? ` · Zählzeit ${b.count}` : '');
     $('#bild-title').textContent = b.title ?? '';
     $('#prev').disabled = state.cur === 0;
     $('#next').disabled = state.cur === BILDER.length - 1;
@@ -196,14 +197,16 @@
   const CAT_GROUPS = { boden: 'Boden', barren: 'Barren', ringe: 'Ringe' };
 
   function buildCatalog() {
+    const used = {};
+    for (const b of BILDER) for (const e of Object.values(b.entries)) if (e.changed) used[e.pose] = (used[e.pose] ?? 0) + 1;
     let html = '';
     for (const [app, title] of Object.entries(CAT_GROUPS)) {
       html += `<h2>${title}</h2>`;
       for (const [id, pose] of Object.entries(POSES)) {
         if (pose.app !== app) continue;
         const sk = placeEntry({ pose: id, at: 'a', x: app === 'barren' ? 1.6 : 0, dir: 1 }, { a: CAT_APPS[app] });
-        html += `<figure><svg viewBox="-1.8 -3.7 3.6 3.95"><g class="scene">${sceneSVG({ a: CAT_APPS[app] })}</g>${figureSVG(sk, 'var(--accent)')}</svg>
-          <figcaption><b>${esc(pose.name)}</b> <code>${id}</code></figcaption></figure>`;
+        html += `<figure class="${used[id] ? 'used' : 'unused'}"><svg viewBox="-1.8 -3.7 3.6 3.95"><g class="scene">${sceneSVG({ a: CAT_APPS[app] })}</g>${figureSVG(sk, 'var(--accent)')}</svg>
+          <figcaption><b>${esc(pose.name)}</b> <code>${id}</code><br><small>${used[id] ? `verwendet in ${used[id]} Bild${used[id] > 1 ? 'ern' : ''}` : 'nicht verwendet'}</small></figcaption></figure>`;
       }
     }
     $('#catalog').innerHTML = html;

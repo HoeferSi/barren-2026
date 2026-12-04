@@ -16,7 +16,8 @@
 /*
  * name   = Anzeige-Name, app = Gruppe im Katalog
  * anchor = woran die Pose festgemacht wird: 'feet' (Füße am Boden, Standard),
- *          'hands' (Hände am Holm / Ring), 'hip' (Flug, Hüfthöhe über y)
+ *          'hands' (Hände am Holm / Ring), 'hip' (Flug, Hüfthöhe über y),
+ *          'lie' (liegt mit der Hüfte auf dem Gerät)
  */
 const POSES = {
   // ---------- Boden ----------
@@ -30,6 +31,7 @@ const POSES = {
   flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
 
   // ---------- Barren (Hände am Holm) ----------
+  sleep:         { name: 'Schlafen', app: 'barren', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 180, fArm2: 175, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
   support:       { name: 'Stütz', app: 'barren', anchor: 'hands', torso: 0, uArm: 180, thigh: 180 },
   supportWalkA:  { name: 'Stützgehen', app: 'barren', anchor: 'hands', torso: -4, uArm: 192, uArm2: 170, thigh: 172, thigh2: 186 },
   supportWalkB:  { name: 'Stützgehen (andere Hand)', app: 'barren', anchor: 'hands', torso: -4, uArm: 170, uArm2: 192, thigh: 186, thigh2: 172 },

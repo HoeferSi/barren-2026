@@ -55,7 +55,7 @@ function skeleton(pose, hip, dir) {
 
 /* Hüftposition so bestimmen, dass der Ankerpunkt (Hände / Füße) auf target liegt. */
 function placeHip(pose, anchor, target, dir) {
-  if (anchor === 'hip') return target;
+  if (anchor === 'hip' || anchor === 'lie') return target;
   const s = skeleton(pose, [0, 0], dir);
   const ref = anchor === 'hands'
     ? [(s.ha1[0] + s.ha2[0]) / 2, (s.ha1[1] + s.ha2[1]) / 2]
@@ -116,7 +116,9 @@ function placeEntry(e, apps) {
   const pose = mirrorPose(normalizePose(def), dir);
   const anchor = e.anchor ?? def.anchor ?? 'feet';
   const base = baseOf(e, apps);
-  const y = anchor === 'hands' ? base.handY : (e.y ?? (anchor === 'hip' ? 1.75 : 0));
+  const y = anchor === 'hands' ? base.handY
+    : anchor === 'lie' ? base.handY + 0.1
+    : (e.y ?? (anchor === 'hip' ? 1.75 : 0));
   return skeleton(pose, placeHip(pose, anchor, [base.x, y], dir), dir);
 }
 
@@ -134,7 +136,7 @@ function figureSVG(s, color) {
 }
 
 function topOf(s) {
-  return Math.max(s.head[1], s.ha1[1], s.ha2[1], s.ft1[1], s.ft2[1]) + 0.15;
+  return Math.max(...['head', 'el1', 'el2', 'ha1', 'ha2', 'kn1', 'kn2', 'ft1', 'ft2'].map(k => s[k][1])) + 0.18;
 }
 
 function labelSVG(s, text, color) {
