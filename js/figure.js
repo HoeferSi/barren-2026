@@ -118,7 +118,7 @@ function placeEntry(e, apps) {
   const base = baseOf(e, apps);
   const y = anchor === 'hands' ? base.handY
     : anchor === 'lie' ? base.handY + 0.1
-    : (e.y ?? (anchor === 'hip' ? 1.75 : 0));
+    : anchor === 'hip' ? (e.y ?? 1.75) : 0;
   return skeleton(pose, placeHip(pose, anchor, [base.x, y], dir), dir);
 }
 

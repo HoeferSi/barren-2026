@@ -13,12 +13,24 @@
  *             dir    1 = schaut nach rechts, -1 = nach links
  *             text   optional: Erklärung für die Person
  *             label  optional: Text über der Figur (sonst der Posen-Name)
+ *             behind, slot  statt at/x: hinter Person `behind` anstellen (Platz `slot`, 1 = direkt
+ *                    dahinter), am Boden, mit derselben Blickrichtung wie diese Person.
  *
  * Fehlt eine Person in einem Bild, bleibt sie wie im Bild davor.
  * Fehlen einzelne Angaben (z.B. nur pose), werden at/x/dir vom Bild davor übernommen.
  *
  * Sekundenangaben sind noch grob.
  */
+/*
+ * KONZEPT-REGEL "Aufstellen hinter dem Barren-Sitzer":
+ * Wenn sich die Gruppe am Barren aufstellt, stellen sich alle HINTER die Person, die noch
+ * auf dem Barren sitzt, und alle (auch der Sitzende) schauen in dieselbe Richtung.
+ * Umgesetzt mit `behind: '<id>', slot: n` – so bleibt die Regel erhalten, auch wenn
+ * später Personen oder Positionen getauscht werden.
+ * QUEUE: Abstand des ersten Platzes zur Hüfte des Sitzenden und zwischen den Plätzen (Meter).
+ */
+const QUEUE = { first: 0.75, gap: 0.7 };
+
 const CHOREO = {
   title: 'Barren & Ringe – Choreo 2026',
 
@@ -269,6 +281,62 @@ const CHOREO = {
             leon:  { pose: 'straddleSit', x: 1.9, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
             nico:  { pose: 'straddleSit', x: 1.9, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
             simon: { pose: 'support', text: 'Kleine Kippe zurück in den Stütz.' },
+          },
+        },
+        {
+          title: 'Simon springt ab · Leon & Nico Vorschwung',
+          note: 'Simon springt von den Ringen. Leon und Nico schwingen noch zweimal.',
+          p: {
+            simon: { pose: 'crouch', at: 'R', dir: 1, text: 'Von den Ringen abspringen und weich landen.' },
+            leon:  { pose: 'supportFront', x: 1.9, text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+            nico:  { pose: 'supportFront', x: 1.9, text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+          },
+        },
+        {
+          title: 'Simon geht zu Laurenz · Rückschwung',
+          p: {
+            simon: { pose: 'stepA', at: 'boden', x: 7.3, dir: 1, text: 'Zu Laurenz rüber gehen (Barren 2).' },
+            leon:  { pose: 'supportBack', text: 'Rückschwung (1).' },
+            nico:  { pose: 'supportBack', text: 'Rückschwung (1).' },
+          },
+        },
+        {
+          title: 'Simon weckt Laurenz · Vorschwung',
+          note: 'Simon weckt zuerst Laurenz – dort, wo Nico gleich abgeht.',
+          p: {
+            simon:   { pose: 'wake', x: 11.3, dir: -1, text: 'Laurenz am Kopf wecken.' },
+            laurenz: { pose: 'sitStretch', text: 'Aufwachen: aufsetzen und strecken.' },
+            leon:    { pose: 'supportFront', text: 'Vorschwung (2).' },
+            nico:    { pose: 'supportFront', text: 'Vorschwung (2).' },
+          },
+        },
+        {
+          title: 'Simon geht zu Julian · Rückschwung',
+          p: {
+            simon:   { pose: 'stepB', x: 7.0, text: 'Weiter zu Julian (Barren 1) gehen.' },
+            laurenz: { pose: 'stand', text: 'Aufstehen, Platz für Nico machen.' },
+            leon:    { pose: 'supportBack', text: 'Rückschwung (2).' },
+            nico:    { pose: 'supportBack', text: 'Rückschwung (2).' },
+          },
+        },
+        {
+          title: 'Simon weckt Julian · Leon landet, Nico geht ab',
+          p: {
+            simon:   { pose: 'wake', x: 4.2, text: 'Julian am Kopf wecken.' },
+            julian:  { pose: 'sitStretch', text: 'Aufwachen: aufsetzen und strecken.' },
+            laurenz: { pose: 'stepA', x: 6.6, text: 'Rüber zu Barren 1 gehen.' },
+            leon:    { pose: 'straddleSit', text: 'Vorschwung, grätschen und im Grätschsitz landen.' },
+            nico:    { pose: 'dismountFall', at: 'boden', x: 9.95, dir: 1, y: 1.0, text: 'Vorschwung und Abgang: seitlich waagerecht auf die Matte kippen.' },
+          },
+        },
+        {
+          title: 'Aufstellen hinter Leon',
+          note: 'Laurenz, Julian und Simon stellen sich hinter Leon an Barren 1 auf – alle schauen in dieselbe Richtung wie Leon. Nico schläft.',
+          p: {
+            laurenz: { pose: 'stand', behind: 'leon', slot: 1, text: 'Direkt hinter Leon anstellen, Blick in Leons Richtung.' },
+            julian:  { pose: 'stand', behind: 'leon', slot: 2, text: 'Hinter Laurenz anstellen, Blick in Leons Richtung.' },
+            simon:   { pose: 'stand', behind: 'leon', slot: 3, text: 'Hinten anstellen, Blick in Leons Richtung.' },
+            nico:    { pose: 'sleepFloor', text: 'Auf der Matte schlafen.' },
           },
         },
       ],

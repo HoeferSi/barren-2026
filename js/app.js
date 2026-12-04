@@ -7,7 +7,7 @@
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
   // ---------- Bilder auflösen: fehlende Angaben vom Bild davor übernehmen ----------
-  const PLACE_KEYS = ['pose', 'at', 'x', 'dir', 'anchor', 'y'];
+  const PLACE_KEYS = ['pose', 'at', 'x', 'dir', 'anchor', 'y', 'behind', 'slot'];
   const BILDER = [];
   {
     const prev = {};
@@ -18,14 +18,26 @@
         const e = {};
         for (const k of PLACE_KEYS) e[k] = own?.[k] !== undefined ? own[k] : prev[p.id]?.[k];
         if (own?.at && own.at !== prev[p.id]?.at && own.x === undefined) e.x = undefined;
+        if (own && (own.at !== undefined || own.x !== undefined) && own.behind === undefined) e.behind = e.slot = undefined;
         e.text = own?.text;
         e.label = own?.label;
+        if (e.pose) entries[p.id] = e;
+      }
+      // "Hinter X anstellen": am Boden hinter der Hüfte von X, gleiche Blickrichtung
+      for (const e of Object.values(entries)) {
+        const lead = e.behind && entries[e.behind];
+        if (!lead) continue;
+        lead.sk ??= placeEntry(lead, C.apparatus);
+        e.dir = lead.dir ?? 1;
+        e.at = 'boden';
+        e.x = lead.sk.hip[0] - e.dir * (QUEUE.first + QUEUE.gap * ((e.slot ?? 1) - 1));
+      }
+      for (const p of C.persons) {
+        const e = entries[p.id];
+        if (!e) continue;
         e.changed = !prev[p.id] || PLACE_KEYS.some(k => e[k] !== prev[p.id][k]);
-        if (e.pose) {
-          e.sk = placeEntry(e, C.apparatus);
-          entries[p.id] = e;
-          prev[p.id] = e;
-        }
+        e.sk ??= placeEntry(e, C.apparatus);
+        prev[p.id] = e;
       }
       BILDER.push({ pi, bi, phase: ph, ...b, entries });
     }));

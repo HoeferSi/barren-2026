@@ -28,6 +28,7 @@ const POSES = {
   crouch:   { name: 'Landung (Hocke)', app: 'boden', torso: 35, head: 20, uArm: 110, fArm: 95, thigh: 95, shin: 205 },
   stepA:    { name: 'Schritt', app: 'boden', torso: 0, uArm: 205, fArm: 195, uArm2: 155, fArm2: 140, thigh: 160, shin: 170, thigh2: 205, shin2: 215 },
   stepB:    { name: 'Schritt (anderes Bein)', app: 'boden', torso: 0, uArm: 155, fArm: 140, uArm2: 205, fArm2: 195, thigh: 205, shin: 215, thigh2: 160, shin2: 170 },
+  wake:     { name: 'Wecken', app: 'boden', torso: 40, head: 70, uArm: 135, fArm: 150, uArm2: 150, fArm2: 165, thigh: 170, shin: 185, thigh2: 192, shin2: 200 },
   flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
   sleepFloor: { name: 'Schlafen (Matte)', app: 'boden', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 100, fArm2: 95, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
 
