@@ -39,7 +39,7 @@ const CHOREO = {
 
   phases: [
     {
-      name: 'Anfang', start: 0, end: 21,
+      name: 'Erstes Erwachen', start: 0, end: 21,
       bilder: [
         {
           title: 'Schlafen', time: 0,
@@ -47,9 +47,39 @@ const CHOREO = {
           p: {
             leon:    { pose: 'sleep', at: 'B1', x: 0.9, dir: 1, text: 'Ganz außen auf Barren 1, Kopf nach außen.' },
             julian:  { pose: 'sleep', at: 'B1', x: 2.6, dir: -1, text: 'Mittig auf Barren 1, Kopf zu den Ringen.' },
-            simon:   { pose: 'stand', at: 'R', dir: 1, text: 'Steht unter den Ringen, macht noch nichts.' },
+            simon:   { pose: 'stand', at: 'R', dir: 1, text: 'Steht unter den Ringen und rührt sich die ganze Phase nicht.' },
             nico:    { pose: 'sleep', at: 'B2', x: 0.9, dir: 1, text: 'Links auf Barren 2, Kopf zu den Ringen.' },
             laurenz: { pose: 'sleep', at: 'B2', x: 2.6, dir: -1, text: 'Rechts auf Barren 2, Kopf nach außen.' },
+          },
+        },
+        {
+          title: 'Leon & Nico strecken sich',
+          note: 'Leon und Nico wachen gleichzeitig auf: Arme lang nach oben recken, gähnen.',
+          p: {
+            leon: { pose: 'sleepStretch', text: 'Aufwachen: Arme lang über den Kopf recken, gähnen. Gleichzeitig mit Nico.' },
+            nico: { pose: 'sleepStretch', text: 'Aufwachen: Arme lang über den Kopf recken, gähnen. Gleichzeitig mit Leon.' },
+          },
+        },
+        {
+          title: 'Leon & Nico Grätschsitz',
+          p: {
+            leon: { pose: 'straddleSit', text: 'Aufsetzen in den Grätschsitz auf dem Barren.' },
+            nico: { pose: 'straddleSit', text: 'Aufsetzen in den Grätschsitz auf dem Barren.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz strecken sich',
+          note: 'Nachdem Leon und Nico gegähnt haben, wachen Julian und Laurenz auf.',
+          p: {
+            julian:  { pose: 'sleepStretch', text: 'Aufwachen: Arme lang über den Kopf recken, gähnen. Gleichzeitig mit Laurenz.' },
+            laurenz: { pose: 'sleepStretch', text: 'Aufwachen: Arme lang über den Kopf recken, gähnen. Gleichzeitig mit Julian.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz Grätschsitz',
+          p: {
+            julian:  { pose: 'straddleSit', text: 'Aufsetzen in den Grätschsitz auf dem Barren.' },
+            laurenz: { pose: 'straddleSit', text: 'Aufsetzen in den Grätschsitz auf dem Barren.' },
           },
         },
       ],

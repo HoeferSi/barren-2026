@@ -32,6 +32,8 @@ const POSES = {
 
   // ---------- Barren (Hände am Holm) ----------
   sleep:         { name: 'Schlafen', app: 'barren', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 180, fArm2: 175, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
+  sleepStretch:  { name: 'Strecken (liegend)', app: 'barren', anchor: 'lie', torso: 270, head: 266, uArm: 282, fArm: 278, uArm2: 290, fArm2: 286, thigh: 92, shin: 93, thigh2: 90, shin2: 91 },
+  straddleSit:   { name: 'Grätschsitz', app: 'barren', anchor: 'lie', torso: 5, head: 0, uArm: 160, fArm: 172, thigh: 88, shin: 92, thigh2: 92, shin2: 96 },
   support:       { name: 'Stütz', app: 'barren', anchor: 'hands', torso: 0, uArm: 180, thigh: 180 },
   supportWalkA:  { name: 'Stützgehen', app: 'barren', anchor: 'hands', torso: -4, uArm: 192, uArm2: 170, thigh: 172, thigh2: 186 },
   supportWalkB:  { name: 'Stützgehen (andere Hand)', app: 'barren', anchor: 'hands', torso: -4, uArm: 170, uArm2: 192, thigh: 186, thigh2: 172 },
