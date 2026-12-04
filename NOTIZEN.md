@@ -16,10 +16,10 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C2 | Die erste Gruppe (Leon & Nico) wacht/schwingt zuerst, die zweite (Julian & Laurenz) macht es nach | Bildreihenfolge |
 | C3 | Im zweiten Schwungteil startet die zweite Gruppe ihren Vorschwung, wenn die erste Gruppe nach dem Spreizen zurückschwingt | Bildreihenfolge |
 | C4 | Simon weckt zuerst die Person an dem Barren, an dem gleich jemand den Schlaf-Abgang macht (Platz frei machen), danach die andere | Bildreihenfolge, feste x-Werte |
-| C5 | Aufstellen: Der Sitzer (Leon) rutscht ganz nach hinten. Alle anderen stehen hinter dem Barren (Bildtiefe), vor dem Sitzer in seiner Blickrichtung, alle schauen wie der Sitzer | `queue`/`slot` + `QUEUE` in `choreo.js` (relativ) |
-| C6 | Reihenfolge der Schlange: zuerst Geweckter vorne, dann Nico, dann Simon, **Julian ist Fixpunkt als Letzter**. Bei Widersprüchen: Julian zuletzt, Rest logisch auffüllen | `slot` |
-| C7 | Gestackte Rollen: jeder grätscht an seinem Schlangenplatz auf und rollt eine Rolle vorwärts; der Nächste grätscht während der Rolle des Vorderen auf; der Letzte (Julian) grätscht nur auf | Bildreihenfolge, feste x-Werte |
-| C8 | Gestackte Rollen: am Ende sitzen alle fünf gestapelt auf Barren 1, die Beine dürfen schematisch überlappen, aber nicht über das Barrenende hinaus | feste x-Werte |
+| C5 | Aufstellen: Der Sitzer (Leon) rutscht nur so weit nach hinten, dass er mit seiner Rolle genau am vorderen Barrenende landet. Alle anderen stehen hinter dem Barren (Bildtiefe), eng, HINTER dem Sitzer; alle schauen wie der Sitzer | `queue`/`slot` + `QUEUE` in `choreo.js` (relativ) |
+| C6 | Reihenfolge der Schlange hinter dem Sitzer: zuerst Geweckter (Laurenz), dann Nico, dann Simon, **Julian ist Fixpunkt als Letzter**. Bei Widersprüchen: Julian zuletzt, Rest logisch auffüllen | `slot` |
+| C7 | Gestackte Rollen: Der Sitzer rollt zuerst. Während der Rolle des Vorderen grätscht der Nächste an seinem Platz auf und rollt danach selbst; jeder landet direkt hinter dem Vorderen. Der Letzte (Julian) grätscht nur auf | Bildreihenfolge, feste x-Werte |
+| C8 | Gestackte Rollen: Am Ende sitzen alle fünf gestapelt auf Barren 1 (Sitzer vorne am Ende), Beine dürfen schematisch überlappen, aber nicht über das Barrenende hinaus | feste x-Werte (Abstand 0,55 m, Rolle 0,75 m) |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8. Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
@@ -36,8 +36,6 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
   (`MOVES` in `poses.js` sind dafür aufgehoben).
 - **Aufräumen ganz am Ende:** ungenutzte Posen und `MOVES` löschen. Der Posen-Tab zeigt,
   was verwendet wird.
-- **Beschriftungen** überlappen, wenn Figuren eng sitzen (z. B. Ende der Rollenphase).
-  Eventuell Labels versetzen oder Namen statt Posen anzeigen.
 
 ## Annahmen, die Simon noch bestätigen sollte
 

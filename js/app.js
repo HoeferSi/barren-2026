@@ -23,16 +23,15 @@
         e.label = own?.label;
         if (e.pose) entries[p.id] = e;
       }
-      // Schlange hinter dem Barren (Bildtiefe), vor dem Sitzer in seiner Blickrichtung.
-      // Platz 1 = ganz vorne (geht zuerst), der höchste Platz steht direkt beim Sitzer.
-      const queued = Object.values(entries).filter(e => e.queue && entries[e.queue]);
-      for (const e of queued) {
-        const lead = entries[e.queue];
-        const last = Math.max(...queued.filter(q => q.queue === e.queue).map(q => q.slot ?? 1));
+      // Schlange hinter dem Barren (Bildtiefe), hinter dem Sitzer in seiner Blickrichtung.
+      // Platz 1 = direkt hinter dem Sitzer.
+      for (const e of Object.values(entries)) {
+        const lead = e.queue && entries[e.queue];
+        if (!lead) continue;
         lead.sk ??= placeEntry(lead, C.apparatus);
         e.dir = lead.dir ?? 1;
         e.at = 'boden';
-        e.x = lead.sk.hip[0] + e.dir * (QUEUE.first + QUEUE.gap * (last - (e.slot ?? 1)));
+        e.x = lead.sk.hip[0] - e.dir * (QUEUE.first + QUEUE.gap * ((e.slot ?? 1) - 1));
       }
       for (const p of C.persons) {
         const e = entries[p.id];
@@ -165,12 +164,29 @@
     // fokussierte Person zuletzt, damit sie oben liegt
     const order = [...C.persons].sort((a, b) => (a.id === focus) - (b.id === focus));
     let out = '';
+    const labels = [];
     for (const p of order) {
       const e = bild.entries[p.id];
       if (!e) continue;
       const dim = focus && p.id !== focus;
-      out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}` +
-        (withLabels && !dim && labelOf(e) ? labelSVG(e.sk, labelOf(e), p.color) : '') + '</g>';
+      out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}</g>`;
+      if (withLabels && !dim && labelOf(e)) labels.push({ text: labelOf(e), sk: e.sk, color: p.color });
+    }
+    // gleiche Beschriftungen dicht nebeneinander nur einmal, mittig über der Gruppe
+    labels.sort((a, b) => a.sk.hip[0] - b.sk.hip[0]);
+    const groups = [];
+    for (const l of labels) {
+      const g = groups.find(g => g.text === l.text && l.sk.hip[0] - g.items[g.items.length - 1].sk.hip[0] < 0.9);
+      if (g) g.items.push(l); else groups.push({ text: l.text, items: [l] });
+    }
+    for (const g of groups) {
+      if (g.items.length === 1) { out += labelSVG(g.items[0].sk, g.text, g.items[0].color); continue; }
+      const xs = g.items.map(l => l.sk.hip[0]);
+      const sk = { ...g.items[0].sk, hip: [(Math.min(...xs) + Math.max(...xs)) / 2, 0] };
+      for (const k of ['head', 'el1', 'el2', 'ha1', 'ha2', 'kn1', 'kn2', 'ft1', 'ft2']) {
+        sk[k] = [0, Math.max(...g.items.map(l => l.sk[k][1]))];
+      }
+      out += labelSVG(sk, `${g.text} (${g.items.length}×)`, 'var(--ink)');
     }
     return out;
   }
