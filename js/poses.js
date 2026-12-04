@@ -1,5 +1,7 @@
 /*
  * Posen- und Bewegungsbibliothek.
+ * Freeze-Frames nutzen nur POSES. MOVES (unten) sind für den späteren
+ * Abspiel-Modus gedacht und werden gerade nicht angezeigt.
  *
  * Winkel in Grad, absolut (nicht relativ zum Elternglied), Blickrichtung nach rechts:
  *     0 = nach oben,  90 = nach vorne,  180 = nach unten,  270 = nach hinten
@@ -11,36 +13,41 @@
  * thigh/shin (Ober-/Unterschenkel). uArm2/fArm2/thigh2/shin2 = Glieder auf der
  * abgewandten Seite (fehlen sie, gleich wie die nahe Seite).
  */
+/*
+ * name   = Anzeige-Name, app = Gruppe im Katalog
+ * anchor = woran die Pose festgemacht wird: 'feet' (Füße am Boden, Standard),
+ *          'hands' (Hände am Holm / Ring), 'hip' (Flug, Hüfthöhe über y)
+ */
 const POSES = {
   // ---------- Boden ----------
-  stand:    { torso: 0, uArm: 172, uArm2: 190, thigh: 176, thigh2: 186 },
-  armsUp:   { torso: 0, uArm: 0, thigh: 180 },
-  reach:    { torso: 0, uArm: 25, thigh: 180 },
-  jumpPrep: { torso: 25, head: 15, uArm: 225, fArm: 215, thigh: 140, shin: 210 },
-  crouch:   { torso: 35, head: 20, uArm: 110, fArm: 95, thigh: 95, shin: 205 },
-  stepA:    { torso: 0, uArm: 205, fArm: 195, uArm2: 155, fArm2: 140, thigh: 160, shin: 170, thigh2: 205, shin2: 215 },
-  stepB:    { torso: 0, uArm: 155, fArm: 140, uArm2: 205, fArm2: 195, thigh: 205, shin: 215, thigh2: 160, shin2: 170 },
+  stand:    { name: 'Stehen', app: 'boden', torso: 0, uArm: 172, uArm2: 190, thigh: 176, thigh2: 186 },
+  armsUp:   { name: 'Arme hoch', app: 'boden', torso: 0, uArm: 0, thigh: 180 },
+  reach:    { name: 'Arme vorhoch', app: 'boden', torso: 0, uArm: 25, thigh: 180 },
+  jumpPrep: { name: 'Absprung (Ausholen)', app: 'boden', torso: 25, head: 15, uArm: 225, fArm: 215, thigh: 140, shin: 210 },
+  crouch:   { name: 'Landung (Hocke)', app: 'boden', torso: 35, head: 20, uArm: 110, fArm: 95, thigh: 95, shin: 205 },
+  stepA:    { name: 'Schritt', app: 'boden', torso: 0, uArm: 205, fArm: 195, uArm2: 155, fArm2: 140, thigh: 160, shin: 170, thigh2: 205, shin2: 215 },
+  stepB:    { name: 'Schritt (anderes Bein)', app: 'boden', torso: 0, uArm: 155, fArm: 140, uArm2: 205, fArm2: 195, thigh: 205, shin: 215, thigh2: 160, shin2: 170 },
+  flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
 
   // ---------- Barren (Hände am Holm) ----------
-  support:       { torso: 0, uArm: 180, thigh: 180 },
-  supportWalkA:  { torso: -4, uArm: 192, uArm2: 170, thigh: 172, thigh2: 186 },
-  supportWalkB:  { torso: -4, uArm: 170, uArm2: 192, thigh: 186, thigh2: 172 },
-  supportFront:  { torso: -65, head: -50, uArm: 172, thigh: 112 },
-  supportBack:   { torso: 55, head: 60, uArm: 188, thigh: 245 },
-  lsit:          { torso: -8, uArm: 182, thigh: 92 },
-  handstand:     { torso: 180, head: 180, uArm: 180, thigh: 360 },
-  shoulderStand: { torso: 180, head: 170, uArm: 95, fArm: 125, thigh: 360 },
-  flight:        { torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
+  support:       { name: 'Stütz', app: 'barren', anchor: 'hands', torso: 0, uArm: 180, thigh: 180 },
+  supportWalkA:  { name: 'Stützgehen', app: 'barren', anchor: 'hands', torso: -4, uArm: 192, uArm2: 170, thigh: 172, thigh2: 186 },
+  supportWalkB:  { name: 'Stützgehen (andere Hand)', app: 'barren', anchor: 'hands', torso: -4, uArm: 170, uArm2: 192, thigh: 186, thigh2: 172 },
+  supportFront:  { name: 'Vorschwung', app: 'barren', anchor: 'hands', torso: -65, head: -50, uArm: 172, thigh: 112 },
+  supportBack:   { name: 'Rückschwung', app: 'barren', anchor: 'hands', torso: 55, head: 60, uArm: 188, thigh: 245 },
+  lsit:          { name: 'Winkelstütz', app: 'barren', anchor: 'hands', torso: -8, uArm: 182, thigh: 92 },
+  handstand:     { name: 'Handstand', app: 'barren', anchor: 'hands', torso: 180, head: 180, uArm: 180, thigh: 360 },
+  shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 170, uArm: 95, fArm: 125, thigh: 360 },
 
   // ---------- Ringe (Hände am Ring) ----------
-  hang:         { torso: 0, uArm: 0, thigh: 180 },
-  hangFront:    { torso: -35, head: -30, uArm: -32, thigh: 145 },
-  hangBack:     { torso: 35, head: 45, uArm: 32, thigh: 215 },
-  hangPike:     { torso: 0, uArm: 0, thigh: 90 },
-  tuckHang:     { torso: -15, uArm: -5, thigh: 50, shin: 175 },
-  invertedTuck: { torso: -165, head: -165, uArm: -5, thigh: -80, shin: -5 },
-  inverted:     { torso: -180, head: -180, uArm: 0, thigh: 0 },
-  invertedPike: { torso: -180, head: -180, uArm: 0, thigh: -155 },
+  hang:         { name: 'Streckhang', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 180 },
+  hangFront:    { name: 'Schaukeln vorne', app: 'ringe', anchor: 'hands', torso: -35, head: -30, uArm: -32, thigh: 145 },
+  hangBack:     { name: 'Schaukeln hinten', app: 'ringe', anchor: 'hands', torso: 35, head: 45, uArm: 32, thigh: 215 },
+  hangPike:     { name: 'Hangwinkel', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 90 },
+  tuckHang:     { name: 'Hockhang', app: 'ringe', anchor: 'hands', torso: -15, uArm: -5, thigh: 50, shin: 175 },
+  invertedTuck: { name: 'Gehockter Sturzhang', app: 'ringe', anchor: 'hands', torso: -165, head: -165, uArm: -5, thigh: -80, shin: -5 },
+  inverted:     { name: 'Sturzhang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: 0 },
+  invertedPike: { name: 'Gebückter Sturzhang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -155 },
 };
 
 /* Gangarten mit variabler Strecke: Schritte werden aus seg.dist erzeugt. */

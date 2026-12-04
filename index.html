@@ -11,7 +11,7 @@
     <h1 id="title">Choreo</h1>
     <nav class="tabs">
       <button data-tab="choreo" class="active">Choreo</button>
-      <button data-tab="katalog">Bewegungen</button>
+      <button data-tab="katalog">Posen</button>
     </nav>
   </header>
 
@@ -19,51 +19,43 @@
     <div class="toolbar">
       <div class="seg" id="focus-buttons"></div>
       <label class="toggle"><input type="checkbox" id="labels" checked> Text an den Figuren</label>
+      <label class="toggle"><input type="checkbox" id="ghost"> Bild davor blass zeigen</label>
     </div>
 
-    <svg id="stage" class="stage" viewBox="-0.3 -3.75 12.1 4.05" preserveAspectRatio="xMidYMid meet">
-      <g class="scene"></g><g class="figs"></g>
+    <div class="board" id="board"></div>
+
+    <div class="nav">
+      <button id="prev" class="navbtn" title="Bild zurück (←)">◀</button>
+      <div class="nav-title">
+        <div id="bild-where" class="where"></div>
+        <div id="bild-title" class="bild-title"></div>
+      </div>
+      <button id="next" class="navbtn" title="Nächstes Bild (→)">▶</button>
+    </div>
+
+    <svg id="stage" class="stage" viewBox="-0.6 -3.75 12.4 4.05" preserveAspectRatio="xMidYMid meet">
+      <g class="scene"></g><g class="ghost"></g><g class="figs"></g>
     </svg>
 
-    <div class="transport">
-      <button id="play" class="play" title="Abspielen / Pause (Leertaste)">▶</button>
-      <span id="clock" class="clock">0:00</span>
-      <span id="phase-name" class="phase-name"></span>
-      <label>Tempo
-        <select id="speed">
-          <option value="0.25">0,25×</option>
-          <option value="0.5">0,5×</option>
-          <option value="1" selected>1×</option>
-        </select>
-      </label>
-      <label class="toggle"><input type="checkbox" id="loop"> Phase wiederholen</label>
-    </div>
-
-    <div class="timeline" id="timeline">
-      <div class="tl-names" id="tl-names"></div>
-      <div class="tl-tracks" id="tl-tracks"><div class="playhead" id="playhead"></div></div>
-    </div>
+    <p id="bild-note" class="note" hidden></p>
 
     <section id="overview" class="cards"></section>
 
     <section id="focus" class="focus" hidden>
       <svg id="focus-stage" class="focus-stage" preserveAspectRatio="xMidYMid meet">
-        <g class="scene"></g><g class="figs"></g>
+        <g class="scene"></g><g class="ghost"></g><g class="figs"></g>
       </svg>
-      <div class="focus-info">
-        <div id="focus-now" class="now"></div>
-        <div id="focus-next" class="next"></div>
-        <div id="focus-others" class="others"></div>
-      </div>
+      <div id="focus-now" class="now"></div>
+      <div id="focus-others" class="others"></div>
       <h3>Mein Ablauf</h3>
       <ol id="focus-list" class="ablauf"></ol>
     </section>
 
-    <p class="hint">Tastatur: Leertaste = Play/Pause, ←/→ = 1 s springen, 0–4 = Ansicht, T = Text.</p>
+    <p class="hint">Tastatur: ←/→ = Bild wechseln, 0–5 = Ansicht, T = Text, G = Bild davor.</p>
   </main>
 
   <main id="tab-katalog" hidden>
-    <p class="hint">Alle Bewegungen, die es gerade gibt. Der Name in <code>grau</code> ist der Code-Name für <code>js/choreo.js</code>.</p>
+    <p class="hint">Alle Posen, die es gerade gibt. Der Name in <code>grau</code> ist der Code-Name für <code>js/choreo.js</code>.</p>
     <div id="catalog" class="catalog"></div>
   </main>
 

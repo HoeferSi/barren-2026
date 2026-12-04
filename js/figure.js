@@ -108,6 +108,18 @@ function sampleSegment(seg, p, apps) {
   return skeleton(pose, hip, dir);
 }
 
+/* Skelett für einen Freeze-Frame-Eintrag { pose, at, x, dir, anchor?, y? }. */
+function placeEntry(e, apps) {
+  const def = POSES[e.pose];
+  if (!def) throw new Error(`Unbekannte Pose: ${e.pose}`);
+  const dir = e.dir ?? 1;
+  const pose = mirrorPose(normalizePose(def), dir);
+  const anchor = e.anchor ?? def.anchor ?? 'feet';
+  const base = baseOf(e, apps);
+  const y = anchor === 'hands' ? base.handY : (e.y ?? (anchor === 'hip' ? 1.75 : 0));
+  return skeleton(pose, placeHip(pose, anchor, [base.x, y], dir), dir);
+}
+
 // ---------- SVG ----------
 const P = p => `${p[0].toFixed(3)},${(-p[1]).toFixed(3)}`;
 
