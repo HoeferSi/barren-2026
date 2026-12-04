@@ -123,6 +123,77 @@ const CHOREO = {
             laurenz: { pose: 'straddleSit', x: 2.75, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
           },
         },
+        {
+          title: 'Leon & Nico: Vorschwung',
+          note: 'Letzter Teil vom ersten Erwachen. Leon und Nico starten: Hände neben die Hüfte, hochstützen, Vorschwung.',
+          p: {
+            leon: { pose: 'supportFront', x: 0.75, text: 'Hände neben die Hüfte, hochstützen und vorschwingen.' },
+            nico: { pose: 'supportFront', x: 0.75, text: 'Hände neben die Hüfte, hochstützen und vorschwingen.' },
+          },
+        },
+        {
+          title: 'Leon & Nico: Rückschwung',
+          p: {
+            leon: { pose: 'supportBack', text: 'Rückschwung.' },
+            nico: { pose: 'supportBack', text: 'Rückschwung.' },
+          },
+        },
+        {
+          title: 'Leon & Nico: Vorschwung, Beine spreizen',
+          p: {
+            leon: { pose: 'supportFrontStraddle', text: 'Vorschwung, vorne die Beine spreizen (grätschen) und wieder schließen.' },
+            nico: { pose: 'supportFrontStraddle', text: 'Vorschwung, vorne die Beine spreizen (grätschen) und wieder schließen.' },
+          },
+        },
+        {
+          title: 'Leon & Nico Rückschwung · Julian & Laurenz Vorschwung',
+          note: 'Während Leon und Nico zurückschwingen, starten Julian und Laurenz mit dem Vorschwung.',
+          p: {
+            leon:    { pose: 'supportBack', text: 'Rückschwung.' },
+            nico:    { pose: 'supportBack', text: 'Rückschwung.' },
+            julian:  { pose: 'supportFront', x: 2.75, text: 'Start, wenn Leon/Nico zurückschwingen: Hände neben die Hüfte, hochstützen, vorschwingen.' },
+            laurenz: { pose: 'supportFront', x: 2.75, text: 'Start, wenn Leon/Nico zurückschwingen: Hände neben die Hüfte, hochstützen, vorschwingen.' },
+          },
+        },
+        {
+          title: 'Leon & Nico Grätschsitz · Julian & Laurenz Rückschwung',
+          p: {
+            leon:    { pose: 'straddleSit', text: 'Vorschwung, grätschen und im Grätschsitz landen. Sitzen bleiben bis zum Ende der Phase.' },
+            nico:    { pose: 'straddleSit', text: 'Vorschwung, grätschen und im Grätschsitz landen. Sitzen bleiben bis zum Ende der Phase.' },
+            julian:  { pose: 'supportBack', text: 'Rückschwung.' },
+            laurenz: { pose: 'supportBack', text: 'Rückschwung.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz: Vorschwung, Beine spreizen',
+          p: {
+            julian:  { pose: 'supportFrontStraddle', text: 'Vorschwung, vorne die Beine spreizen und wieder schließen.' },
+            laurenz: { pose: 'supportFrontStraddle', text: 'Vorschwung, vorne die Beine spreizen und wieder schließen.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz: Rückschwung',
+          p: {
+            julian:  { pose: 'supportBack', text: 'Rückschwung.' },
+            laurenz: { pose: 'supportBack', text: 'Rückschwung.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz: Abgang',
+          note: 'Normaler Abgang im Vorschwung zur Seite – aber statt auf den Füßen zu landen, kippen sie waagerecht auf die Matte.',
+          p: {
+            julian:  { pose: 'dismountFall', at: 'boden', x: 3.25, dir: -1, y: 1.0, text: 'Vorschwung, Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+            laurenz: { pose: 'dismountFall', at: 'boden', x: 10.35, dir: -1, y: 1.0, text: 'Vorschwung, Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+          },
+        },
+        {
+          title: 'Julian & Laurenz schlafen wieder',
+          note: 'Ende vom ersten Erwachen: Leon und Nico sitzen wach im Grätschsitz, Julian und Laurenz sind auf der Matte gleich wieder eingeschlafen.',
+          p: {
+            julian:  { pose: 'sleepFloor', text: 'Auf der Matte neben dem Barren liegen und schlafen.' },
+            laurenz: { pose: 'sleepFloor', text: 'Auf der Matte neben dem Barren liegen und schlafen.' },
+          },
+        },
       ],
     },
   ],

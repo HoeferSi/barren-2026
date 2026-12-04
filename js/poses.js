@@ -29,6 +29,7 @@ const POSES = {
   stepA:    { name: 'Schritt', app: 'boden', torso: 0, uArm: 205, fArm: 195, uArm2: 155, fArm2: 140, thigh: 160, shin: 170, thigh2: 205, shin2: 215 },
   stepB:    { name: 'Schritt (anderes Bein)', app: 'boden', torso: 0, uArm: 155, fArm: 140, uArm2: 205, fArm2: 195, thigh: 205, shin: 215, thigh2: 160, shin2: 170 },
   flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
+  sleepFloor: { name: 'Schlafen (Matte)', app: 'boden', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 100, fArm2: 95, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
 
   // ---------- Barren (Hände am Holm) ----------
   sleep:         { name: 'Schlafen', app: 'barren', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 180, fArm2: 175, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
@@ -40,6 +41,8 @@ const POSES = {
   supportWalkB:  { name: 'Stützgehen (andere Hand)', app: 'barren', anchor: 'hands', torso: -4, uArm: 170, uArm2: 192, thigh: 186, thigh2: 172 },
   supportFront:  { name: 'Vorschwung', app: 'barren', anchor: 'hands', torso: -65, head: -50, uArm: 172, thigh: 112 },
   supportBack:   { name: 'Rückschwung', app: 'barren', anchor: 'hands', torso: 55, head: 60, uArm: 188, thigh: 245 },
+  supportFrontStraddle: { name: 'Vorschwung gegrätscht', app: 'barren', anchor: 'hands', torso: -65, head: -50, uArm: 172, thigh: 104, shin: 100, thigh2: 122, shin2: 126 },
+  dismountFall:  { name: 'Abgang (seitlich fallen)', app: 'barren', anchor: 'hip', torso: 268, head: 262, uArm: 200, fArm: 210, uArm2: 160, fArm2: 150, thigh: 92, shin: 94, thigh2: 98, shin2: 104 },
   lsit:          { name: 'Winkelstütz', app: 'barren', anchor: 'hands', torso: -8, uArm: 182, thigh: 92 },
   handstand:     { name: 'Handstand', app: 'barren', anchor: 'hands', torso: 180, head: 180, uArm: 180, thigh: 360 },
   shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 170, uArm: 95, fArm: 125, thigh: 360 },
