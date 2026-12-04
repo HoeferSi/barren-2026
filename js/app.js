@@ -182,7 +182,7 @@
     const p = person(state.focus);
     const e = b.entries[p.id];
     const cx = e ? e.sk.hip[0] : 5.5;
-    $('#focus-stage').setAttribute('viewBox', `${(cx - 2.3).toFixed(3)} -3.75 4.6 4.05`);
+    $('#focus-stage').setAttribute('viewBox', `${(cx - 2.3).toFixed(3)} -4.05 4.6 4.35`);
     $('#focus-stage .figs').innerHTML = figures(b, p.id, state.labels);
     $('#focus-stage .ghost').innerHTML = prev ? figures(prev, p.id, false) : '';
 

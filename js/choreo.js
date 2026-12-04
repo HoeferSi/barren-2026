@@ -238,36 +238,36 @@ const CHOREO = {
           },
         },
         {
-          title: 'Trio: Winkelstütz',
-          note: 'Sobald Simon oben im Stütz ist, steigen Leon und Nico ein: alle drei im Winkelstütz (L-Sit).',
+          title: 'Trio: Winkelstütz & Krähe',
+          note: 'Sobald Simon oben im Stütz ist, steigen Leon und Nico ein: Simon im Winkelstütz (L-Sit), Leon und Nico in der Krähe.',
           p: {
             simon: { pose: 'lsit', text: 'Im Stütz an den Ringen die Beine gestreckt nach vorne heben: Winkelstütz.' },
-            leon:  { pose: 'lsit', x: 0.75, text: 'Hände neben die Hüfte, hochstützen, Beine gestreckt nach vorne: Winkelstütz.' },
-            nico:  { pose: 'lsit', x: 0.75, text: 'Hände neben die Hüfte, hochstützen, Beine gestreckt nach vorne: Winkelstütz.' },
+            leon:  { pose: 'crow', x: 0.75, text: 'Hände auf die Holme, Arme beugen, Schultern vor die Hände, Knie auf die Oberarme, Füße abheben: Krähe.' },
+            nico:  { pose: 'crow', x: 0.75, text: 'Hände auf die Holme, Arme beugen, Schultern vor die Hände, Knie auf die Oberarme, Füße abheben: Krähe.' },
           },
         },
         {
           title: 'Rolle vorwärts: Vorbereitung',
           note: 'Rolle vorwärts auf allen Geräten gleichzeitig.',
           p: {
-            leon:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Oberkörper nach vorne, Hüfte langsam nach oben bringen.' },
-            nico:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Oberkörper nach vorne, Hüfte langsam nach oben bringen.' },
-            simon: { pose: 'ringRollPrep', text: 'Nach vorne lehnen, Hüfte beugen und über die Ringe bringen.' },
+            leon:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Schultern vor die Hände, Hüfte hoch bis direkt über die Hände.' },
+            nico:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Schultern vor die Hände, Hüfte hoch bis direkt über die Hände.' },
+            simon: { pose: 'ringRollPrep', text: 'Schultern nach vorne, Hüfte beugen und direkt über die Ringe bringen.' },
           },
         },
         {
           title: 'Rolle vorwärts: Hüfte oben / unter den Ringen',
           p: {
-            leon:  { pose: 'rollTop', text: 'Hüfte ganz oben, Beine gestreckt in der Luft, Ellbogen nach außen.' },
-            nico:  { pose: 'rollTop', text: 'Hüfte ganz oben, Beine gestreckt in der Luft, Ellbogen nach außen.' },
+            leon:  { pose: 'rollTop', text: 'Arme beugen, Schultern tief vor den Händen, Hüfte darüber, Beine gestreckt in die Luft.' },
+            nico:  { pose: 'rollTop', text: 'Arme beugen, Schultern tief vor den Händen, Hüfte darüber, Beine gestreckt in die Luft.' },
             simon: { pose: 'pikeInverted', text: 'Nach vorne durchgerollt: Hüfte unter den Ringen, Beine zum Gesicht (Kipphang).' },
           },
         },
         {
           title: 'Rolle vorwärts: Landen',
           p: {
-            leon:  { pose: 'straddleSit', x: 1.6, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
-            nico:  { pose: 'straddleSit', x: 1.6, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
+            leon:  { pose: 'straddleSit', x: 1.9, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
+            nico:  { pose: 'straddleSit', x: 1.9, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
             simon: { pose: 'support', text: 'Kleine Kippe zurück in den Stütz.' },
           },
         },
