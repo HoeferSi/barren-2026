@@ -39,6 +39,8 @@ const POSES = {
   saltoTuck: { name: 'Salto (gehockt)', app: 'boden', anchor: 'hip', torso: 180, head: 175, uArm: 290, fArm: 330, thigh: 225, shin: 350 },
   // Rolle vorwärts am Boden, Mitte: gehockt, Schultern am Boden, Hüfte oben (Anker 'hip', y ≈ 0,62)
   floorRoll: { name: 'Rolle vorwärts (Boden)', app: 'boden', anchor: 'hip', torso: 150, head: 200, uArm: 220, fArm: 300, thigh: 205, shin: 335 },
+  // Stand auf den Holmen: eine Hand auf der Schulter des Partners (vorne), die andere winkt
+  standWave: { name: 'Winken (Hand auf Schulter)', app: 'boden', torso: 0, uArm: 20, fArm: 345, uArm2: 85, fArm2: 95, thigh: 176, thigh2: 184 },
   sleepFloor: { name: 'Schlafen (Matte)', app: 'boden', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 100, fArm2: 95, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
 
   // ---------- Barren (Hände am Holm) ----------
@@ -88,6 +90,7 @@ const POSES = {
   hang:         { name: 'Streckhang', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 180 },
   hangFront:    { name: 'Schaukeln vorne', app: 'ringe', anchor: 'hands', torso: -35, head: -30, uArm: -32, thigh: 145 },
   hangBack:     { name: 'Schaukeln hinten', app: 'ringe', anchor: 'hands', torso: 35, head: 45, uArm: 32, thigh: 215 },
+  pullUp:       { name: 'Klimmzug (oben)', app: 'ringe', anchor: 'hands', torso: 0, uArm: 160, fArm: 10, thigh: 182, shin: 188 },
   hangPike:     { name: 'Hangwinkel', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 90 },
   tuckHang:     { name: 'Hockhang', app: 'ringe', anchor: 'hands', torso: -15, uArm: -5, thigh: 50, shin: 175 },
   invertedTuck: { name: 'Gehockter Sturzhang', app: 'ringe', anchor: 'hands', torso: -165, head: -165, uArm: -5, thigh: -80, shin: -5 },
