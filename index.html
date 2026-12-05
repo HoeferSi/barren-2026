@@ -2,7 +2,9 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e2125" media="(prefers-color-scheme: dark)">
   <title>Barren-Choreo</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,6 +16,37 @@
       <button data-tab="katalog">Posen</button>
     </nav>
   </header>
+
+  <!-- Handy: Hinweis zum Drehen (nur hochkant) -->
+  <div id="rotate" class="rotate">
+    <div class="rotate-box">
+      <svg class="rotate-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="20" y="6" width="24" height="44" rx="4"/><line x1="29" y1="44" x2="35" y2="44"/>
+      </svg>
+      <b>Bitte das Handy quer halten</b>
+      <p>Quer ist die Bühne groß genug für alle Figuren. Falls sich nichts dreht: Drehsperre des Handys ausschalten.</p>
+      <button id="rotate-full" class="primary" hidden>Vollbild quer öffnen</button>
+      <button id="rotate-ok">Trotzdem hochkant ansehen</button>
+    </div>
+  </div>
+
+  <!-- Handy: feste Leiste oben -->
+  <nav id="mbar" class="mbar">
+    <button id="m-prev" class="mbtn" aria-label="Bild zurück">◀</button>
+    <select id="m-phase" aria-label="Phase"></select>
+    <select id="m-bild" aria-label="Bild"></select>
+    <button id="m-next" class="mbtn" aria-label="Nächstes Bild">▶</button>
+    <select id="m-person" aria-label="Person"></select>
+    <button id="m-back" class="mback">◀ Zurück zur Choreo</button>
+    <button id="m-menu" class="mbtn" aria-label="Menü" aria-expanded="false">☰</button>
+  </nav>
+  <div id="m-panel" class="mpanel" hidden>
+    <button data-tab="choreo">Choreo</button>
+    <button data-tab="katalog">Posen-Katalog</button>
+    <label class="toggle"><input type="checkbox" id="m-labels" checked> Text an den Figuren</label>
+    <label class="toggle"><input type="checkbox" id="m-ghost"> Bild davor blass zeigen</label>
+    <button id="m-full" hidden>Vollbild</button>
+  </div>
 
   <main id="tab-choreo">
     <div class="toolbar">
@@ -33,16 +66,18 @@
       <button id="next" class="navbtn" title="Nächstes Bild (→)">▶</button>
     </div>
 
+    <div class="viewer">
     <svg id="stage" class="stage" viewBox="-1.1 -4.05 13.4 4.35" preserveAspectRatio="xMidYMid meet">
       <g class="scene"></g><g class="ghost"></g><g class="figs"></g>
     </svg>
 
     <section id="front" class="front" hidden>
-      <div class="front-title">Stirnansicht Barren 1 – von hinten, in Blickrichtung der Turner (nur Querbewegungen)</div>
+      <div class="front-title"><span class="long">Stirnansicht Barren 1 – von hinten, in Blickrichtung der Turner (nur Querbewegungen)</span><span class="short">Stirnansicht Barren 1 (von hinten)</span></div>
       <svg id="front-stage" class="front-stage" viewBox="-2 -3.8 4 4.1" preserveAspectRatio="xMidYMid meet">
         <g class="scene"></g><g class="ghost"></g><g class="figs"></g>
       </svg>
     </section>
+    </div>
 
     <p id="bild-note" class="note" hidden></p>
 
@@ -58,7 +93,7 @@
       <ol id="focus-list" class="ablauf"></ol>
     </section>
 
-    <p class="hint">Tastatur: ←/→ = Bild wechseln, 0–5 = Ansicht, T = Text, G = Bild davor.</p>
+    <p class="hint">Handy: auf der Bühne nach links/rechts wischen = Bild wechseln. Tastatur: ←/→ = Bild wechseln, 0–5 = Ansicht, T = Text, G = Bild davor.</p>
   </main>
 
   <main id="tab-katalog" hidden>

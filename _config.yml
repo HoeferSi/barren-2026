@@ -3,3 +3,4 @@ exclude:
   - NOTIZEN.md
   - README.md
   - CLAUDE.md
+  - tools

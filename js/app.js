@@ -103,8 +103,15 @@
 
   $('#prev').addEventListener('click', () => go(state.cur - 1));
   $('#next').addEventListener('click', () => go(state.cur + 1));
-  $('#labels').addEventListener('change', e => { state.labels = e.target.checked; render(); });
-  $('#ghost').addEventListener('change', e => { state.ghost = e.target.checked; render(); });
+  // Schalter gibt es doppelt (Desktop-Leiste und Handy-Menü)
+  function setOpt(key, on) {
+    state[key] = on;
+    $('#' + key).checked = $('#m-' + key).checked = on;
+    render();
+  }
+  for (const key of ['labels', 'ghost']) {
+    for (const id of ['#' + key, '#m-' + key]) $(id).addEventListener('change', e => setOpt(key, e.target.checked));
+  }
   $('#overview').addEventListener('click', e => {
     const c = e.target.closest('.card');
     if (c) setFocus(c.dataset.p);
@@ -121,9 +128,74 @@
     else if (k === 'arrowright') go(state.cur + 1);
     else if (k === '0') setFocus(null);
     else if (/^[1-9]$/.test(k) && C.persons[+k - 1]) setFocus(C.persons[+k - 1].id);
-    else if (k === 't') { state.labels = !state.labels; $('#labels').checked = state.labels; render(); }
-    else if (k === 'g') { state.ghost = !state.ghost; $('#ghost').checked = state.ghost; render(); }
+    else if (k === 't') setOpt('labels', !state.labels);
+    else if (k === 'g') setOpt('ghost', !state.ghost);
   });
+
+  // ---------- Handy ----------
+  const MOBILE = matchMedia('(max-width: 700px), (max-height: 500px)');
+
+  $('#m-phase').innerHTML = C.phases.map((ph, pi) => `<option value="${pi}">${esc(ph.name)}</option>`).join('');
+  $('#m-phase').addEventListener('change', e => go(BILDER.findIndex(b => b.pi === +e.target.value)));
+  $('#m-bild').addEventListener('change', e => go(+e.target.value));
+  $('#m-person').innerHTML = `<option value="">Alle</option>` + C.persons.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  $('#m-person').addEventListener('change', e => setFocus(e.target.value || null));
+  $('#m-prev').addEventListener('click', () => go(state.cur - 1));
+  $('#m-next').addEventListener('click', () => go(state.cur + 1));
+  $('#m-back').addEventListener('click', () => setTab('choreo'));
+
+  const panel = $('#m-panel');
+  const showPanel = on => { panel.hidden = !on; $('#m-menu').setAttribute('aria-expanded', on); };
+  $('#m-menu').addEventListener('click', e => { e.stopPropagation(); showPanel(panel.hidden); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target)) showPanel(false); });
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]');
+    if (b) { setTab(b.dataset.tab); showPanel(false); }
+  });
+
+  // Vollbild (Android); iPhone kann das für Webseiten nicht, dort bleibt der Knopf versteckt
+  const root = document.documentElement;
+  const canFull = !!root.requestFullscreen;
+  function fullscreen() {
+    root.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+  }
+  if (canFull) {
+    $('#m-full').hidden = $('#rotate-full').hidden = false;
+    $('#m-full').addEventListener('click', () => { showPanel(false); document.fullscreenElement ? document.exitFullscreen() : fullscreen(); });
+    $('#rotate-full').addEventListener('click', fullscreen);
+  }
+  // Hinweis zum Drehen: einmal weggeklickt bleibt er weg (für diesen Tab)
+  try { if (sessionStorage.getItem('hochkant')) root.classList.add('hochkant'); } catch (e) {}
+  $('#rotate-ok').addEventListener('click', () => {
+    root.classList.add('hochkant');
+    try { sessionStorage.setItem('hochkant', '1'); } catch (e) {}
+  });
+
+  // Wischen auf den Bühnen: nach links = nächstes Bild
+  for (const id of ['#stage', '#front-stage', '#focus-stage']) {
+    let t0 = null;
+    $(id).addEventListener('touchstart', e => { t0 = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    $(id).addEventListener('touchend', e => {
+      if (!t0) return;
+      const t = e.changedTouches[0], dx = t.clientX - t0.clientX, dy = t.clientY - t0.clientY;
+      t0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(state.cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  function renderMobileBar() {
+    const b = BILDER[state.cur];
+    $('#m-phase').value = b.pi;
+    const sel = $('#m-bild');
+    if (sel.dataset.pi !== String(b.pi)) {
+      sel.dataset.pi = b.pi;
+      sel.innerHTML = BILDER.map((x, i) => x.pi === b.pi
+        ? `<option value="${i}">${x.bi + 1}/${b.phase.bilder.length} · ${esc(x.title ?? '')}</option>` : '').join('');
+    }
+    sel.value = state.cur;
+    $('#m-prev').disabled = state.cur === 0;
+    $('#m-next').disabled = state.cur === BILDER.length - 1;
+  }
 
   // ---------- Steuerung ----------
   function updateHash() {
@@ -141,6 +213,8 @@
   function setFocus(id) {
     state.focus = id && person(id) ? id : null;
     for (const b of focusBtns.children) b.classList.toggle('active', (b.dataset.f || null) === state.focus);
+    $('#m-person').value = state.focus ?? '';
+    $('#m-person').style.setProperty('--pc', state.focus ? person(state.focus).color : null);
     $('#focus').hidden = !state.focus;
     $('#overview').hidden = !!state.focus;
     if (state.focus) buildFocusList();
@@ -231,6 +305,7 @@
     $('#prev').disabled = state.cur === 0;
     $('#next').disabled = state.cur === BILDER.length - 1;
     renderBoard();
+    renderMobileBar();
     $('#bild-note').hidden = !b.note;
     $('#bild-note').textContent = b.note ?? '';
 
@@ -267,9 +342,14 @@
       return `<span style="color:${q.color}">${esc(q.name)}</span> <b>${o ? esc(poseName(o)) : '–'}</b>`;
     }).join(' · ');
 
-    for (const li of $('#focus-list').querySelectorAll('li[data-i]')) {
+    const list = $('#focus-list');
+    for (const li of list.querySelectorAll('li[data-i]')) {
       const on = +li.dataset.i === state.cur;
-      if (on && !li.classList.contains('current')) li.scrollIntoView({ block: 'nearest' });
+      if (on && !li.classList.contains('current')) {
+        // Handy: nur in der Liste scrollen, nicht die Seite (sonst rutscht die Bühne weg)
+        if (MOBILE.matches) list.scrollTop += li.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;
+        else li.scrollIntoView({ block: 'nearest' });
+      }
       li.classList.toggle('current', on);
     }
   }
@@ -304,20 +384,24 @@
     $('#catalog').innerHTML = html;
   }
 
+  function setTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('button[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+    document.body.classList.toggle('katalog', tab === 'katalog');
+    $('#tab-choreo').hidden = tab !== 'choreo';
+    $('#tab-katalog').hidden = tab !== 'katalog';
+    if (tab === 'katalog' && !$('#catalog').children.length) buildCatalog();
+    scrollTo(0, 0);
+  }
   document.querySelector('.tabs').addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (!b) return;
-    state.tab = b.dataset.tab;
-    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
-    $('#tab-choreo').hidden = state.tab !== 'choreo';
-    $('#tab-katalog').hidden = state.tab !== 'katalog';
-    if (state.tab === 'katalog' && !$('#catalog').children.length) buildCatalog();
+    if (b) setTab(b.dataset.tab);
   });
 
   // ---------- Start ----------
   const mb = location.hash.match(/bild=(\d+)/);
   const mf = location.hash.match(/fokus=(\w+)/);
   if (mb) state.cur = Math.max(0, Math.min(BILDER.length - 1, +mb[1] - 1));
-  if (location.hash.includes('katalog')) document.querySelector('.tabs [data-tab=katalog]').click();
+  if (location.hash.includes('katalog')) setTab('katalog');
   setFocus(mf ? mf[1] : null);
 })();

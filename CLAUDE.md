@@ -30,7 +30,8 @@ unbestätigte Annahmen. Beide Dateien sind per `_config.yml` von GitHub Pages au
 | `js/poses.js` | `POSES` (Gelenkwinkel, Name, Gruppe `app`, Anker) und `MOVES` (Keyframes, nur für späteren Abspiel-Modus) |
 | `js/figure.js` | Kinematik (`skeleton`, `placeHip`, `placeEntry`), SVG-Zeichnen, Szene (`sceneSVG`), Stirnansicht (`FRONT_APPS`, `sceneFrontSVG`) |
 | `js/app.js` | UI: Bilder auflösen (Vererbung, Schlange), Storyboard, Bühne, Stirnansicht, Fokus, Posen-Katalog |
-| `css/style.css` | Styles, Hell/Dunkel |
+| `css/style.css` | Styles, Hell/Dunkel, Handy-Ansicht (`@media (max-width: 700px), (max-height: 500px)`) |
+| `tools/handy-test.py` | Bedienungstest Handy (Firefox per Marionette), nicht auf GitHub Pages |
 | `NOTIZEN.md` | Constraints, TODOs, Annahmen (intern) |
 
 ## Datenmodell (Kurzfassung)
@@ -54,6 +55,14 @@ unbestätigte Annahmen. Beide Dateien sind per `_config.yml` von GitHub Pages au
 - Gleiche Beschriftungen dicht nebeneinander werden zu „Name (n×)“ zusammengefasst; in der
   Stirnansicht werden Figuren am selben Platz mit Namen zusammengefasst („Simon + Laurenz“).
 
+## Handy-Ansicht
+
+Gleiche Seite, per Media Query (in `app.js` als `MOBILE`): Desktop-Kopf, Werkzeugleiste und Storyboard
+sind ausgeblendet, stattdessen feste Leiste `#mbar` (◀, Phase, Bild, ▶, Person, ☰-Menü `#m-panel` mit
+Tabs, Schaltern, Vollbild auf Android). Wischen auf den Bühnen = Bild wechseln. Quer: Stirnansicht neben
+der Bühne, Fokus zweispaltig, „Mein Ablauf“ scrollt in sich. Hochkant: Hinweis „Handy quer halten“
+(wegklickbar, merkt sich das per `sessionStorage`). Neue Bedienelemente immer auch dort erreichbar machen.
+
 ## Prüfen (Screenshots)
 
 Kein Chromium installiert, aber Firefox headless funktioniert:
@@ -62,6 +71,8 @@ Kein Chromium installiert, aber Firefox headless funktioniert:
 S=<scratchpad>; timeout 60 firefox --headless --profile "$(mktemp -d -p $S)" \
   --window-size 1200,1000 --screenshot $S/x.png "file://$PWD/index.html#bild=46"
 ```
+
+Handy: `python3 tools/handy-test.py <scratchpad>` (muss mit `FEHLER: 0` enden, Screenshots landen im Ordner).
 
 URL-Hash: `#bild=N` (1-basiert, über alle Phasen), `&fokus=<id>`, `#katalog` öffnet den Posen-Tab.
 Bildnummern im Hash: Erstes Erwachen 1–20, Trio-Part 1 21–36, Gestackte Rollenphase 37–45, Abgang der Mitte 46–49,
