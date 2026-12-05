@@ -33,6 +33,13 @@
  */
 const QUEUE = { first: 0.55, gap: 0.55 };
 
+/*
+ * Barren 2 ist zu Barren 1 GESPIEGELT (siehe NOTIZEN.md, C12): Nico macht dasselbe wie Leon,
+ * Laurenz dasselbe wie Julian, aber von der anderen Barrenseite aus und mit umgekehrter
+ * Blickrichtung. B2m(x) wandelt den Platz am Barren 1 in den gespiegelten Platz am Barren 2 um.
+ */
+const B2m = x => +(3.5 - x).toFixed(2);
+
 const CHOREO = {
   title: 'Barren & Ringe – Choreo 2026',
 
@@ -47,8 +54,8 @@ const CHOREO = {
     { id: 'leon',    name: 'Leon',    color: '#8e44ad' },
     { id: 'julian',  name: 'Julian',  color: '#2e86de' },
     { id: 'simon',   name: 'Simon',   color: '#e4572e' },
-    { id: 'nico',    name: 'Nico',    color: '#17a673' },
     { id: 'laurenz', name: 'Laurenz', color: '#c98a00' },
+    { id: 'nico',    name: 'Nico',    color: '#17a673' },
   ],
 
   phases: [
@@ -62,8 +69,8 @@ const CHOREO = {
             leon:    { pose: 'sleep', at: 'B1', x: 0.9, dir: 1, text: 'Ganz außen auf Barren 1, Kopf nach außen.' },
             julian:  { pose: 'sleep', at: 'B1', x: 2.6, dir: -1, text: 'Mittig auf Barren 1, Kopf zu den Ringen.' },
             simon:   { pose: 'stand', at: 'R', dir: 1, text: 'Steht unter den Ringen und rührt sich die ganze Phase nicht.' },
-            nico:    { pose: 'sleep', at: 'B2', x: 0.9, dir: 1, text: 'Links auf Barren 2, Kopf zu den Ringen.' },
-            laurenz: { pose: 'sleep', at: 'B2', x: 2.6, dir: -1, text: 'Rechts auf Barren 2, Kopf nach außen.' },
+            nico:    { pose: 'sleep', at: 'B2', x: B2m(0.9), dir: -1, text: 'Rechts auf Barren 2, Kopf nach außen.' },
+            laurenz: { pose: 'sleep', at: 'B2', x: B2m(2.6), dir: 1, text: 'Links auf Barren 2, Kopf zu den Ringen.' },
           },
         },
         {
@@ -71,7 +78,7 @@ const CHOREO = {
           note: 'Leon und Nico wachen gleichzeitig auf: aufsetzen und die Arme nach oben recken, gähnen.',
           p: {
             leon: { pose: 'sitStretch', x: 0.15, text: 'Aufwachen: aufsetzen (ganz ans Holmende rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Nico.' },
-            nico: { pose: 'sitStretch', x: 0.15, text: 'Aufwachen: aufsetzen (ganz ans Holmende rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Leon.' },
+            nico: { pose: 'sitStretch', x: B2m(0.15), text: 'Aufwachen: aufsetzen (ganz ans Holmende rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Leon.' },
           },
         },
         {
@@ -81,7 +88,7 @@ const CHOREO = {
             leon:    { pose: 'straddleSit', text: 'Arme runter, ruhig im Grätschsitz sitzen.' },
             nico:    { pose: 'straddleSit', text: 'Arme runter, ruhig im Grätschsitz sitzen.' },
             julian:  { pose: 'sitStretch', x: 3.35, text: 'Aufwachen: aufsetzen (ganz ans Holmende rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Laurenz.' },
-            laurenz: { pose: 'sitStretch', x: 3.35, text: 'Aufwachen: aufsetzen (ganz ans Holmende rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Julian.' },
+            laurenz: { pose: 'sitStretch', x: B2m(3.35), text: 'Aufwachen: aufsetzen (ganz ans Holmende rutschen), Arme nach oben recken, gähnen. Gleichzeitig mit Julian.' },
           },
         },
         {
@@ -96,7 +103,7 @@ const CHOREO = {
           note: 'Leon und Nico stützen sich vor den Oberschenkeln auf und schwingen die Beine vorne zwischen die Holme. Julian und Laurenz bleiben sitzen.',
           p: {
             leon: { pose: 'supportFront', x: 0.45, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
-            nico: { pose: 'supportFront', x: 0.45, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
+            nico: { pose: 'supportFront', x: B2m(0.45), text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
           },
         },
         {
@@ -111,7 +118,7 @@ const CHOREO = {
           note: 'Im Vorschwung grätschen und vor den Händen im Grätschsitz landen – dadurch rücken Leon und Nico weiter in die Mitte.',
           p: {
             leon: { pose: 'straddleSit', x: 0.75, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
-            nico: { pose: 'straddleSit', x: 0.75, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
+            nico: { pose: 'straddleSit', x: B2m(0.75), text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
           },
         },
         {
@@ -119,7 +126,7 @@ const CHOREO = {
           note: 'Jetzt machen Julian und Laurenz es nach. Leon und Nico bleiben im Grätschsitz.',
           p: {
             julian:  { pose: 'supportFront', x: 3.05, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
-            laurenz: { pose: 'supportFront', x: 3.05, text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
+            laurenz: { pose: 'supportFront', x: B2m(3.05), text: 'Hände vor die Oberschenkel, hochstützen, Beine vorne zwischen die Holme schwingen.' },
           },
         },
         {
@@ -134,7 +141,7 @@ const CHOREO = {
           note: 'Jetzt sitzen alle vier im Grätschsitz, je zwei auf einem Barren, und schauen sich an.',
           p: {
             julian:  { pose: 'straddleSit', x: 2.75, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
-            laurenz: { pose: 'straddleSit', x: 2.75, text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
+            laurenz: { pose: 'straddleSit', x: B2m(2.75), text: 'Vorne raus schwingen, grätschen und vor den Händen im Grätschsitz landen.' },
           },
         },
         {
@@ -142,7 +149,7 @@ const CHOREO = {
           note: 'Letzter Teil vom ersten Erwachen. Leon und Nico starten: Hände neben die Hüfte, hochstützen, Vorschwung.',
           p: {
             leon: { pose: 'supportFront', x: 0.75, text: 'Hände neben die Hüfte, hochstützen und vorschwingen.' },
-            nico: { pose: 'supportFront', x: 0.75, text: 'Hände neben die Hüfte, hochstützen und vorschwingen.' },
+            nico: { pose: 'supportFront', x: B2m(0.75), text: 'Hände neben die Hüfte, hochstützen und vorschwingen.' },
           },
         },
         {
@@ -166,7 +173,7 @@ const CHOREO = {
             leon:    { pose: 'supportBack', text: 'Rückschwung.' },
             nico:    { pose: 'supportBack', text: 'Rückschwung.' },
             julian:  { pose: 'supportFront', x: 2.75, text: 'Start, wenn Leon/Nico zurückschwingen: Hände neben die Hüfte, hochstützen, vorschwingen.' },
-            laurenz: { pose: 'supportFront', x: 2.75, text: 'Start, wenn Leon/Nico zurückschwingen: Hände neben die Hüfte, hochstützen, vorschwingen.' },
+            laurenz: { pose: 'supportFront', x: B2m(2.75), text: 'Start, wenn Leon/Nico zurückschwingen: Hände neben die Hüfte, hochstützen, vorschwingen.' },
           },
         },
         {
@@ -204,7 +211,7 @@ const CHOREO = {
           note: 'Normaler Abgang aus dem Vorschwung nach vorne zur Seite – aber statt auf den Füßen zu landen, kippen sie waagerecht auf die Matte.',
           p: {
             julian:  { pose: 'dismountFall', at: 'boden', x: 2.9, dir: -1, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
-            laurenz: { pose: 'dismountFall', at: 'boden', x: 10.0, dir: -1, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+            laurenz: { pose: 'dismountFall', at: 'boden', x: 8.9, dir: 1, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
           },
         },
         {
@@ -257,7 +264,7 @@ const CHOREO = {
           p: {
             simon: { pose: 'lsit', text: 'Im Stütz an den Ringen die Beine gestreckt nach vorne heben: Winkelstütz.' },
             leon:  { pose: 'crow', x: 0.75, text: 'Hände auf die Holme, Arme beugen, Schultern vor die Hände, Knie auf die Oberarme, Füße abheben: Krähe.' },
-            nico:  { pose: 'crow', x: 0.75, text: 'Hände auf die Holme, Arme beugen, Schultern vor die Hände, Knie auf die Oberarme, Füße abheben: Krähe.' },
+            nico:  { pose: 'crow', x: B2m(0.75), text: 'Hände auf die Holme, Arme beugen, Schultern vor die Hände, Knie auf die Oberarme, Füße abheben: Krähe.' },
           },
         },
         {
@@ -265,7 +272,7 @@ const CHOREO = {
           note: 'Rolle vorwärts auf allen Geräten gleichzeitig.',
           p: {
             leon:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Schultern vor die Hände, Hüfte hoch bis direkt über die Hände.' },
-            nico:  { pose: 'rollPrep', x: 1.35, text: 'Hände vorne auf die Holme, Schultern vor die Hände, Hüfte hoch bis direkt über die Hände.' },
+            nico:  { pose: 'rollPrep', x: B2m(1.35), text: 'Hände vorne auf die Holme, Schultern vor die Hände, Hüfte hoch bis direkt über die Hände.' },
             simon: { pose: 'ringRollPrep', text: 'Schultern nach vorne, Hüfte beugen und direkt über die Ringe bringen.' },
           },
         },
@@ -281,7 +288,7 @@ const CHOREO = {
           title: 'Rolle vorwärts: Landen',
           p: {
             leon:  { pose: 'straddleSit', x: 1.9, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
-            nico:  { pose: 'straddleSit', x: 1.9, text: 'Weiterrollen und vorne im Grätschsitz landen.' },
+            nico:  { pose: 'straddleSit', x: B2m(1.9), text: 'Weiterrollen und vorne im Grätschsitz landen.' },
             simon: { pose: 'support', text: 'Kleine Kippe zurück in den Stütz.' },
           },
         },
@@ -291,13 +298,13 @@ const CHOREO = {
           p: {
             simon: { pose: 'crouch', at: 'R', dir: 1, text: 'Von den Ringen abspringen und weich landen.' },
             leon:  { pose: 'supportFront', x: 1.9, text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
-            nico:  { pose: 'supportFront', x: 1.9, text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+            nico:  { pose: 'supportFront', x: B2m(1.9), text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
           },
         },
         {
           title: 'Simon geht zu Laurenz · Rückschwung',
           p: {
-            simon: { pose: 'stepA', at: 'boden', x: 7.3, dir: 1, text: 'Zu Laurenz rüber gehen (Barren 2).' },
+            simon: { pose: 'stepA', at: 'boden', x: 6.7, dir: 1, text: 'Zu Laurenz rüber gehen (Barren 2).' },
             leon:  { pose: 'supportBack', text: 'Rückschwung (1).' },
             nico:  { pose: 'supportBack', text: 'Rückschwung (1).' },
           },
@@ -306,7 +313,7 @@ const CHOREO = {
           title: 'Simon weckt Laurenz · Vorschwung',
           note: 'Simon weckt zuerst Laurenz – dort, wo Nico gleich abgeht.',
           p: {
-            simon:   { pose: 'wake', x: 11.3, dir: -1, text: 'Laurenz am Kopf wecken.' },
+            simon:   { pose: 'wake', x: 7.6, dir: 1, text: 'Laurenz am Kopf wecken.' },
             laurenz: { pose: 'sitStretch', text: 'Aufwachen: aufsetzen und strecken.' },
             leon:    { pose: 'supportFront', text: 'Vorschwung (2).' },
             nico:    { pose: 'supportFront', text: 'Vorschwung (2).' },
@@ -315,7 +322,7 @@ const CHOREO = {
         {
           title: 'Simon geht zu Julian · Rückschwung',
           p: {
-            simon:   { pose: 'stepB', x: 7.0, text: 'Weiter zu Julian (Barren 1) gehen.' },
+            simon:   { pose: 'stepB', x: 6.2, dir: -1, text: 'Weiter zu Julian (Barren 1) gehen.' },
             laurenz: { pose: 'stand', text: 'Aufstehen, Platz für Nico machen.' },
             leon:    { pose: 'supportBack', text: 'Rückschwung (2).' },
             nico:    { pose: 'supportBack', text: 'Rückschwung (2).' },
@@ -326,9 +333,9 @@ const CHOREO = {
           p: {
             simon:   { pose: 'wake', x: 4.2, text: 'Julian am Kopf wecken.' },
             julian:  { pose: 'sitStretch', text: 'Aufwachen: aufsetzen und strecken.' },
-            laurenz: { pose: 'stepA', x: 6.6, text: 'Rüber zu Barren 1 gehen.' },
+            laurenz: { pose: 'stepA', x: 6.6, dir: -1, text: 'Rüber zu Barren 1 gehen.' },
             leon:    { pose: 'straddleSit', text: 'Vorschwung, grätschen und im Grätschsitz landen.' },
-            nico:    { pose: 'dismountFall', at: 'boden', x: 9.95, dir: 1, y: 1.0, text: 'Vorschwung und Abgang: seitlich waagerecht auf die Matte kippen.' },
+            nico:    { pose: 'dismountFall', at: 'boden', x: 8.95, dir: -1, y: 1.0, text: 'Vorschwung und Abgang: seitlich waagerecht auf die Matte kippen.' },
           },
         },
         {

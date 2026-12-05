@@ -174,3 +174,6 @@ small { font-weight: 400; color: var(--muted); }
 @media (max-width: 600px) {
   .ablauf li { grid-template-columns: 74px 1fr; }
 }
+
+/* display: flex u. ä. würde das hidden-Attribut sonst aushebeln */
+[hidden] { display: none !important; }

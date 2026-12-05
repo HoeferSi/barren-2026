@@ -34,8 +34,9 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C9 | Abgang der Mitte: nur die drei Mittleren (nicht der vorderste Sitzer Leon, nicht der letzte Julian). Von vorne nach hinten abwechselnd: Bein rechts→links, links→rechts, rechts→links. Leon & Julian machen nichts | Bildreihenfolge, `front.at` L/R |
 | C10 | Nach dem Bein-Rüber: auf den Bauch, waagerecht quer über beide Holme, Beine gestreckt zur Seite, auf der sie waren; Hände am Holm beim Kopf; Abrollen vorwärts über diesen Holm → jeder geht auf der Seite GEGENÜBER seinen Beinen ab | `front` (Stirnansicht) |
 | C11 | Landung nach dem Abrollen: auf dem Hintern (zu niedrig für Hocke), Brust zeigt nach außen | `qLandSit` |
+| C12 | Barren 2 ist zu Barren 1 gespiegelt: Nico macht dasselbe wie Leon, Laurenz dasselbe wie Julian, aber von der anderen Seite und mit umgekehrter Blickrichtung (Laurenz links/Kopf zu den Ringen, Nico rechts/Kopf nach außen) | `B2m(x)` in `choreo.js`; Boden-Positionen an B2 (Abgänge, Simons Wecken) von Hand gespiegelt |
 
-Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8. Die Barren-Positionen
+Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8, C12 (Boden-Positionen). Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
 
 ## Offene Punkte / TODO
@@ -54,6 +55,7 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
 ## Annahmen, die Simon noch bestätigen sollte
 
 - Phasenname „Abgang der Mitte“ ist ein Platzhalter.
+- Stirnansicht wird nur in Bildern gezeigt, in denen jemand `front` hat (aktuell nur „Abgang der Mitte“).
 - Stirnansicht = Blick von hinten in Blickrichtung der Turner; links/rechts aus Sicht der Turner.
   In der Seitenansicht sind die Querbewegungen nur angedeutet (z. B. Sitzen nach der Landung).
 
