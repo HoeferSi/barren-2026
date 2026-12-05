@@ -55,6 +55,10 @@ const POSES = {
   handstand:     { name: 'Handstand', app: 'barren', anchor: 'hands', torso: 180, head: 180, uArm: 180, thigh: 360 },
   // Schulterstand: Oberarme liegen auf den Holmen, Hände greifen vor der Brust, Kopf zwischen den Holmen
   shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 185, uArm: 90, fArm: 120, fsArm: 0.75, thigh: 360 },
+  // Schulterstand gegrätscht: Beine seitlich gespreizt (quer, in der Seitenansicht nur angedeutet)
+  shoulderStandStraddle: { name: 'Schulterstand gegrätscht', app: 'barren', anchor: 'hands', torso: 180, head: 185, uArm: 90, fArm: 120, fsArm: 0.75, thigh: 352, thigh2: 8, fsThigh: 0.8, fsShin: 0.8 },
+  // Dip (Barrenstütz bzw. Ringstütz): Ellbogen nach hinten gebeugt, Oberkörper leicht vorgeneigt
+  dip:           { name: 'Dip (unten)', app: 'barren', anchor: 'hands', torso: 15, head: 5, uArm: 228, fArm: 178, thigh: 190, shin: 205 },
   crow:          { name: 'Krähe', app: 'barren', anchor: 'hands', torso: 110, head: 100, uArm: 200, fArm: 180, thigh: 140, shin: 280 },
   rollPrep:      { name: 'Rolle: Vorbereitung', app: 'barren', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 225, shin: 232 },
   rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },

@@ -49,7 +49,7 @@ unbestätigte Annahmen. Beide Dateien sind per `_config.yml` von GitHub Pages au
   in Blickrichtung der Turner; links/rechts aus Turnersicht; `x` relativ zum Holm, Holme bei ±0,23).
   Bleibt bestehen bis `front: null`. Die Ansicht erscheint nur, wenn im Bild jemand `front` hat.
   Querbewegungen: in der Stirnansicht richtig zeichnen, in der Seitenansicht mit Verkürzung andeuten.
-- Geräte: B1 x 0,6 (Länge 3,5, Höhe 1,7), Ringe x 5,9 (Höhe 2,5), B2 x 7,7. Bühnenbreite wird
+- Geräte: B1 x 0,6 (Länge 3,5, Höhe 1,7), Ringe x 5,9 (Höhe 2,5), B2 x 7,7. Bühnenbreite und -höhe werden
   automatisch aus allen Bildern berechnet.
 - Gleiche Beschriftungen dicht nebeneinander werden zu „Name (n×)“ zusammengefasst; in der
   Stirnansicht werden Figuren am selben Platz mit Namen zusammengefasst („Simon + Laurenz“).
@@ -65,4 +65,4 @@ S=<scratchpad>; timeout 60 firefox --headless --profile "$(mktemp -d -p $S)" \
 
 URL-Hash: `#bild=N` (1-basiert, über alle Phasen), `&fokus=<id>`, `#katalog` öffnet den Posen-Tab.
 Bildnummern im Hash: Erstes Erwachen 1–20, Trio-Part 1 21–36, Gestackte Rollenphase 37–45, Abgang der Mitte 46–49,
-Schneller Teil 1 50–66, Solo Julian & Nico 67–75, Solo Laurenz 76, Solo Simon 77–78, Iron Cross 79–82, Schneller Teil 2 83–87.
+Schneller Teil 1 50–66, Solo Julian & Nico 67–75, Solo Laurenz 76, Solo Simon 77–78, Iron Cross 79–82, Schneller Teil 2 83–89, Trio-Part 2 90–94.

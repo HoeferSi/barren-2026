@@ -55,17 +55,20 @@
   for (const svg of ['#stage', '#focus-stage']) $(svg + ' .scene').innerHTML = sceneSVG(C.apparatus);
   $('#front-stage .scene').innerHTML = sceneFrontSVG(FRONT_APPS);
 
-  // Bühnenbreite aus allen Geräten und allen Figuren aller Bilder (plus Platz für Beschriftungen)
+  // Bühnenbreite und -höhe aus allen Geräten und allen Figuren aller Bilder (plus Platz für Beschriftungen)
+  let stageTop = 4.05;
   {
     const xs = [];
     for (const a of Object.values(C.apparatus)) xs.push(a.x - 1, a.x + (a.len ?? 0) + 1);
     for (const b of BILDER) for (const e of Object.values(b.entries)) {
       for (const pt of Object.values(e.sk)) xs.push(pt[0]);
       xs.push(e.sk.hip[0] - 0.6, e.sk.hip[0] + 0.6);
+      stageTop = Math.max(stageTop, topOf(e.sk) + 0.15);
     }
-    const x0 = Math.min(...xs) - 0.2, w = Math.max(...xs) + 0.2 - x0;
-    $('#stage').setAttribute('viewBox', `${x0.toFixed(2)} -4.05 ${w.toFixed(2)} 4.35`);
-    $('#stage').style.aspectRatio = `${w.toFixed(2)} / 4.35`;
+    const x0 = Math.min(...xs) - 0.2, w = Math.max(...xs) + 0.2 - x0, h = stageTop + 0.3;
+    $('#stage').setAttribute('viewBox', `${x0.toFixed(2)} ${(-stageTop).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+    $('#stage').style.aspectRatio = `${w.toFixed(2)} / ${h.toFixed(2)}`;
+    $('#focus-stage').style.aspectRatio = `4.6 / ${h.toFixed(2)}`;
   }
 
   const focusBtns = $('#focus-buttons');
@@ -254,7 +257,7 @@
     const p = person(state.focus);
     const e = b.entries[p.id];
     const cx = e ? e.sk.hip[0] : 5.5;
-    $('#focus-stage').setAttribute('viewBox', `${(cx - 2.3).toFixed(3)} -4.05 4.6 4.35`);
+    $('#focus-stage').setAttribute('viewBox', `${(cx - 2.3).toFixed(3)} ${(-stageTop).toFixed(2)} 4.6 ${(stageTop + 0.3).toFixed(2)}`);
     $('#focus-stage .figs').innerHTML = figures(b, p.id, state.labels);
     $('#focus-stage .ghost').innerHTML = prev ? figures(prev, p.id, false) : '';
 
