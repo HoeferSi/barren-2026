@@ -16,8 +16,9 @@ Interne Notizen zur Choreo und zur Seite. Wird von GitHub Pages nicht ausgeliefe
 | Solo Laurenz | 1 | Platzhalter an Barren 2; die anderen versteckt (kauern) bzw. Leon schläft |
 | Solo Simon | 2 | Platzhalter an Barren 1; im 2. Bild sammeln sich die anderen unter den Ringen, Laurenz holt die Decke |
 | Iron Cross (ENTWURF) | 4 | Räuberleiter (Leon & Nico) → Julian in den Stütz an den Ringen → Laurenz hält Decke, Nico unter Julian → „Iron Cross“: Julian kniet auf Nicos Schultern, Arme seitlich zu den Ringen |
+| Schneller Teil 2 (in Arbeit) | 5 | Alle laufen zurück in die Anfangsposition (Leon & Julian B1 gegenüber, B2 gespiegelt), Simon an die Ringe; alle vier Aufsprung in den Stütz; Vorschwung–Rückschwung–Vorschwung, Simon schaukelt mit. Fortsetzung offen |
 
-Nächster Schritt: Iron Cross konkretisieren (Ringhöhe, wer trägt, was Simon macht), dann weiter.
+Nächster Schritt: Schneller Teil 2 weiter beschreiben (nach dem 2. Vorschwung); Iron Cross konkretisieren (Ringhöhe, wer trägt, was Simon macht).
 
 ## Constraints (wie in der CAD-Modellierung)
 
@@ -44,6 +45,7 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C14 | Schneller Teil 1, 2. Runde: Simons Streckumschwung endet hoch hinten **gleichzeitig mit dem 1. Rückschwung** der Barren-Turner; danach schaukelt er im selben Takt | Bildreihenfolge |
 | C15 | Solo: Nico turnt gespiegelt zu Julian. Abgänge vor dem Solo nur Leon & Laurenz (Julian & Nico brauchen den Barren). Salto vom Barren quer **zum Publikum** (Julian: zu seiner rechten, Nico: zu seiner linken Seite) | `B2m(x)` in `06-solo-julian-nico.js`; Stirnansicht für Julian |
 | C16 | Während eines Solos verstecken sich alle anderen in der Hocke hinter einem Barren oder schlafen. Laurenz-Solo an B2, Simon-Solo an B1. Gegen Ende von Simons Solo sammeln sich die anderen für das Iron Cross | Bildreihenfolge |
+| C17 | Schneller Teil 2: Anfangsposition = Plätze aus dem Ersten Erwachen nach dem Vorrücken (Leon 0,75 / Julian 2,75 auf B1, sich gegenüber; B2 gespiegelt: Nico ↔ Leon, Laurenz ↔ Julian). Diesmal springen **alle vier** in den Stütz und schwingen gleichzeitig, Simon schaukelt im selben Takt | `B2m(x)` in `10-schneller-teil-2.js` |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8, C12 (Boden-Positionen). Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
@@ -69,6 +71,7 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
 - Solo: „seitliche Rolle“ ist noch unklar → Platzhalter (Pose Grätschsitz, Beschriftung „Seitliche Rolle“).
 - Simons Salto-Abgang von den Ringen aus dem Vorschaukeln (Richtung/Art noch nicht festgelegt), gleichzeitig mit dem Abgang von Leon & Laurenz. Was Leon, Laurenz und Simon während des Solos machen, ist offen (schlafen bzw. stehen).
 - Iron Cross: Ringe sollen evtl. während der Soli runtergelassen werden – in der Zeichnung bleibt die Höhe 2,5 m (Ringhöhe pro Bild gibt es noch nicht). Bei 2,5 m passt Julian knieend auf Nicos Schultern ungefähr mit den Händen auf Ringhöhe. Decke wird nicht gezeichnet (nur Laurenz mit Armen vorhoch). Was Simon nach seinem Solo macht: offen.
+- Schneller Teil 2: „Anfangsposition“ als Sitzplätze aus dem Ersten Erwachen gedeutet (Leon & Julian schauen sich an, nicht wie am Ende von Schneller Teil 1 in dieselbe Richtung). Simon schaukelt wie im Schnellen Teil 1 im Takt mit.
 - Stirnansicht wird nur in Bildern gezeigt, in denen jemand `front` hat (aktuell nur „Abgang der Mitte“).
 - Stirnansicht = Blick von hinten in Blickrichtung der Turner; links/rechts aus Sicht der Turner.
   In der Seitenansicht sind die Querbewegungen nur angedeutet (z. B. Sitzen nach der Landung).
