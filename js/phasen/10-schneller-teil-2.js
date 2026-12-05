@@ -1,7 +1,8 @@
 // Phase 10. Bildfelder siehe Kommentar oben in js/choreo.js.
 // C17: Alle gehen zurück in die Anfangsposition (wie Erstes Erwachen nach dem Grätschsitz-Vorrücken:
 // Leon & Julian auf B1 gegenüber, B2 gespiegelt – Nico ↔ Leon, Laurenz ↔ Julian), Simon an die Ringe.
-// Alle vier springen in den Stütz (wie Laurenz & Nico im Schnellen Teil 1) und schwingen gleichzeitig, Simon schaukelt im selben Takt.
+// Alle vier springen in den Stütz (wie Laurenz & Nico im Schnellen Teil 1) und schwingen gleichzeitig.
+// Simon schaukelt NICHT (Ringe hängen zu niedrig): Hangwinkel → Sturzhang → Skin the Cat → Sturzhang → ablassen, ein Element pro Schwung.
 CHOREO.phases.push({
   name: 'Schneller Teil 2',
   bilder: [
@@ -18,20 +19,20 @@ CHOREO.phases.push({
     },
     {
       title: 'Aufsprung · Simon an die Ringe',
-      note: 'Alle vier springen gleichzeitig in den Stütz – an ihren Plätzen aus dem Ersten Erwachen: Leon und Julian schauen sich an, Barren 2 genau gespiegelt. Simon springt an die Ringe.',
+      note: 'Alle vier springen gleichzeitig in den Stütz – an ihren Plätzen aus dem Ersten Erwachen: Leon und Julian schauen sich an, Barren 2 genau gespiegelt. Simon greift die Ringe und geht in den Hangwinkel.',
       p: {
         leon:    { pose: 'support', at: 'B1', x: 0.75, dir: 1, text: 'Aufsprung in den Stütz, Blick zu Julian.' },
         julian:  { pose: 'support', at: 'B1', x: 2.75, dir: -1, text: 'Aufsprung in den Stütz, Blick zu Leon.' },
         nico:    { pose: 'support', at: 'B2', x: B2m(0.75), dir: -1, text: 'Aufsprung in den Stütz, Blick zu Laurenz (gespiegelt zu Leon).' },
         laurenz: { pose: 'support', at: 'B2', x: B2m(2.75), dir: 1, text: 'Aufsprung in den Stütz, Blick zu Nico (gespiegelt zu Julian).' },
-        simon:   { pose: 'hang', text: 'Hochspringen und die Ringe greifen, Streckhang.' },
+        simon:   { pose: 'hangPike', text: 'Ringe greifen (sie hängen niedrig), Beine vorne hoch: Hangwinkel (L-Sit im Hang).' },
       },
     },
     {
       title: 'Vorschwung (1)',
-      note: 'Alle vier auf den Barren schwingen gleichzeitig, Simon schaukelt an den Ringen im selben Takt.',
+      note: 'Alle vier auf den Barren schwingen gleichzeitig. Simon schaukelt nicht (die Ringe hängen zu niedrig), sondern zieht sich in den Sturzhang hoch.',
       p: {
-        simon:   { pose: 'hangFront', text: 'Vorschaukeln (1), gleichzeitig mit den Barren.' },
+        simon:   { pose: 'inverted', text: 'Aus dem Hangwinkel hochziehen in den Sturzhang (kopfüber, Körper gestreckt).' },
         leon:    { pose: 'supportFront', text: 'Vorschwung (1).' },
         julian:  { pose: 'supportFront', text: 'Vorschwung (1).' },
         laurenz: { pose: 'supportFront', text: 'Vorschwung (1).' },
@@ -41,7 +42,7 @@ CHOREO.phases.push({
     {
       title: 'Rückschwung (1)',
       p: {
-        simon:   { pose: 'hangBack', text: 'Rückschaukeln (1).' },
+        simon:   { pose: 'germanHang', text: 'Skin the Cat: Beine weiter nach hinten runter, durchdrehen in den Hang rücklings.' },
         leon:    { pose: 'supportBack', text: 'Rückschwung (1).' },
         julian:  { pose: 'supportBack', text: 'Rückschwung (1).' },
         laurenz: { pose: 'supportBack', text: 'Rückschwung (1).' },
@@ -50,9 +51,9 @@ CHOREO.phases.push({
     },
     {
       title: 'Vorschwung (2)',
-      note: 'In diesem Vorschwung gehen Leon, Laurenz und Nico ab, Simon lässt die Ringe los. Nur Julian bleibt auf dem Barren.',
+      note: 'In diesem Vorschwung gehen Leon, Laurenz und Nico ab, Simon lässt sich gleich ab. Nur Julian bleibt auf dem Barren.',
       p: {
-        simon:   { pose: 'hangFront', text: 'Vorschaukeln (2).' },
+        simon:   { pose: 'inverted', text: 'Aus dem Hang rücklings zurück in den Sturzhang.' },
         leon:    { pose: 'supportFront', text: 'Vorschwung (2) – gleich abgehen.' },
         julian:  { pose: 'supportFront', text: 'Vorschwung (2).' },
         laurenz: { pose: 'supportFront', text: 'Vorschwung (2) – gleich abgehen.' },
@@ -60,13 +61,13 @@ CHOREO.phases.push({
       },
     },
     {
-      title: 'Abgang: Leon, Laurenz & Nico · Simon springt ab',
-      note: 'Leon, Laurenz und Nico gehen im Vorschwung seitlich über den Holm ab (Kehre) und landen neben dem Barren. Simon lässt die Ringe los und landet. Julian schwingt zurück.',
+      title: 'Abgang: Leon, Laurenz & Nico · Simon lässt sich ab',
+      note: 'Leon, Laurenz und Nico gehen im Vorschwung seitlich über den Holm ab (Kehre) und landen neben dem Barren. Simon lässt sich aus dem Sturzhang ab und steht. Julian schwingt zurück.',
       p: {
         leon:    { pose: 'crouch', at: 'boden', x: 0.6 + 0.75, label: 'Kehre', text: 'Im Vorschwung seitlich über den Holm abgehen (Kehre), neben dem Barren landen.' },
         laurenz: { pose: 'crouch', at: 'boden', x: 7.7 + B2m(2.75), label: 'Kehre', text: 'Im Vorschwung seitlich über den Holm abgehen (Kehre), neben dem Barren landen.' },
         nico:    { pose: 'crouch', at: 'boden', x: 7.7 + B2m(0.75), label: 'Kehre', text: 'Im Vorschwung seitlich über den Holm abgehen (Kehre), neben dem Barren landen.' },
-        simon:   { pose: 'crouch', at: 'boden', x: 6.3, dir: 1, text: 'Aus dem Vorschaukeln die Ringe loslassen und landen.' },
+        simon:   { pose: 'stand', at: 'boden', x: 6.1, dir: 1, text: 'Aus dem Sturzhang langsam ablassen, Füße auf den Boden, Ringe loslassen.' },
         julian:  { pose: 'supportBack', text: 'Weiterschwingen: Rückschwung.' },
       },
     },

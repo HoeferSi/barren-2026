@@ -48,5 +48,14 @@ CHOREO.phases.push({
         laurenz: { pose: 'hangFront', text: 'Nach vorne durch die Ringe abrollen in den Hang, vorschaukeln.' },
       },
     },
+    {
+      title: 'Runtergehen',
+      note: 'Aus dem Vorschwung einfach runter auf den Boden.',
+      p: {
+        julian:  { pose: 'stand', at: 'boden', x: 0.6 + 2.2, text: 'Aus dem Vorschwung im Oberarmhang runter auf den Boden, zwischen den Holmen stehen.' },
+        simon:   { pose: 'stand', at: 'boden', x: 7.7 + B2m(2.2), text: 'Aus dem Vorschwung im Oberarmhang runter auf den Boden, zwischen den Holmen stehen.' },
+        laurenz: { pose: 'stand', at: 'boden', x: 5.9, text: 'Aus dem Hang runter auf den Boden.' },
+      },
+    },
   ],
 });

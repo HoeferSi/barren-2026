@@ -53,10 +53,11 @@ const POSES = {
   dismountFall:  { name: 'Abgang (seitlich fallen)', app: 'barren', anchor: 'hip', torso: 268, head: 262, uArm: 200, fArm: 210, uArm2: 160, fArm2: 150, thigh: 92, shin: 94, thigh2: 98, shin2: 104 },
   lsit:          { name: 'Winkelstütz (L-Sit)', app: 'barren', anchor: 'hands', torso: -8, uArm: 182, thigh: 92 },
   handstand:     { name: 'Handstand', app: 'barren', anchor: 'hands', torso: 180, head: 180, uArm: 180, thigh: 360 },
-  // Schulterstand: Oberarme liegen auf den Holmen, Hände greifen vor der Brust, Kopf zwischen den Holmen
-  shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 185, uArm: 90, fArm: 120, fsArm: 0.75, thigh: 360 },
+  // Schulterstand: Oberarme liegen VOR dem Körper (Brustseite) auf den Holmen, Ellbogen seitlich gebeugt,
+  // Hände greifen vor der Brust, Kopf zwischen den Holmen. Kopfüber zeigt die Brust nach 270 (siehe eye in skeleton).
+  shoulderStand: { name: 'Schulterstand', app: 'barren', anchor: 'hands', torso: 180, head: 185, uArm: 270, fArm: 285, fsArm: 0.6, thigh: 360 },
   // Schulterstand gegrätscht: Beine seitlich gespreizt (quer, in der Seitenansicht nur angedeutet)
-  shoulderStandStraddle: { name: 'Schulterstand gegrätscht', app: 'barren', anchor: 'hands', torso: 180, head: 185, uArm: 90, fArm: 120, fsArm: 0.75, thigh: 352, thigh2: 8, fsThigh: 0.8, fsShin: 0.8 },
+  shoulderStandStraddle: { name: 'Schulterstand gegrätscht', app: 'barren', anchor: 'hands', torso: 180, head: 185, uArm: 270, fArm: 285, fsArm: 0.6, thigh: 352, thigh2: 8, fsThigh: 0.8, fsShin: 0.8 },
   // Dip (Barrenstütz bzw. Ringstütz): Ellbogen nach hinten gebeugt, Oberkörper leicht vorgeneigt
   dip:           { name: 'Dip (unten)', app: 'barren', anchor: 'hands', torso: 15, head: 5, uArm: 228, fArm: 178, thigh: 190, shin: 205 },
   crow:          { name: 'Krähe', app: 'barren', anchor: 'hands', torso: 110, head: 100, uArm: 200, fArm: 180, thigh: 140, shin: 280 },
@@ -94,6 +95,8 @@ const POSES = {
   pikeRise:      { name: 'Hochziehen gebückt', app: 'ringe', anchor: 'hands', torso: -95, head: -95, uArm: 15, thigh: -5 },
   dislocate:     { name: 'Streckumschwung rückwärts (Strecken)', app: 'ringe', anchor: 'hands', torso: -170, head: -170, uArm: -10, thigh: -20 },
   hangBackHigh:  { name: 'Schaukeln hinten (hoch)', app: 'ringe', anchor: 'hands', torso: 75, head: 85, uArm: 75, thigh: 255 },
+  // Skin the Cat, Endposition: Hang rücklings (Arme hinter dem Körper, Füße unten)
+  germanHang:    { name: 'Hang rücklings (Skin the Cat)', app: 'ringe', anchor: 'hands', torso: 20, head: 35, uArm: 330, fArm: 330, thigh: 185, shin: 185 },
   ringRollPrep:  { name: 'Rolle: Hüfte über die Ringe', app: 'ringe', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 215, shin: 180 },
   fakeCross:     { name: 'Iron Cross (Trick: kniet auf Schultern)', app: 'ringe', anchor: 'hands', torso: 0, uArm: 85, fArm: 90, fsArm: 0.15, thigh: 180, shin: 270, fsShin: 0.8 },
 };
