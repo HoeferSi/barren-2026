@@ -37,6 +37,8 @@ const POSES = {
   hide:     { name: 'Versteckt (kauern)', app: 'boden', torso: 75, head: 115, uArm: 170, fArm: 160, thigh: 178, shin: 270, thigh2: 182, shin2: 272 },
   flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
   saltoTuck: { name: 'Salto (gehockt)', app: 'boden', anchor: 'hip', torso: 180, head: 175, uArm: 290, fArm: 330, thigh: 225, shin: 350 },
+  // Rolle vorwärts am Boden, Mitte: gehockt, Schultern am Boden, Hüfte oben (Anker 'hip', y ≈ 0,62)
+  floorRoll: { name: 'Rolle vorwärts (Boden)', app: 'boden', anchor: 'hip', torso: 150, head: 200, uArm: 220, fArm: 300, thigh: 205, shin: 335 },
   sleepFloor: { name: 'Schlafen (Matte)', app: 'boden', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 100, fArm2: 95, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
 
   // ---------- Barren (Hände am Holm) ----------
