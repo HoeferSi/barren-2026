@@ -7,17 +7,19 @@ CHOREO.phases.push({
   bilder: [
     {
       title: 'Seitliche Rolle',
-      note: 'Solo-Part von Julian und Nico, beide gleichzeitig und gespiegelt. Hier noch Platzhalter: ihr wisst, was ihr macht.',
+      note: 'Solo-Part von Julian und Nico, beide gleichzeitig und gespiegelt. Seitliche Rolle – ihr wisst, was ihr macht. Zwischendurch: Bauchlage quer, Kopf und Schultern schräg unter dem Barren (ca. 20–45°), Beine gegrätscht.',
       p: {
-        julian: { pose: 'straddleSit', label: 'Seitliche Rolle', text: 'Seitliche Rolle (Platzhalter – ihr wisst, was ihr macht).' },
-        nico:   { pose: 'straddleSit', label: 'Seitliche Rolle', text: 'Seitliche Rolle (Platzhalter – ihr wisst, was ihr macht).' },
+        julian: { pose: 'railProneDown', label: 'Seitliche Rolle', front: { pose: 'qProneDown', at: 'R', dir: 1 },
+                  text: 'Seitliche Rolle: zwischendurch auf dem Bauch quer über den Holmen, Kopf und Schultern schräg unter dem Barren, Beine gegrätscht.' },
+        nico:   { pose: 'railProneDown', label: 'Seitliche Rolle',
+                  text: 'Seitliche Rolle: zwischendurch auf dem Bauch quer über den Holmen, Kopf und Schultern schräg unter dem Barren, Beine gegrätscht.' },
       },
     },
     {
       title: 'Schulterstand',
       p: {
-        julian: { pose: 'shoulderStand', x: 0.9, text: 'Hände vor, Schultern auf die Holme, hoch in den Schulterstand.' },
-        nico:   { pose: 'shoulderStand', x: B2m(0.9), text: 'Hände vor, Schultern auf die Holme, hoch in den Schulterstand.' },
+        julian: { pose: 'shoulderStand', x: 1.15, front: null, text: 'Vor sich greifen (Hände vor der Brust), dann Kopf zwischen die Holme, Oberarme auf die Holme, hoch in den Schulterstand.' },
+        nico:   { pose: 'shoulderStand', x: B2m(1.15), text: 'Vor sich greifen (Hände vor der Brust), dann Kopf zwischen die Holme, Oberarme auf die Holme, hoch in den Schulterstand.' },
       },
     },
     {

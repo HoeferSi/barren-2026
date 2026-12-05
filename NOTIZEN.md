@@ -12,9 +12,12 @@ Interne Notizen zur Choreo und zur Seite. Wird von GitHub Pages nicht ausgeliefe
 | Gestackte Rollenphase | 9 | Leon rollt zuerst bis ans Barrenende; jeder grätscht während der Rolle des Vorderen auf und landet hinter ihm (Laurenz, Nico, Simon); Julian grätscht nur auf |
 | Abgang der Mitte (Name = Platzhalter) | 4 | Laurenz/Nico/Simon: Beine rüber (abwechselnd), Bauchlage quer, Abrollen vorwärts über den Holm beim Kopf, Landen im Sitzen außen. Leon & Julian sitzen |
 | Schneller Teil 1 | 8 | Leon dreht sich auf B1 um (Seitsitz als Zwischenbild), sitzt Julian gegenüber; Simon läuft zu den Ringen, Laurenz & Nico zu B2 (Aufsprung in den Stütz); alle vier auf den Barren: 3 Vorschwünge, 2 Rückschwünge, beim 3. Vorschwung grätschen → Grätschsitz. Simon schaukelt im selben Takt, beim Grätschen Kipphang. Dann drehen sich Leon & Laurenz um (Bein rüber, Bein zurück); zweite Schwungrunde V-R-V-R-V, Simon dazu Streckumschwung rückwärts (Dislocate) aus dem Kipphang → hoch hinten im Takt der Rückschwünge. Danach Abgang: Leon & Laurenz fallen seitlich auf die Matte und schlafen, Simon Salto-Abgang, Julian & Nico landen im Grätschsitz |
-| Solo Julian & Nico | 9 | Gespiegelt: seitliche Rolle (Platzhalter), Schulterstand, Abrollen in den Oberarmhang, Vorschwung–Rückschwung–Vorschwung, Rolle rückwärts, Aufstehen auf den Holmen, Salto vorwärts zum Publikum, Landen |
+| Solo Julian & Nico | 9 | Gespiegelt: seitliche Rolle (Zwischenbild: Bauchlage quer, Kopf schräg unter dem Barren, Beine gegrätscht), Schulterstand, Abrollen in den Oberarmhang, Vorschwung–Rückschwung–Vorschwung, Rolle rückwärts, Aufstehen auf den Holmen, Salto vorwärts zum Publikum, Landen |
+| Solo Laurenz | 1 | Platzhalter an Barren 2; die anderen versteckt (kauern) bzw. Leon schläft |
+| Solo Simon | 2 | Platzhalter an Barren 1; im 2. Bild sammeln sich die anderen unter den Ringen, Laurenz holt die Decke |
+| Iron Cross (ENTWURF) | 4 | Räuberleiter (Leon & Nico) → Julian in den Stütz an den Ringen → Laurenz hält Decke, Nico unter Julian → „Iron Cross“: Julian kniet auf Nicos Schultern, Arme seitlich zu den Ringen |
 
-Nächster Schritt: Simon beschreibt, was nach dem Solo von Julian & Nico kommt (und was Leon, Laurenz, Simon währenddessen machen).
+Nächster Schritt: Iron Cross konkretisieren (Ringhöhe, wer trägt, was Simon macht), dann weiter.
 
 ## Constraints (wie in der CAD-Modellierung)
 
@@ -40,6 +43,7 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C13 | Schneller Teil 1: **Leon** dreht sich um (bleibt an seinem Platz), Leon & Julian sitzen sich gegenüber. B2 gespiegelt zu B1, diesmal **Laurenz ↔ Leon, Nico ↔ Julian**. Alle vier schwingen gleichzeitig; Simon schaukelt im selben Takt (Vor-/Rückschaukeln), beim Grätschen der anderen Kipphang | `B2m(x)` in `05-schneller-teil-1.js` |
 | C14 | Schneller Teil 1, 2. Runde: Simons Streckumschwung endet hoch hinten **gleichzeitig mit dem 1. Rückschwung** der Barren-Turner; danach schaukelt er im selben Takt | Bildreihenfolge |
 | C15 | Solo: Nico turnt gespiegelt zu Julian. Abgänge vor dem Solo nur Leon & Laurenz (Julian & Nico brauchen den Barren). Salto vom Barren quer **zum Publikum** (Julian: zu seiner rechten, Nico: zu seiner linken Seite) | `B2m(x)` in `06-solo-julian-nico.js`; Stirnansicht für Julian |
+| C16 | Während eines Solos verstecken sich alle anderen in der Hocke hinter einem Barren oder schlafen. Laurenz-Solo an B2, Simon-Solo an B1. Gegen Ende von Simons Solo sammeln sich die anderen für das Iron Cross | Bildreihenfolge |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8, C12 (Boden-Positionen). Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
@@ -64,6 +68,7 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
 - Solo: Simon sagte erst „Vorwärtsrolle“, dann „Rückwärtsrolle“. Aus dem Vorschwung im Oberarmhang geht es physikalisch in die **Rolle rückwärts** → so umgesetzt.
 - Solo: „seitliche Rolle“ ist noch unklar → Platzhalter (Pose Grätschsitz, Beschriftung „Seitliche Rolle“).
 - Simons Salto-Abgang von den Ringen aus dem Vorschaukeln (Richtung/Art noch nicht festgelegt), gleichzeitig mit dem Abgang von Leon & Laurenz. Was Leon, Laurenz und Simon während des Solos machen, ist offen (schlafen bzw. stehen).
+- Iron Cross: Ringe sollen evtl. während der Soli runtergelassen werden – in der Zeichnung bleibt die Höhe 2,5 m (Ringhöhe pro Bild gibt es noch nicht). Bei 2,5 m passt Julian knieend auf Nicos Schultern ungefähr mit den Händen auf Ringhöhe. Decke wird nicht gezeichnet (nur Laurenz mit Armen vorhoch). Was Simon nach seinem Solo macht: offen.
 - Stirnansicht wird nur in Bildern gezeigt, in denen jemand `front` hat (aktuell nur „Abgang der Mitte“).
 - Stirnansicht = Blick von hinten in Blickrichtung der Turner; links/rechts aus Sicht der Turner.
   In der Seitenansicht sind die Querbewegungen nur angedeutet (z. B. Sitzen nach der Landung).
