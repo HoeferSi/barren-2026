@@ -27,6 +27,7 @@
     text: `Während ${vor} oben rollt: am rechten Barrenende in den Stütz springen.` });
   const rolleOben = mit => ({ pose: 'rollTop', x: DR.sit - DR.prep, label: undefined,
     text: `Rolle vorwärts auf dem Barren – gleichzeitig mit ${mit} unten.` });
+  const landen = { pose: 'straddleSit', x: DR.sit - DR.roll, text: 'Nach der Rolle im Grätschsitz landen.' };
   const ab = { pose: 'crouch', at: 'boden', x: offX, dir: -1, label: 'Seitlich ab',
     text: 'Nach der Rolle seitlich vom Barren runter.' };
   const rolleUnten = mit => ({ pose: 'floorRoll', at: 'boden', x: DR.floorRoll, y: 0.62, dir: 1, label: undefined,
@@ -72,8 +73,12 @@
         },
       },
       {
-        title: 'Laurenz ab · Simon grätscht · Leon steht auf',
-        p: { laurenz: ab, simon: grätschen, leon: aufstehen },
+        title: 'Laurenz landet · Simon grätscht · Leon steht auf',
+        p: { laurenz: landen, simon: grätschen, leon: aufstehen },
+      },
+      {
+        title: 'Laurenz geht seitlich ab',
+        p: { laurenz: ab },
       },
       // ---- Runde 2: Simon oben, Julian unten ----
       {
@@ -88,8 +93,12 @@
         },
       },
       {
-        title: 'Simon ab · Nico grätscht · Julian steht auf',
-        p: { simon: ab, nico: grätschen, julian: aufstehen, laurenz: anstehenL(1), leon: anstehenR(1) },
+        title: 'Simon landet · Nico grätscht · Julian steht auf',
+        p: { simon: landen, nico: grätschen, julian: aufstehen, laurenz: anstehenL(1), leon: anstehenR(1) },
+      },
+      {
+        title: 'Simon geht seitlich ab',
+        p: { simon: ab },
       },
       // ---- Runde 3: Nico oben, Laurenz unten ----
       {
@@ -103,8 +112,12 @@
         },
       },
       {
-        title: 'Nico ab · Leon grätscht · Laurenz steht auf',
-        p: { nico: ab, leon: grätschen, laurenz: aufstehen, simon: anstehenL(1), julian: anstehenR(1) },
+        title: 'Nico landet · Leon grätscht · Laurenz steht auf',
+        p: { nico: landen, leon: grätschen, laurenz: aufstehen, simon: anstehenL(1), julian: anstehenR(1) },
+      },
+      {
+        title: 'Nico geht seitlich ab',
+        p: { nico: ab },
       },
       // ---- Runde 4: Leon oben, Simon unten ----
       {
@@ -118,8 +131,12 @@
         },
       },
       {
-        title: 'Leon ab · Julian grätscht · Simon steht auf',
-        p: { leon: ab, julian: grätschen, simon: aufstehen, nico: anstehenL(1), laurenz: fertig(R(1), -1) },
+        title: 'Leon landet · Julian grätscht · Simon steht auf',
+        p: { leon: landen, julian: grätschen, simon: aufstehen, nico: anstehenL(1), laurenz: fertig(R(1), -1) },
+      },
+      {
+        title: 'Leon geht seitlich ab',
+        p: { leon: ab },
       },
       // ---- Runde 5: Julian oben, Nico unten (keiner grätscht mehr auf) ----
       {
@@ -134,9 +151,13 @@
         },
       },
       {
-        title: 'Julian ab · Nico steht auf · alle durch',
+        title: 'Julian landet · Nico steht auf',
+        p: { julian: landen, nico: aufstehen, leon: fertig(L(1), 1), simon: fertig(R(2), -1) },
+      },
+      {
+        title: 'Julian geht seitlich ab · alle durch',
         note: 'Jeder hat einmal oben und einmal unten gerollt. Wie es weitergeht, ist noch offen.',
-        p: { julian: ab, nico: aufstehen, leon: fertig(L(1), 1), simon: fertig(R(2), -1) },
+        p: { julian: ab },
       },
     ],
   });
