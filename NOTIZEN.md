@@ -11,9 +11,10 @@ Interne Notizen zur Choreo und zur Seite. Wird von GitHub Pages nicht ausgeliefe
 | Trio-Part 1 | 16 | Simon: Hang → Hochziehen gebückt → Sturzhang → Kipphang → Kippe → Winkelstütz; Leon & Nico Krähe; Rolle vorwärts auf allen Geräten; Simon springt ab und weckt Laurenz, dann Julian; Nico geht ab (Schlaf-Abgang) und wacht selbst auf; alle stellen sich hinter Leon auf (B1) |
 | Gestackte Rollenphase | 9 | Leon rollt zuerst bis ans Barrenende; jeder grätscht während der Rolle des Vorderen auf und landet hinter ihm (Laurenz, Nico, Simon); Julian grätscht nur auf |
 | Abgang der Mitte (Name = Platzhalter) | 4 | Laurenz/Nico/Simon: Beine rüber (abwechselnd), Bauchlage quer, Abrollen vorwärts über den Holm beim Kopf, Landen im Sitzen außen. Leon & Julian sitzen |
-| Schneller Teil 1 | 8 | Leon dreht sich auf B1 um (Seitsitz als Zwischenbild), sitzt Julian gegenüber; Simon läuft zu den Ringen, Laurenz & Nico zu B2 (Aufsprung in den Stütz); alle vier auf den Barren: 3 Vorschwünge, 2 Rückschwünge, beim 3. Vorschwung grätschen → Grätschsitz. Simon schaukelt im selben Takt, beim Grätschen Kipphang. Dann drehen sich Leon & Laurenz um (Bein rüber, Bein zurück); zweite Schwungrunde V-R-V-R-V, Simon dazu Streckumschwung rückwärts (Dislocate) aus dem Kipphang → hoch hinten im Takt der Rückschwünge. **Offen:** welche zwei nach dem 3. Vorschwung abgehen; Simon evtl. Salto-Abgang |
+| Schneller Teil 1 | 8 | Leon dreht sich auf B1 um (Seitsitz als Zwischenbild), sitzt Julian gegenüber; Simon läuft zu den Ringen, Laurenz & Nico zu B2 (Aufsprung in den Stütz); alle vier auf den Barren: 3 Vorschwünge, 2 Rückschwünge, beim 3. Vorschwung grätschen → Grätschsitz. Simon schaukelt im selben Takt, beim Grätschen Kipphang. Dann drehen sich Leon & Laurenz um (Bein rüber, Bein zurück); zweite Schwungrunde V-R-V-R-V, Simon dazu Streckumschwung rückwärts (Dislocate) aus dem Kipphang → hoch hinten im Takt der Rückschwünge. Danach Abgang: Leon & Laurenz fallen seitlich auf die Matte und schlafen, Simon Salto-Abgang, Julian & Nico landen im Grätschsitz |
+| Solo Julian & Nico | 9 | Gespiegelt: seitliche Rolle (Platzhalter), Schulterstand, Abrollen in den Oberarmhang, Vorschwung–Rückschwung–Vorschwung, Rolle rückwärts, Aufstehen auf den Holmen, Salto vorwärts zum Publikum, Landen |
 
-Nächster Schritt: Simon entscheidet, welche zwei nach dem 3. Vorschwung (2. Runde) abgehen, und ob er einen Salto-Abgang macht.
+Nächster Schritt: Simon beschreibt, was nach dem Solo von Julian & Nico kommt (und was Leon, Laurenz, Simon währenddessen machen).
 
 ## Constraints (wie in der CAD-Modellierung)
 
@@ -38,6 +39,7 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C12 | Barren 2 ist zu Barren 1 gespiegelt: Nico macht dasselbe wie Leon, Laurenz dasselbe wie Julian, aber von der anderen Seite und mit umgekehrter Blickrichtung (Laurenz links/Kopf zu den Ringen, Nico rechts/Kopf nach außen) | `B2m(x)` in `choreo.js`; Boden-Positionen an B2 (Abgänge, Simons Wecken) von Hand gespiegelt |
 | C13 | Schneller Teil 1: **Leon** dreht sich um (bleibt an seinem Platz), Leon & Julian sitzen sich gegenüber. B2 gespiegelt zu B1, diesmal **Laurenz ↔ Leon, Nico ↔ Julian**. Alle vier schwingen gleichzeitig; Simon schaukelt im selben Takt (Vor-/Rückschaukeln), beim Grätschen der anderen Kipphang | `B2m(x)` in `05-schneller-teil-1.js` |
 | C14 | Schneller Teil 1, 2. Runde: Simons Streckumschwung endet hoch hinten **gleichzeitig mit dem 1. Rückschwung** der Barren-Turner; danach schaukelt er im selben Takt | Bildreihenfolge |
+| C15 | Solo: Nico turnt gespiegelt zu Julian. Abgänge vor dem Solo nur Leon & Laurenz (Julian & Nico brauchen den Barren). Salto vom Barren quer **zum Publikum** (Julian: zu seiner rechten, Nico: zu seiner linken Seite) | `B2m(x)` in `06-solo-julian-nico.js`; Stirnansicht für Julian |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8, C12 (Boden-Positionen). Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
@@ -59,6 +61,9 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
 
 - Phasenname „Abgang der Mitte“ ist ein Platzhalter.
 - Schneller Teil 1: Leon dreht sich über den Seitsitz an Ort und Stelle um. Hüftabstand Leon–Julian (und Laurenz–Nico) nur 2,2 m → im Vorschwung kommen sich die Füße in der Mitte sehr nah. Schwünge mit Händen neben der Hüfte, Landung im Grätschsitz an derselben Stelle (wie im Ersten Erwachen, Bild 11–15). Laurenz & Nico: Aufsprung in den Stütz direkt an ihrer Position.
+- Solo: Simon sagte erst „Vorwärtsrolle“, dann „Rückwärtsrolle“. Aus dem Vorschwung im Oberarmhang geht es physikalisch in die **Rolle rückwärts** → so umgesetzt.
+- Solo: „seitliche Rolle“ ist noch unklar → Platzhalter (Pose Grätschsitz, Beschriftung „Seitliche Rolle“).
+- Simons Salto-Abgang von den Ringen aus dem Vorschaukeln (Richtung/Art noch nicht festgelegt), gleichzeitig mit dem Abgang von Leon & Laurenz. Was Leon, Laurenz und Simon während des Solos machen, ist offen (schlafen bzw. stehen).
 - Stirnansicht wird nur in Bildern gezeigt, in denen jemand `front` hat (aktuell nur „Abgang der Mitte“).
 - Stirnansicht = Blick von hinten in Blickrichtung der Turner; links/rechts aus Sicht der Turner.
   In der Seitenansicht sind die Querbewegungen nur angedeutet (z. B. Sitzen nach der Landung).

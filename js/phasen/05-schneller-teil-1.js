@@ -144,13 +144,32 @@ CHOREO.phases.push({
     },
     {
       title: 'Vorschwung (3)',
-      note: 'Danach gehen zwei ab – wer, ist noch offen. Simon evtl. Salto-Abgang (noch offen).',
+      note: 'Letzter Vorschwung: gleich gehen Leon, Laurenz und Simon ab.',
       p: {
         simon:   { pose: 'hangFront', text: 'Vorschaukeln (3).' },
         leon:    { pose: 'supportFront', text: 'Vorschwung (3).' },
         julian:  { pose: 'supportFront', text: 'Vorschwung (3).' },
         laurenz: { pose: 'supportFront', text: 'Vorschwung (3).' },
         nico:    { pose: 'supportFront', text: 'Vorschwung (3).' },
+      },
+    },
+    {
+      title: 'Abgang: Leon & Laurenz fallen · Simon Salto',
+      note: 'Leon und Laurenz gehen wie im Ersten Erwachen ab und kippen waagerecht auf die Matte. Simon macht den Salto-Abgang. Julian und Nico landen im Grätschsitz – gleich kommt ihr Solo.',
+      p: {
+        leon:    { pose: 'dismountFall', at: 'boden', x: 3.65, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+        laurenz: { pose: 'dismountFall', at: 'boden', x: 8.15, y: 1.0, text: 'Aus dem Vorschwung die Füße seitlich über den Holm, dann wie eingeschlafen waagerecht auf die Matte kippen.' },
+        simon:   { pose: 'saltoTuck', at: 'boden', x: 6.5, y: 2.0, text: 'Aus dem Vorschaukeln loslassen: Salto-Abgang.' },
+        julian:  { pose: 'straddleSit', text: 'Vorschwung, grätschen und im Grätschsitz landen.' },
+        nico:    { pose: 'straddleSit', text: 'Vorschwung, grätschen und im Grätschsitz landen.' },
+      },
+    },
+    {
+      title: 'Leon & Laurenz schlafen · Simon gelandet',
+      p: {
+        leon:    { pose: 'sleepFloor', text: 'Auf der Matte neben dem Barren liegen und schlafen.' },
+        laurenz: { pose: 'sleepFloor', text: 'Auf der Matte neben dem Barren liegen und schlafen.' },
+        simon:   { pose: 'stand', x: 6.8, text: 'Landen und stehen.' },
       },
     },
   ],

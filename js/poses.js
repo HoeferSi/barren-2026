@@ -32,6 +32,7 @@ const POSES = {
   stepB:    { name: 'Schritt (anderes Bein)', app: 'boden', torso: 0, uArm: 155, fArm: 140, uArm2: 205, fArm2: 195, thigh: 205, shin: 215, thigh2: 160, shin2: 170 },
   wake:     { name: 'Wecken', app: 'boden', torso: 40, head: 70, uArm: 135, fArm: 150, uArm2: 150, fArm2: 165, thigh: 170, shin: 185, thigh2: 192, shin2: 200 },
   flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
+  saltoTuck: { name: 'Salto (gehockt)', app: 'boden', anchor: 'hip', torso: 180, head: 175, uArm: 290, fArm: 330, thigh: 225, shin: 350 },
   sleepFloor: { name: 'Schlafen (Matte)', app: 'boden', anchor: 'lie', torso: 270, head: 264, uArm: 55, fArm: 110, uArm2: 100, fArm2: 95, thigh: 40, shin: 140, thigh2: 92, shin2: 94 },
 
   // ---------- Barren (Hände am Holm) ----------
@@ -52,6 +53,9 @@ const POSES = {
   crow:          { name: 'Krähe', app: 'barren', anchor: 'hands', torso: 110, head: 100, uArm: 200, fArm: 180, thigh: 140, shin: 280 },
   rollPrep:      { name: 'Rolle: Vorbereitung', app: 'barren', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 225, shin: 232 },
   rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },
+  uaHangFront:   { name: 'Oberarmhang: Vorschwung', app: 'barren', anchor: 'hands', torso: -45, head: -40, uArm: 90, fArm: 90, thigh: 135 },
+  uaHangBack:    { name: 'Oberarmhang: Rückschwung', app: 'barren', anchor: 'hands', torso: 45, head: 50, uArm: 90, fArm: 90, thigh: 225 },
+  uaRollBack:    { name: 'Rolle rückwärts (Oberarme)', app: 'barren', anchor: 'hands', torso: 175, head: 180, uArm: 90, fArm: 90, thigh: 300, shin: 300 },
 
   // Seitenansicht-Näherungen für Querbewegungen (Details in der Stirnansicht)
   railProne: { name: 'Bauchlage quer', app: 'barren', anchor: 'lie', torso: 90, head: 120, fsTorso: 0.2, uArm: 170, fArm: 180, fsArm: 0.35, thigh: 270, shin: 270, fsThigh: 0.2, fsShin: 0.2 },
@@ -64,6 +68,7 @@ const POSES = {
   qProneFlat: { name: 'Bauchlage quer', app: 'quer', anchor: 'lie', torso: 100, head: 105, uArm: 20, fArm: 200, thigh: 270, shin: 270 },
   qRollOver: { name: 'Abrollen vorwärts', app: 'quer', anchor: 'lie', torso: 165, head: 175, uArm: 345, fArm: 345, thigh: 330, shin: 320 },
   qLandSit:  { name: 'Landen im Sitzen', app: 'quer', anchor: 'lie', torso: -10, head: -5, uArm: 330, fArm: 340, thigh: 88, shin: 92 },
+  qRailStand: { name: 'Stand quer auf beiden Holmen', app: 'quer', anchor: 'hip', torso: 0, uArm: 160, uArm2: 200, thigh: 166, thigh2: 194 },
 
   // ---------- Ringe (Hände am Ring) ----------
   hang:         { name: 'Streckhang', app: 'ringe', anchor: 'hands', torso: 0, uArm: 0, thigh: 180 },
