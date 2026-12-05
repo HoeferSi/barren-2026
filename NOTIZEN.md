@@ -3,6 +3,17 @@
 Interne Notizen zur Choreo und zur Seite. Wird von GitHub Pages nicht ausgeliefert
 (siehe `_config.yml`).
 
+## Stand der Choreo (2026-12-05)
+
+| Phase | Bilder | Inhalt |
+|---|---|---|
+| Erstes Erwachen (0–21 s) | 20 | Schlafen auf den Barren (Leon/Julian B1, Nico/Laurenz B2, Simon steht unter den Ringen); Strecken + Grätschsitz in zwei Wellen; Schwünge; Julian & Laurenz fallen seitlich ab und schlafen auf der Matte |
+| Trio-Part 1 | 16 | Simon: Hang → Hochziehen gebückt → Sturzhang → Kipphang → Kippe → Winkelstütz; Leon & Nico Krähe; Rolle vorwärts auf allen Geräten; Simon springt ab und weckt Laurenz, dann Julian; Nico geht ab (Schlaf-Abgang) und wacht selbst auf; alle stellen sich hinter Leon auf (B1) |
+| Gestackte Rollenphase | 9 | Leon rollt zuerst bis ans Barrenende; jeder grätscht während der Rolle des Vorderen auf und landet hinter ihm (Laurenz, Nico, Simon); Julian grätscht nur auf |
+| Abgang der Mitte (Name = Platzhalter) | 4 | Laurenz/Nico/Simon: Beine rüber (abwechselnd), Bauchlage quer, Abrollen vorwärts über den Holm beim Kopf, Landen im Sitzen außen. Leon & Julian sitzen |
+
+Nächster Schritt: Simon beschreibt, wie es nach „Abgang der Mitte“ weitergeht.
+
 ## Constraints (wie in der CAD-Modellierung)
 
 Simon beschreibt vieles relativ zu anderen Dingen. Diese Beziehungen sollen erhalten
