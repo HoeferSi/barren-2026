@@ -11,8 +11,9 @@ Interne Notizen zur Choreo und zur Seite. Wird von GitHub Pages nicht ausgeliefe
 | Trio-Part 1 | 16 | Simon: Hang → Hochziehen gebückt → Sturzhang → Kipphang → Kippe → Winkelstütz; Leon & Nico Krähe; Rolle vorwärts auf allen Geräten; Simon springt ab und weckt Laurenz, dann Julian; Nico geht ab (Schlaf-Abgang) und wacht selbst auf; alle stellen sich hinter Leon auf (B1) |
 | Gestackte Rollenphase | 9 | Leon rollt zuerst bis ans Barrenende; jeder grätscht während der Rolle des Vorderen auf und landet hinter ihm (Laurenz, Nico, Simon); Julian grätscht nur auf |
 | Abgang der Mitte (Name = Platzhalter) | 4 | Laurenz/Nico/Simon: Beine rüber (abwechselnd), Bauchlage quer, Abrollen vorwärts über den Holm beim Kopf, Landen im Sitzen außen. Leon & Julian sitzen |
+| Schneller Teil 1 | 8 | Julian dreht sich auf B1 um (Seitsitz als Zwischenbild); Simon läuft zu den Ringen, Laurenz & Nico zu B2 (Aufsprung in den Stütz); alle vier auf den Barren: 3 Vorschwünge, 2 Rückschwünge, beim 3. Vorschwung grätschen → Grätschsitz. **Simons Teil an den Ringen fehlt noch** |
 
-Nächster Schritt: Simon beschreibt, wie es nach „Abgang der Mitte“ weitergeht.
+Nächster Schritt: Simon erklärt seinen Teil an den Ringen im „Schnellen Teil 1“.
 
 ## Constraints (wie in der CAD-Modellierung)
 
@@ -35,6 +36,7 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C10 | Nach dem Bein-Rüber: auf den Bauch, waagerecht quer über beide Holme, Beine gestreckt zur Seite, auf der sie waren; Hände am Holm beim Kopf; Abrollen vorwärts über diesen Holm → jeder geht auf der Seite GEGENÜBER seinen Beinen ab | `front` (Stirnansicht) |
 | C11 | Landung nach dem Abrollen: auf dem Hintern (zu niedrig für Hocke), Brust zeigt nach außen | `qLandSit` |
 | C12 | Barren 2 ist zu Barren 1 gespiegelt: Nico macht dasselbe wie Leon, Laurenz dasselbe wie Julian, aber von der anderen Seite und mit umgekehrter Blickrichtung (Laurenz links/Kopf zu den Ringen, Nico rechts/Kopf nach außen) | `B2m(x)` in `choreo.js`; Boden-Positionen an B2 (Abgänge, Simons Wecken) von Hand gespiegelt |
+| C13 | Schneller Teil 1: B1 in sich gespiegelt (Leon vorne Blick nach rechts, Julian hinten Blick nach links, Rücken an Rücken, Beine enden jeweils am Barrenende). B2 gespiegelt zu B1, diesmal **Laurenz ↔ Leon, Nico ↔ Julian**. Alle vier schwingen gleichzeitig | `B2m(x)` in `05-schneller-teil-1.js`; Julian-x = 3,5 − Leon-x von Hand |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8, C12 (Boden-Positionen). Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
@@ -55,6 +57,7 @@ in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.
 ## Annahmen, die Simon noch bestätigen sollte
 
 - Phasenname „Abgang der Mitte“ ist ein Platzhalter.
+- Schneller Teil 1: Julian dreht sich über den Seitsitz um und rutscht dabei auf x 0,9 zur Mitte (sonst ragen seine Beine über das Barrenende). Schwünge mit Händen neben der Hüfte, Landung im Grätschsitz an derselben Stelle (wie im Ersten Erwachen, Bild 11–15). Laurenz & Nico: Aufsprung in den Stütz direkt an ihrer Position.
 - Stirnansicht wird nur in Bildern gezeigt, in denen jemand `front` hat (aktuell nur „Abgang der Mitte“).
 - Stirnansicht = Blick von hinten in Blickrichtung der Turner; links/rechts aus Sicht der Turner.
   In der Seitenansicht sind die Querbewegungen nur angedeutet (z. B. Sitzen nach der Landung).

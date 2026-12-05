@@ -25,7 +25,8 @@ unbestätigte Annahmen. Beide Dateien sind per `_config.yml` von GitHub Pages au
 
 | Datei | Inhalt |
 |---|---|
-| `js/choreo.js` | **Die Choreo**: Geräte, Personen, Phasen → Bilder → Eintrag pro Person; `QUEUE` + Konzept-Regel-Kommentar |
+| `js/choreo.js` | Rahmen der Choreo: Feld-Doku, Geräte, Personen, `QUEUE`, `B2m` (Spiegelung Barren 2), Konzept-Regel-Kommentare |
+| `js/phasen/NN-name.js` | **Eine Datei pro Phase** (`CHOREO.phases.push({...})`), Bilder → Eintrag pro Person. Neue Phase = neue Datei + `<script>`-Tag in `index.html` (Reihenfolge der Tags = Reihenfolge der Phasen) |
 | `js/poses.js` | `POSES` (Gelenkwinkel, Name, Gruppe `app`, Anker) und `MOVES` (Keyframes, nur für späteren Abspiel-Modus) |
 | `js/figure.js` | Kinematik (`skeleton`, `placeHip`, `placeEntry`), SVG-Zeichnen, Szene (`sceneSVG`), Stirnansicht (`FRONT_APPS`, `sceneFrontSVG`) |
 | `js/app.js` | UI: Bilder auflösen (Vererbung, Schlange), Storyboard, Bühne, Stirnansicht, Fokus, Posen-Katalog |
@@ -63,4 +64,5 @@ S=<scratchpad>; timeout 60 firefox --headless --profile "$(mktemp -d -p $S)" \
 ```
 
 URL-Hash: `#bild=N` (1-basiert, über alle Phasen), `&fokus=<id>`, `#katalog` öffnet den Posen-Tab.
-Bildnummern im Hash: Erstes Erwachen 1–20, Trio-Part 1 21–36, Gestackte Rollenphase 37–45, Abgang der Mitte 46–49.
+Bildnummern im Hash: Erstes Erwachen 1–20, Trio-Part 1 21–36, Gestackte Rollenphase 37–45, Abgang der Mitte 46–49,
+Schneller Teil 1 50–57.
