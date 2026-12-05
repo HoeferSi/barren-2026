@@ -11,9 +11,9 @@ Interne Notizen zur Choreo und zur Seite. Wird von GitHub Pages nicht ausgeliefe
 | Trio-Part 1 | 16 | Simon: Hang → Hochziehen gebückt → Sturzhang → Kipphang → Kippe → Winkelstütz; Leon & Nico Krähe; Rolle vorwärts auf allen Geräten; Simon springt ab und weckt Laurenz, dann Julian; Nico geht ab (Schlaf-Abgang) und wacht selbst auf; alle stellen sich hinter Leon auf (B1) |
 | Gestackte Rollenphase | 9 | Leon rollt zuerst bis ans Barrenende; jeder grätscht während der Rolle des Vorderen auf und landet hinter ihm (Laurenz, Nico, Simon); Julian grätscht nur auf |
 | Abgang der Mitte (Name = Platzhalter) | 4 | Laurenz/Nico/Simon: Beine rüber (abwechselnd), Bauchlage quer, Abrollen vorwärts über den Holm beim Kopf, Landen im Sitzen außen. Leon & Julian sitzen |
-| Schneller Teil 1 | 8 | Leon dreht sich auf B1 um (Seitsitz als Zwischenbild), sitzt Julian gegenüber; Simon läuft zu den Ringen, Laurenz & Nico zu B2 (Aufsprung in den Stütz); alle vier auf den Barren: 3 Vorschwünge, 2 Rückschwünge, beim 3. Vorschwung grätschen → Grätschsitz. Simon schaukelt im selben Takt, beim Grätschen Kipphang |
+| Schneller Teil 1 | 8 | Leon dreht sich auf B1 um (Seitsitz als Zwischenbild), sitzt Julian gegenüber; Simon läuft zu den Ringen, Laurenz & Nico zu B2 (Aufsprung in den Stütz); alle vier auf den Barren: 3 Vorschwünge, 2 Rückschwünge, beim 3. Vorschwung grätschen → Grätschsitz. Simon schaukelt im selben Takt, beim Grätschen Kipphang. Dann drehen sich Leon & Laurenz um (Bein rüber, Bein zurück); zweite Schwungrunde V-R-V-R-V, Simon dazu Streckumschwung rückwärts (Dislocate) aus dem Kipphang → hoch hinten im Takt der Rückschwünge. **Offen:** welche zwei nach dem 3. Vorschwung abgehen; Simon evtl. Salto-Abgang |
 
-Nächster Schritt: Simon beschreibt, wie es nach „Schneller Teil 1“ weitergeht.
+Nächster Schritt: Simon entscheidet, welche zwei nach dem 3. Vorschwung (2. Runde) abgehen, und ob er einen Salto-Abgang macht.
 
 ## Constraints (wie in der CAD-Modellierung)
 
@@ -37,6 +37,7 @@ im Code relativ umsetzen (nicht als feste Meterzahl), sonst hier festhalten und 
 | C11 | Landung nach dem Abrollen: auf dem Hintern (zu niedrig für Hocke), Brust zeigt nach außen | `qLandSit` |
 | C12 | Barren 2 ist zu Barren 1 gespiegelt: Nico macht dasselbe wie Leon, Laurenz dasselbe wie Julian, aber von der anderen Seite und mit umgekehrter Blickrichtung (Laurenz links/Kopf zu den Ringen, Nico rechts/Kopf nach außen) | `B2m(x)` in `choreo.js`; Boden-Positionen an B2 (Abgänge, Simons Wecken) von Hand gespiegelt |
 | C13 | Schneller Teil 1: **Leon** dreht sich um (bleibt an seinem Platz), Leon & Julian sitzen sich gegenüber. B2 gespiegelt zu B1, diesmal **Laurenz ↔ Leon, Nico ↔ Julian**. Alle vier schwingen gleichzeitig; Simon schaukelt im selben Takt (Vor-/Rückschaukeln), beim Grätschen der anderen Kipphang | `B2m(x)` in `05-schneller-teil-1.js` |
+| C14 | Schneller Teil 1, 2. Runde: Simons Streckumschwung endet hoch hinten **gleichzeitig mit dem 1. Rückschwung** der Barren-Turner; danach schaukelt er im selben Takt | Bildreihenfolge |
 
 Noch nicht relativ umgesetzt (bei Änderungen prüfen): C1, C4, C7, C8, C12 (Boden-Positionen). Die Barren-Positionen
 in der Rollenphase hängen an Leons Platz und den QUEUE-Abständen.

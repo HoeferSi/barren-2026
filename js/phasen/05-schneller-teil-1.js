@@ -85,5 +85,73 @@ CHOREO.phases.push({
         nico:    { pose: 'straddleSit', text: 'Im Grätschsitz landen.' },
       },
     },
+    {
+      title: 'Leon & Laurenz: Bein rüber',
+      note: 'Leon und Laurenz drehen sich um: erst ein Bein rüber (kurz quer sitzen), dann das andere. Julian und Nico bleiben sitzen, Simon bleibt im Kipphang.',
+      p: {
+        leon:    { pose: 'railSit', text: 'Ein Bein rüberschwingen, kurz quer sitzen.' },
+        laurenz: { pose: 'railSit', text: 'Ein Bein rüberschwingen, kurz quer sitzen.' },
+      },
+    },
+    {
+      title: 'Leon & Laurenz umgedreht',
+      note: 'Jetzt schauen auf beiden Barren alle in dieselbe Richtung: auf Barren 1 nach rechts, auf Barren 2 nach links (zu den Ringen).',
+      p: {
+        leon:    { pose: 'straddleSit', dir: 1, text: 'Anderes Bein zurück: Grätschsitz mit Blick nach außen (Rücken zu Julian).' },
+        laurenz: { pose: 'straddleSit', dir: -1, text: 'Anderes Bein zurück: Grätschsitz mit Blick zu den Ringen (Rücken zu Nico).' },
+      },
+    },
+    {
+      title: 'Vorschwung (1) · Simon Streckumschwung',
+      note: 'Zweite Schwungrunde, alle vier gleichzeitig. Simon streckt sich aus dem Kipphang nach oben und dreht die Arme durch (Streckumschwung rückwärts / Dislocate).',
+      p: {
+        simon:   { pose: 'dislocate', text: 'Aus dem Kipphang Beine nach oben-hinten strecken, Arme durchdrehen.' },
+        leon:    { pose: 'supportFront', text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+        julian:  { pose: 'supportFront', text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+        laurenz: { pose: 'supportFront', text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+        nico:    { pose: 'supportFront', text: 'Hände neben die Hüfte, hochstützen, Vorschwung (1).' },
+      },
+    },
+    {
+      title: 'Rückschwung (1) · Simon hoch hinten',
+      p: {
+        simon:   { pose: 'hangBackHigh', text: 'Aus dem Streckumschwung hoch hinten rauskommen – gleichzeitig mit dem Rückschwung der anderen.' },
+        leon:    { pose: 'supportBack', text: 'Rückschwung (1).' },
+        julian:  { pose: 'supportBack', text: 'Rückschwung (1).' },
+        laurenz: { pose: 'supportBack', text: 'Rückschwung (1).' },
+        nico:    { pose: 'supportBack', text: 'Rückschwung (1).' },
+      },
+    },
+    {
+      title: 'Vorschwung (2)',
+      p: {
+        simon:   { pose: 'hangFront', text: 'Vorschaukeln (2).' },
+        leon:    { pose: 'supportFront', text: 'Vorschwung (2).' },
+        julian:  { pose: 'supportFront', text: 'Vorschwung (2).' },
+        laurenz: { pose: 'supportFront', text: 'Vorschwung (2).' },
+        nico:    { pose: 'supportFront', text: 'Vorschwung (2).' },
+      },
+    },
+    {
+      title: 'Rückschwung (2)',
+      p: {
+        simon:   { pose: 'hangBack', text: 'Rückschaukeln (2).' },
+        leon:    { pose: 'supportBack', text: 'Rückschwung (2).' },
+        julian:  { pose: 'supportBack', text: 'Rückschwung (2).' },
+        laurenz: { pose: 'supportBack', text: 'Rückschwung (2).' },
+        nico:    { pose: 'supportBack', text: 'Rückschwung (2).' },
+      },
+    },
+    {
+      title: 'Vorschwung (3)',
+      note: 'Danach gehen zwei ab – wer, ist noch offen. Simon evtl. Salto-Abgang (noch offen).',
+      p: {
+        simon:   { pose: 'hangFront', text: 'Vorschaukeln (3).' },
+        leon:    { pose: 'supportFront', text: 'Vorschwung (3).' },
+        julian:  { pose: 'supportFront', text: 'Vorschwung (3).' },
+        laurenz: { pose: 'supportFront', text: 'Vorschwung (3).' },
+        nico:    { pose: 'supportFront', text: 'Vorschwung (3).' },
+      },
+    },
   ],
 });

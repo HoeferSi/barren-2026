@@ -76,6 +76,8 @@ const POSES = {
   invertedPike: { name: 'Gebückter Sturzhang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -155 },
   pikeInverted:  { name: 'Kipphang', app: 'ringe', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: -90 },
   pikeRise:      { name: 'Hochziehen gebückt', app: 'ringe', anchor: 'hands', torso: -95, head: -95, uArm: 15, thigh: -5 },
+  dislocate:     { name: 'Streckumschwung rückwärts (Strecken)', app: 'ringe', anchor: 'hands', torso: -170, head: -170, uArm: -10, thigh: -20 },
+  hangBackHigh:  { name: 'Schaukeln hinten (hoch)', app: 'ringe', anchor: 'hands', torso: 75, head: 85, uArm: 75, thigh: 255 },
   ringRollPrep:  { name: 'Rolle: Hüfte über die Ringe', app: 'ringe', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 215, shin: 180 },
 };
 
