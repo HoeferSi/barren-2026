@@ -10,7 +10,7 @@ unbestätigte Annahmen. Beide Dateien sind per `_config.yml` von GitHub Pages au
 ## Zusammenarbeit mit Simon (User)
 
 - Simon turnt selbst (an den Ringen), spricht Deutsch, diktiert per Spracheingabe
-  (Begriffe werden verfälscht: „Garage-Sitz“ = Grätschsitz, „L-Sit“ = Winkelstütz).
+  (Begriffe werden verfälscht: „Garage-Sitz“ = Grätschsitz, „L-Sit“ = Winkelstütz, „Forschung“ = Vorschwung).
 - Er will korrekte deutsche Turnbegriffe; wenn er einen Namen nicht kennt, den richtigen vorschlagen.
 - Er beschreibt die Choreo Schritt für Schritt (Phase für Phase) und korrigiert danach.
 - Er denkt in **Constraints wie bei CAD**: Positionen/Abläufe relativ zueinander. Neue
