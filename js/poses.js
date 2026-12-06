@@ -34,6 +34,9 @@ const POSES = {
   boost:    { name: 'Räuberleiter (Hände halten)', app: 'boden', torso: 20, head: 10, uArm: 160, fArm: 95, thigh: 160, shin: 195 },
   stepUp:   { name: 'Einsteigen (Räuberleiter)', app: 'boden', torso: 0, uArm: 10, fArm: 5, uArm2: 20, fArm2: 10, thigh: 100, shin: 185, thigh2: 180 },
   carry:    { name: 'Tragen (auf den Schultern)', app: 'boden', torso: 0, uArm: 25, fArm: 345, uArm2: 35, fArm2: 355, thigh: 178, thigh2: 182 },
+  lever:    { name: 'Hebel bedienen', app: 'boden', torso: 8, head: 20, uArm: 140, fArm: 100, uArm2: 150, fArm2: 110, thigh: 172, thigh2: 190 },
+  shakeBlanket: { name: 'Decke schütteln', app: 'boden', torso: 0, uArm: 55, fArm: 75, uArm2: 65, fArm2: 85, thigh: 172, thigh2: 190 },
+  kneelHold: { name: 'Kniestand (trägt auf den Schultern)', app: 'boden', torso: 0, uArm: 20, fArm: 355, uArm2: 30, fArm2: 5, thigh: 150, shin: 268, thigh2: 152, shin2: 272 },
   hide:     { name: 'Versteckt (kauern)', app: 'boden', torso: 75, head: 115, uArm: 170, fArm: 160, thigh: 178, shin: 270, thigh2: 182, shin2: 272 },
   flight:   { name: 'Flugphase', app: 'boden', anchor: 'hip', torso: -25, head: -15, uArm: 60, fArm: 40, thigh: 150 },
   saltoTuck: { name: 'Salto (gehockt)', app: 'boden', anchor: 'hip', torso: 180, head: 175, uArm: 290, fArm: 330, thigh: 225, shin: 350 },
@@ -103,6 +106,7 @@ const POSES = {
   // Skin the Cat, Endposition: Hang rücklings (Arme hinter dem Körper, Füße unten)
   germanHang:    { name: 'Hang rücklings (Skin the Cat)', app: 'ringe', anchor: 'hands', torso: 20, head: 35, uArm: 330, fArm: 330, thigh: 185, shin: 185 },
   ringRollPrep:  { name: 'Rolle: Hüfte über die Ringe', app: 'ringe', anchor: 'hands', torso: 120, head: 165, uArm: 250, fArm: 215, thigh: 215, shin: 180 },
+  crossStand:    { name: 'Iron Cross (Trick: steht auf Schultern)', app: 'ringe', anchor: 'hands', torso: 0, uArm: 85, fArm: 90, fsArm: 0.15, thigh: 178, thigh2: 182 },
   fakeCross:     { name: 'Iron Cross (Trick: kniet auf Schultern)', app: 'ringe', anchor: 'hands', torso: 0, uArm: 85, fArm: 90, fsArm: 0.15, thigh: 180, shin: 270, fsShin: 0.8 },
 };
 

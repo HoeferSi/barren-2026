@@ -11,7 +11,13 @@
   const BILDER = [];
   {
     const prev = {};
+    // Geräte-Änderungen (z.B. Ringhöhe) gelten ab ihrem Bild weiter
+    let apps = C.apparatus;
     C.phases.forEach((ph, pi) => ph.bilder.forEach((b, bi) => {
+      if (b.geraete) {
+        apps = { ...apps };
+        for (const [k, v] of Object.entries(b.geraete)) apps[k] = { ...apps[k], ...v };
+      }
       const entries = {};
       for (const p of C.persons) {
         const own = b.p?.[p.id];
@@ -24,6 +30,7 @@
         // Stirnansicht: bleibt bestehen, bis sie mit front: null beendet wird
         e.front = own?.front !== undefined ? own.front : prev[p.id]?.front;
         if (e.front) e.frontSk = placeEntry(e.front, FRONT_APPS);
+        e.decke = own?.decke !== undefined ? own.decke : prev[p.id]?.decke;
         if (e.pose) entries[p.id] = e;
       }
       // Schlange hinter dem Barren (Bildtiefe), hinter dem Sitzer in seiner Blickrichtung.
@@ -31,7 +38,7 @@
       for (const e of Object.values(entries)) {
         const lead = e.queue && entries[e.queue];
         if (!lead) continue;
-        lead.sk ??= placeEntry(lead, C.apparatus);
+        lead.sk ??= placeEntry(lead, apps);
         e.dir = lead.dir ?? 1;
         e.at = 'boden';
         e.x = lead.sk.hip[0] - e.dir * (QUEUE.first + QUEUE.gap * ((e.slot ?? 1) - 1));
@@ -40,10 +47,10 @@
         const e = entries[p.id];
         if (!e) continue;
         e.changed = !prev[p.id] || PLACE_KEYS.some(k => e[k] !== prev[p.id][k]);
-        e.sk ??= placeEntry(e, C.apparatus);
+        e.sk ??= placeEntry(e, apps);
         prev[p.id] = e;
       }
-      BILDER.push({ pi, bi, phase: ph, ...b, entries });
+      BILDER.push({ pi, bi, phase: ph, ...b, apps, entries });
     }));
   }
 
@@ -52,7 +59,6 @@
   // ---------- Aufbau ----------
   $('#title').textContent = C.title;
   document.title = C.title;
-  for (const svg of ['#stage', '#focus-stage']) $(svg + ' .scene').innerHTML = sceneSVG(C.apparatus);
   $('#front-stage .scene').innerHTML = sceneFrontSVG(FRONT_APPS);
 
   // Bühnenbreite und -höhe aus allen Geräten und allen Figuren aller Bilder (plus Platz für Beschriftungen)
@@ -250,7 +256,7 @@
       const e = bild.entries[p.id];
       if (!e) continue;
       const dim = focus && p.id !== focus;
-      out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}</g>`;
+      out += `<g class="${dim ? 'dimmed' : ''}">${figureSVG(e.sk, p.color)}${e.decke ? deckeSVG(e.sk, p.color) : ''}</g>`;
       if (withLabels && !dim && labelOf(e)) labels.push({ text: labelOf(e), sk: e.labelSk ?? e.sk, color: p.color, byName: !!e.labelSk });
     }
     // gleiche Beschriftungen dicht nebeneinander nur einmal, mittig über der Gruppe
@@ -309,6 +315,11 @@
     $('#bild-note').hidden = !b.note;
     $('#bild-note').textContent = b.note ?? '';
 
+    // Geräte können sich von Bild zu Bild ändern (Ringhöhe)
+    if (b.apps !== state.apps) {
+      state.apps = b.apps;
+      for (const svg of ['#stage', '#focus-stage']) $(svg + ' .scene').innerHTML = sceneSVG(b.apps);
+    }
     $('#stage .figs').innerHTML = figures(b, state.focus, state.labels);
     $('#stage .ghost').innerHTML = prev ? figures(prev, state.focus, false) : '';
     renderFront(b, prev);

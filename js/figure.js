@@ -71,8 +71,9 @@ function placeHip(pose, anchor, target, dir) {
 
 function baseOf(seg, apps) {
   const app = apps[seg.at];
-  if (!app || app.type === 'boden') return { x: seg.x ?? 0, handY: 0 };
-  return { x: app.x + (seg.x ?? 0), handY: app.h };
+  if (!app || app.type === 'boden') return { x: seg.x ?? 0, handY: 0, floorY: 0 };
+  // Auf dem Kasten stehen die Füße auf seiner Oberkante
+  return { x: app.x + (seg.x ?? 0), handY: app.h, floorY: app.type === 'kasten' ? app.h : 0 };
 }
 
 function movesFrames(seg) {
@@ -124,7 +125,7 @@ function placeEntry(e, apps) {
   const base = baseOf(e, apps);
   const y = anchor === 'hands' ? base.handY
     : anchor === 'lie' ? base.handY + 0.1
-    : anchor === 'hip' ? (e.y ?? 1.75) : 0;
+    : anchor === 'hip' ? (e.y ?? 1.75) : base.floorY;
   return skeleton(pose, placeHip(pose, anchor, [base.x, y], dir), dir);
 }
 
@@ -139,6 +140,12 @@ function figureSVG(s, color) {
     <circle cx="${s.head[0].toFixed(3)}" cy="${(-s.head[1]).toFixed(3)}" r="${BODY.head}" fill="${color}" stroke="none"/>
     <circle cx="${s.eye[0].toFixed(3)}" cy="${(-s.eye[1]).toFixed(3)}" r="0.022" fill="#fff" stroke="none"/>
   </g>`;
+}
+
+/* Decke, die jemand vor sich hochhält und schüttelt (zum Publikum hin, verdeckt was dahinter ist). */
+function deckeSVG(s, color) {
+  const top = Math.max(s.ha1[1], s.ha2[1]), x = (s.ha1[0] + s.ha2[0]) / 2, w = 1.1;
+  return `<path class="decke" stroke="${color}" d="M${(x - w / 2).toFixed(3)},${(-top).toFixed(3)} h${w} l0.06,${(top - 0.25).toFixed(3)} q${(-w / 4).toFixed(3)},0.08 ${(-w / 2 - 0.03).toFixed(3)},0 t${(-w / 2 - 0.03).toFixed(3)},0 z"/>`;
 }
 
 function topOf(s) {
@@ -167,6 +174,17 @@ function sceneSVG(apps) {
       out += `<line class="strap" x1="${a.x - 0.04}" y1="-6" x2="${a.x - 0.04}" y2="${-a.h - 0.18}"/>`;
       out += `<line class="strap" x1="${a.x + 0.04}" y1="-6" x2="${a.x + 0.04}" y2="${-a.h - 0.18}"/>`;
       out += `<circle class="ring" cx="${a.x}" cy="${-a.h - 0.09}" r="0.09"/>`;
+    } else if (a.type === 'kasten') {
+      out += `<rect class="kasten" x="${a.x - a.w / 2}" y="${-a.h}" width="${a.w}" height="${a.h}"/>`;
+      out += `<text class="app-label small" x="${a.x}" y="${(-a.h / 2 + 0.04).toFixed(3)}">${a.label}</text>`;
+      continue;
+    } else if (a.type === 'hebel') {
+      // Hebel zum Verstellen der Ringhöhe (an der Wand/Säule): Säule, Drehpunkt, Griff
+      out += `<line class="post" x1="${a.x}" y1="0" x2="${a.x}" y2="${-a.h - 0.25}"/>`;
+      out += `<line class="lever" x1="${a.x}" y1="${-a.h}" x2="${a.x - 0.22}" y2="${-a.h - 0.18}"/>`;
+      out += `<circle class="rail-dot" cx="${a.x}" cy="${-a.h}" r="0.035"/>`;
+      out += `<text class="app-label small" x="${a.x - 0.06}" y="${(-a.h * 0.55).toFixed(3)}" text-anchor="end">${a.label}</text>`;
+      continue;
     }
     if (a.label) {
       const lx = a.type === 'barren' ? a.x + a.len / 2 : a.x;

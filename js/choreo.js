@@ -16,6 +16,11 @@
  *             queue, slot  statt at/x: in der Schlange hinter Person `queue` anstellen (Platz `slot`,
  *                    1 = direkt dahinter), siehe KONZEPT-REGEL unten.
  *
+ * Pro Bild optional:
+ *   geraete  Änderungen an Geräten, gelten ab diesem Bild weiter, z.B. { R: { h: RINGE_TIEF } }
+ * Pro Person optional:
+ *   decke    true = hält eine Decke vor sich hoch (bleibt, bis decke: false)
+ *
  * Fehlt eine Person in einem Bild, bleibt sie wie im Bild davor.
  * Fehlen einzelne Angaben (z.B. nur pose), werden at/x/dir vom Bild davor übernommen.
  *
@@ -38,6 +43,12 @@ const QUEUE = { first: 0.55, gap: 0.55 };
  * Laurenz dasselbe wie Julian, aber von der anderen Barrenseite aus und mit umgekehrter
  * Blickrichtung. B2m(x) wandelt den Platz am Barren 1 in den gespiegelten Platz am Barren 2 um.
  */
+/*
+ * Ringhöhe nach dem Runterlassen (während des Duos Julian & Nico, siehe NOTIZEN.md C21/C22):
+ * so tief, dass Julian im „Iron Cross“ auf den Schultern des knienden Leon steht.
+ */
+const RINGE_TIEF = 2.35;
+
 const B2m = x => +(3.5 - x).toFixed(2);
 
 const CHOREO = {
@@ -47,6 +58,10 @@ const CHOREO = {
     B1: { type: 'barren', label: 'Barren 1', x: 0.6, len: 3.5, h: 1.7 },
     R:  { type: 'ringe',  label: 'Ringe',    x: 5.9, h: 2.5 },
     B2: { type: 'barren', label: 'Barren 2', x: 7.7, len: 3.5, h: 1.7 },
+    // Kasten unter den Ringen, nach links versetzt (zum Raufkommen an die Ringe)
+    K:  { type: 'kasten', label: 'Kasten', x: 5.4, w: 0.55, h: 0.4 },
+    // Hebel zum Verstellen der Ringhöhe, links (Seite Barren 1)
+    H:  { type: 'hebel',  label: 'Hebel', x: 4.55, h: 1.15 },
   },
 
   // Reihenfolge = von links nach rechts auf der Bühne (Tasten 1–5)

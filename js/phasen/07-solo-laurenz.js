@@ -10,7 +10,7 @@ CHOREO.phases.push({
         laurenz: { pose: 'support', at: 'B2', x: 1.75, dir: -1, label: 'Laurenz’ Solo-Part', text: 'Dein Solo-Part an Barren 2.' },
         julian:  { pose: 'hide', front: null, text: 'Hinter Barren 1 in der Hocke verstecken.' },
         nico:    { pose: 'hide', text: 'Hinter Barren 2 in der Hocke verstecken.' },
-        simon:   { pose: 'hide', x: 1.2, dir: 1, text: 'Hinter Barren 1 in der Hocke verstecken.' },
+        simon:   { pose: 'hide', text: 'Weiter hinter Barren 1 versteckt bleiben.' },
         leon:    { pose: 'sleepFloor', text: 'Weiter auf der Matte schlafen.' },
       },
     },

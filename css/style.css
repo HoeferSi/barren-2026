@@ -69,6 +69,10 @@ code { color: var(--muted); }
 .strap { stroke: var(--muted); stroke-width: 0.02; }
 .ring { fill: none; stroke: var(--app); stroke-width: 0.035; }
 .app-label { font-size: 0.17px; fill: var(--muted); text-anchor: middle; }
+.app-label.small { font-size: 0.11px; }
+.kasten { fill: var(--mat); stroke: var(--app); stroke-width: 0.03; }
+.lever { stroke: var(--app); stroke-width: 0.05; stroke-linecap: round; }
+.decke { fill: var(--mat); fill-opacity: 0.45; stroke-width: 0.025; stroke-dasharray: 0.06 0.04; stroke-linejoin: round; }
 .fig .near { stroke-width: 0.075; }
 .fig .far { stroke-width: 0.065; opacity: 0.45; }
 .label {

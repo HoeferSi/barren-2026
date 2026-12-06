@@ -12,8 +12,8 @@ CHOREO.phases.push({
       p: {
         leon:    { pose: 'stepA', at: 'boden', x: 3.6, dir: -1, label: undefined, text: 'Zu Barren 1 laufen (außen, linke Seite).' },
         julian:  { pose: 'stepB', at: 'boden', x: 4.4, dir: -1, label: undefined, text: 'Zu Barren 1 laufen (Seite bei den Ringen).' },
-        nico:    { pose: 'stepA', at: 'boden', x: 8.0, dir: 1, label: undefined, text: 'Zu Barren 2 laufen (außen, rechte Seite).' },
-        laurenz: { pose: 'stepB', at: 'boden', x: 7.2, dir: 1, label: undefined, text: 'Decke weglegen und zu Barren 2 laufen (Seite bei den Ringen).' },
+        nico:    { pose: 'stepA', at: 'boden', x: 8.0, dir: 1, label: undefined, decke: false, text: 'Decke weglegen und zu Barren 2 laufen (außen, rechte Seite).' },
+        laurenz: { pose: 'stepB', at: 'boden', x: 7.2, dir: 1, label: undefined, decke: false, text: 'Decke weglegen und zu Barren 2 laufen (Seite bei den Ringen).' },
         simon:   { pose: 'stand', at: 'R', dir: 1, label: undefined, text: 'Unter die Ringe stellen.' },
       },
     },
