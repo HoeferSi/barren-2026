@@ -24,45 +24,45 @@ CHOREO.phases.push({
       },
     },
     {
-      title: 'Laurenz rollt · Nico grätscht auf',
+      title: 'Laurenz rollt · Simon grätscht auf',
       p: {
         laurenz: { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
-        nico:    { pose: 'straddleSit', at: 'B1', x: 0.75, text: 'Während Laurenz rollt: hochspringen und voll aufgrätschen.' },
+        simon:   { pose: 'straddleSit', at: 'B1', x: 0.75, text: 'Während Laurenz rollt: hochspringen und voll aufgrätschen.' },
       },
     },
     {
-      title: 'Laurenz landet · Nico: Vorbereitung',
+      title: 'Laurenz landet · Simon: Vorbereitung',
       p: {
         laurenz: { pose: 'straddleSit', x: 2.05, text: 'Direkt hinter Leon im Grätschsitz landen.' },
-        nico:    { pose: 'rollPrep', x: 0.9, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
+        simon:   { pose: 'rollPrep', x: 0.9, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
       },
     },
     {
-      title: 'Nico rollt · Simon grätscht auf',
+      title: 'Simon rollt · Nico grätscht auf',
+      p: {
+        simon: { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
+        nico:  { pose: 'straddleSit', at: 'B1', x: 0.2, text: 'Während Simon rollt: hochspringen und voll aufgrätschen.' },
+      },
+    },
+    {
+      title: 'Simon landet · Nico: Vorbereitung',
+      p: {
+        simon: { pose: 'straddleSit', x: 1.5, text: 'Direkt hinter Laurenz im Grätschsitz landen.' },
+        nico:  { pose: 'rollPrep', x: 0.35, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
+      },
+    },
+    {
+      title: 'Nico rollt · Julian grätscht auf',
       p: {
         nico:  { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
-        simon: { pose: 'straddleSit', at: 'B1', x: 0.2, text: 'Während Nico rollt: hochspringen und voll aufgrätschen.' },
+        julian: { pose: 'straddleSit', at: 'B1', x: 0.4, text: 'Während Nico rollt: hochspringen und voll aufgrätschen. Keine Rolle!' },
       },
     },
     {
-      title: 'Nico landet · Simon: Vorbereitung',
+      title: 'Nico landet · alle auf Barren 1',
+      note: 'Alle fünf sitzen gestapelt im Grätschsitz auf Barren 1: Leon vorne am Ende, dann Laurenz, Simon, Nico, Julian.',
       p: {
-        nico:  { pose: 'straddleSit', x: 1.5, text: 'Direkt hinter Laurenz im Grätschsitz landen.' },
-        simon: { pose: 'rollPrep', x: 0.35, text: 'Rolle vorwärts: Hände vor, Hüfte über die Hände.' },
-      },
-    },
-    {
-      title: 'Simon rollt · Julian grätscht auf',
-      p: {
-        simon:  { pose: 'rollTop', text: 'Rolle vorwärts: Hüfte hoch.' },
-        julian: { pose: 'straddleSit', at: 'B1', x: 0.4, text: 'Während Simon rollt: hochspringen und voll aufgrätschen. Keine Rolle!' },
-      },
-    },
-    {
-      title: 'Simon landet · alle auf Barren 1',
-      note: 'Alle fünf sitzen gestapelt im Grätschsitz auf Barren 1: Leon vorne am Ende, dann Laurenz, Nico, Simon, Julian.',
-      p: {
-        simon: { pose: 'straddleSit', x: 0.95, text: 'Direkt hinter Nico im Grätschsitz landen.' },
+        nico:  { pose: 'straddleSit', x: 0.95, text: 'Direkt hinter Simon im Grätschsitz landen.' },
       },
     },
   ],

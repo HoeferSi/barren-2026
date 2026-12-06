@@ -115,20 +115,20 @@ CHOREO.phases.push({
     },
     {
       title: 'Nico wacht von selbst auf · Aufstellen',
-      note: 'Leon rutscht ein Stück nach hinten. Laurenz, Simon und Julian stellen sich hinter dem Barren hinter Leon auf und lassen einen Platz für Nico frei. Nico wacht von selbst auf.',
+      note: 'Leon rutscht ein Stück nach hinten. Laurenz, Simon und Julian stellen sich hinter dem Barren hinter Leon auf und lassen zwischen Simon und Julian einen Platz für Nico frei. Nico wacht von selbst auf.',
       p: {
         leon:    { pose: 'straddleSit', x: 1.85, text: 'Im Grätschsitz ein kleines Stück nach hinten rutschen – so weit, dass die Rolle genau am Barrenende landet.' },
         laurenz: { pose: 'stand', queue: 'leon', slot: 1, text: 'Hinter dem Barren direkt hinter Leon anstellen, Blick in Leons Richtung.' },
-        simon:   { pose: 'stand', queue: 'leon', slot: 3, text: 'Hinter dem Barren anstellen, Platz 3, Blick in Leons Richtung.' },
+        simon:   { pose: 'stand', queue: 'leon', slot: 2, text: 'Hinter dem Barren hinter Laurenz anstellen, Platz 2, Blick in Leons Richtung.' },
         julian:  { pose: 'stand', queue: 'leon', slot: 4, text: 'Hinter dem Barren ganz hinten anstellen (springt als Letzter), Blick in Leons Richtung.' },
         nico:    { pose: 'sitStretch', text: 'Von selbst aufwachen: aufsetzen und strecken.' },
       },
     },
     {
       title: 'Aufgestellt am Barren 1',
-      note: 'Alle stehen hinter Barren 1 und schauen in dieselbe Richtung wie Leon. Reihenfolge hinter Leon: Laurenz, Nico, Simon, Julian (Julian immer zuletzt).',
+      note: 'Alle stehen hinter Barren 1 und schauen in dieselbe Richtung wie Leon. Reihenfolge hinter Leon: Laurenz, Simon, Nico, Julian (Julian immer zuletzt).',
       p: {
-        nico: { pose: 'stand', queue: 'leon', slot: 2, text: 'Rüberkommen und hinter Laurenz einreihen, Blick in Leons Richtung.' },
+        nico: { pose: 'stand', queue: 'leon', slot: 3, text: 'Rüberkommen und hinter Simon einreihen, Blick in Leons Richtung.' },
       },
     },
   ],
