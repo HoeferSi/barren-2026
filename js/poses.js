@@ -72,6 +72,8 @@ const POSES = {
   rollTop:       { name: 'Rolle: Hüfte hoch', app: 'barren', anchor: 'hands', torso: 190, head: 165, uArm: 255, fArm: 200, thigh: 300, shin: 300 },
   uaHangFront:   { name: 'Oberarmhang: Vorschwung', app: 'barren', anchor: 'hands', torso: -45, head: -40, uArm: 90, fArm: 90, thigh: 135 },
   uaHangBack:    { name: 'Oberarmhang: Rückschwung', app: 'barren', anchor: 'hands', torso: 45, head: 50, uArm: 90, fArm: 90, thigh: 225 },
+  barCandle:     { name: 'Kerze (Sturzhang im Barren)', app: 'barren', anchor: 'hands', torso: -180, head: -180, uArm: 0, thigh: 0 },
+  barSkinCat:    { name: 'Skin the Cat (Füße zum Boden)', app: 'barren', anchor: 'hands', torso: 25, head: 40, uArm: 330, fArm: 330, thigh: 130, shin: 212 },
   uaRollBack:    { name: 'Rolle rückwärts (Oberarme)', app: 'barren', anchor: 'hands', torso: 175, head: 180, uArm: 90, fArm: 90, thigh: 300, shin: 300 },
 
   // Seitenansicht-Näherungen für Querbewegungen (Details in der Stirnansicht)

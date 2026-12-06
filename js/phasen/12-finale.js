@@ -1,5 +1,5 @@
-// Phase 13. Bildfelder siehe Kommentar oben in js/choreo.js.
-// C20 Finale: alle auf ihre gewohnten Plätze (wie Erstes Erwachen / Schneller Teil 2: Leon & Julian B1 gegenüber,
+// Phase 12. Bildfelder siehe Kommentar oben in js/choreo.js.
+// C20 Finale (direkt nach Trio-Part 2, C23): alle auf ihre gewohnten Plätze (wie Erstes Erwachen / Schneller Teil 2: Leon & Julian B1 gegenüber,
 // B2 gespiegelt – Nico ↔ Leon, Laurenz ↔ Julian), Simon an die Ringe. V–R–V, im Vorschwung mit den Füßen auf den
 // Holmen landen, aufstehen, zusammenrücken, Hand auf die Schulter des Partners, winken. Simon: Klimmzug, rückwärts
 // fallen lassen (Salto), schläft unter den Ringen.
@@ -24,13 +24,13 @@
     bilder: [
       {
         title: 'Alle auf ihre Plätze',
-        note: 'Alle laufen auf ihre gewohnten Plätze: Leon bleibt links an Barren 1, Julian geht rechts an Barren 1, Nico und Laurenz gespiegelt an Barren 2, Simon an die Ringe.',
+        note: 'Direkt nach Trio-Part 2: Leon und Nico sind schon an ihren Plätzen (außen), Julian steht schon rechts an Barren 1. Laurenz geht von den Ringen an Barren 2, Simon an die Ringe.',
         p: {
-          leon:    { pose: 'stand', at: 'boden', x: 1.1, dir: 1, label: undefined, text: 'Stehen bleiben – du bist schon an deinem Platz.' },
-          julian:  { pose: 'stepA', at: 'boden', x: 3.1, dir: 1, label: undefined, text: 'Rechts an Barren 1 gehen (Seite bei den Ringen).' },
-          simon:   { pose: 'stepB', at: 'boden', x: 5.5, dir: 1, label: undefined, text: 'Zu den Ringen gehen.' },
+          leon:    { pose: 'stand', at: 'boden', x: 1.3, dir: 1, label: undefined, text: 'Nach dem Skin the Cat stehen bleiben – du bist schon an deinem Platz.' },
+          julian:  { pose: 'stand', at: 'boden', x: 3.1, dir: -1, label: undefined, text: 'Rechts an Barren 1 stehen bleiben, zu Leon umdrehen.' },
+          simon:   { pose: 'stepB', at: 'boden', x: 6.3, dir: -1, label: undefined, text: 'Zu den Ringen gehen.' },
           laurenz: { pose: 'stepA', at: 'boden', x: 6.9, dir: 1, label: undefined, text: 'Zu Barren 2 gehen (Seite bei den Ringen).' },
-          nico:    { pose: 'stepB', at: 'boden', x: 7.8, dir: 1, label: undefined, text: 'Zu Barren 2 gehen (rechte Seite, außen).' },
+          nico:    { pose: 'stand', at: 'boden', x: 7.7 + B2m(0.6), dir: -1, label: undefined, text: 'Nach dem Skin the Cat stehen bleiben – du bist schon an deinem Platz.' },
         },
       },
       {
